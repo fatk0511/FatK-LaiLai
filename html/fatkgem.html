@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FatKGem 1.0</title>
+  <title>FatKGem 1.1</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -278,7 +278,7 @@
   <div class="gem-header">
     <div class="gem-title">
       <span>🤖 FatKGem</span>
-      <span class="gem-badge">1.0</span>
+      <span class="gem-badge">1.1 資料連動</span>
       <span class="user-role-tag" id="role-badge">身份辨識中</span>
     </div>
     <div class="header-btns">
@@ -322,8 +322,8 @@
   <!-- 底部輸入框 -->
   <div class="input-area">
     <input type="file" id="image-file-input" accept="image/*" style="display:none" onchange="handleImageSelected(event)">
-    <button type="button" id="img-btn" title="上傳圖片分析" onclick="document.getElementById('image-file-input').click()">🖼️ 上傳圖片</button>
-    <input type="text" id="user-input" placeholder="同 FatKGem1.0 講啲嘢..." autocomplete="off">
+    <button type="button" id="img-btn" title="上傳圖片分析" onclick="document.getElementById('image-file-input').click()">🖼️</button>
+    <input type="text" id="user-input" placeholder="問我你網站內嘅旅遊、資產及生活紀錄..." autocomplete="off">
     <button id="send-btn" onclick="sendMessage()">發送</button>
   </div>
 
@@ -606,6 +606,185 @@
       return div;
     }
 
+    // ===== 個人網站資料連動（唯讀；每次提問重新讀取，讓新紀錄自動生效） =====
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDhjqsFWt7iKxnHlghBWQ9iXJxDTJ7aCkM",
+      authDomain: "fir-2022-32ba3.firebaseapp.com",
+      projectId: "fir-2022-32ba3",
+      storageBucket: "fir-2022-32ba3.appspot.com",
+      messagingSenderId: "836534365410",
+      appId: "1:836534365410:web:2db014936bfdb699e542bb"
+    };
+    let firebaseReadPromise = null;
+
+    function isAssetQuestion(q) {
+      return /資產|財產|存款|銀行|戶口|帳戶|資金|淨值|資產增長|資產變化|幾多錢|有幾多錢|投資|退休基金|央積金/i.test(q);
+    }
+    function isTravelQuestion(q) {
+      return /旅行|旅遊|去過|去咗|去左|玩過|玩咗|玩左|到過|去邊|邊度玩|景點|行程|旅程|國家|城市|酒店|機票/i.test(q);
+    }
+    function isTripMoneyQuestion(q) {
+      return /旅行基金|旅費|旅行.*(使|用|支出|收入|入金|出金)|支出|收入|消費|入金|出金|記帳/i.test(q);
+    }
+    function isPersonalHistoryQuestion(q) {
+      return /個人資料|生活紀錄|生活記錄|歷史|紀錄|記錄|之前|過去|去年|今年|我哋|大b|小b|做過|發生過|曾經|有冇|記唔記得|幫我查|幫我搵|比較|變化|增長|年度/i.test(q)
+        || /20(?:1\d|2\d)/.test(q);
+    }
+
+    async function fetchJsonSafe(url) {
+      try {
+        const res = await fetch(url, { cache: "no-store", credentials: "same-origin" });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (_) { return null; }
+    }
+
+    async function readCurrentAssetState() {
+      const user = CURRENT_USER_INFO.key;
+      if (!['fatk', 'lailai'].includes(user)) return null;
+      const dbName = `${user}_asset_db`;
+      // 優先讀取資產頁正在使用的 IndexedDB，確保剛新增的紀錄即時可問。
+      try {
+        if (indexedDB.databases) {
+          const dbs = await indexedDB.databases();
+          if (dbs.some(x => x.name === dbName)) {
+            const db = await new Promise((resolve, reject) => {
+              const req = indexedDB.open(dbName);
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => reject(req.error);
+            });
+            const state = await new Promise((resolve, reject) => {
+              const tx = db.transaction('state', 'readonly');
+              const req = tx.objectStore('state').get('main');
+              req.onsuccess = () => resolve(req.result || null);
+              req.onerror = () => reject(req.error);
+            });
+            db.close();
+            if (state && Array.isArray(state.records)) return { ...state, source: '本機資產資料庫' };
+          }
+        }
+      } catch (e) { console.warn('讀取資產 IndexedDB 失敗，改用備份：', e); }
+      const backupNames = [
+        `${user}_資產備份_latest.json`,
+        `${user}_#U8cc7#U7522#U5099#U4efd_latest.json`
+      ];
+      for (const backupName of backupNames) {
+        const backup = await fetchJsonSafe(`../db_backup/${encodeURIComponent(backupName)}`);
+        if (backup && Array.isArray(backup.records)) return { ...backup, source: '網站 db_backup 最新備份' };
+      }
+      return null;
+    }
+
+    async function readFirebasePersonalData() {
+      if (!firebaseReadPromise) {
+        firebaseReadPromise = (async () => {
+          const [{ initializeApp, getApps }, { getDatabase, ref, get }] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/9.8.1/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/9.8.1/firebase-database.js')
+          ]);
+          const appName = 'FatKGemReadOnly';
+          const app = getApps().find(a => a.name === appName) || initializeApp(FIREBASE_CONFIG, appName);
+          const db = getDatabase(app);
+          const [lifeSnap, tripSnap] = await Promise.all([
+            get(ref(db, 'User/LAILAI')),
+            get(ref(db, 'User/tripBank'))
+          ]);
+          return {
+            life: lifeSnap.exists() ? lifeSnap.val() : null,
+            tripBank: tripSnap.exists() ? tripSnap.val() : null
+          };
+        })().catch(err => { firebaseReadPromise = null; throw err; });
+      }
+      return firebaseReadPromise;
+    }
+
+    function collectLeafText(value, path = '', out = [], limit = 350) {
+      if (out.length >= limit || value == null) return out;
+      if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+        const v = String(value).trim();
+        if (v && !/^(https?:\/\/|data:image\/)/i.test(v)) out.push(`${path}: ${v}`);
+      } else if (Array.isArray(value)) {
+        value.forEach((v, i) => collectLeafText(v, `${path}[${i}]`, out, limit));
+      } else if (typeof value === 'object') {
+        Object.entries(value).forEach(([k, v]) => collectLeafText(v, path ? `${path}/${k}` : k, out, limit));
+      }
+      return out;
+    }
+
+    async function readAnnualPage(year) {
+      try {
+        const res = await fetch(`../html/${year}.html`, { cache: 'no-store', credentials: 'same-origin' });
+        if (!res.ok) return null;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        doc.querySelectorAll('script,style,noscript,svg,nav,header,footer,button,input,select,textarea').forEach(n => n.remove());
+        const text = (doc.body?.innerText || doc.body?.textContent || '').replace(/[\t\u00a0 ]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+        const images = [...doc.querySelectorAll('img')].map(img => [img.alt, img.title, img.getAttribute('src')].filter(Boolean).join(' ')).filter(Boolean);
+        return `【${year} 年度頁面文字】\n${text.slice(0, 9000)}\n【圖片線索】\n${images.slice(0, 80).join('\n')}`;
+      } catch (e) { return `【${year} 年度頁面】讀取失敗：${e.message}`; }
+    }
+
+    function formatAssetData(state, userLabel) {
+      if (!state || !Array.isArray(state.records)) return `【${userLabel}資產】未能讀取到資產資料。`;
+      const accounts = state.accounts || [];
+      const records = [...state.records].filter(r => r && r.date).sort((a,b) => String(a.date).localeCompare(String(b.date)));
+      const lines = records.map(r => {
+        const parts = accounts.map((a,i) => `${a.name || a.id}=${Number(r.values?.[i] || 0).toFixed(2)}`);
+        return `${r.date}｜總額 MOP $${Number(r.total || 0).toFixed(2)}｜${parts.join('；')}${r.note ? `｜備註：${r.note}` : ''}`;
+      });
+      return `【${userLabel}資產紀錄；來源：${state.source || '網站資料'}；共 ${records.length} 筆】\n帳戶欄位順序：${accounts.map(a => a.name || a.id).join('、')}\n${lines.join('\n')}`;
+    }
+
+    async function buildPersonalDataContext(question) {
+      // 每次提問都重新讀取本機資產與 Firebase；年度 HTML 亦不使用瀏覽器快取。
+      const wantsAsset = isAssetQuestion(question);
+      const wantsTravel = isTravelQuestion(question);
+      const wantsTripMoney = isTripMoneyQuestion(question);
+      const broad = !wantsAsset && !wantsTravel && !wantsTripMoney && isPersonalHistoryQuestion(question);
+      const sections = [];
+      const status = [];
+      if (!wantsAsset && !wantsTravel && !wantsTripMoney && !broad) {
+        return '本次問題未涉及網站個人紀錄，請直接按一般對話回答；不要載入或引用私人資料。';
+      }
+
+      if (wantsAsset || broad) {
+        const state = await readCurrentAssetState();
+        if (state) sections.push(formatAssetData(state, CURRENT_USER_INFO.fullLabel));
+        else status.push('資產資料：本機資料庫及網站最新備份均未能讀取');
+      }
+
+      if (wantsTravel || broad || wantsTripMoney) {
+        const yearMatches = [...question.matchAll(/20(?:1\d|2\d)/g)].map(m => Number(m[0]));
+        const currentYear = new Date().getFullYear();
+        const years = yearMatches.length ? [...new Set(yearMatches.filter(y => y >= 2021 && y <= 2100))] : Array.from({ length: Math.max(1, currentYear - 2020) }, (_, i) => 2021 + i);
+        const pages = await Promise.all(years.map(readAnnualPage));
+        pages.filter(Boolean).forEach(x => sections.push(x));
+        try {
+          const fb = await readFirebasePersonalData();
+          if (wantsTravel || broad) {
+            const dream = fb.life?.dream || null;
+            const dreams = dream ? collectLeafText(dream, 'LAILAI/dream', [], 180) : [];
+            if (dreams.length) sections.push(`【Firebase 生活／回憶資料】\n${dreams.join('\n')}`);
+            const yearData = {};
+            years.forEach(y => { if (fb.life?.[String(y)]) yearData[y] = fb.life[String(y)]; });
+            const yearLines = collectLeafText(yearData, 'LAILAI', [], 220);
+            if (yearLines.length) sections.push(`【Firebase 年度生活資料】\n${yearLines.join('\n')}`);
+          }
+          if (wantsTripMoney || broad) {
+            const tripLines = collectLeafText(fb.tripBank || {}, 'tripBank', [], 500);
+            if (tripLines.length) sections.push(`【Firebase 旅行基金收支】\n${tripLines.join('\n')}`);
+            else status.push('旅行基金：Firebase 未返回可讀取的收支項目');
+          }
+        } catch (e) {
+          status.push(`Firebase 即時資料讀取失敗：${e.message}`);
+        }
+      }
+
+      if (status.length) sections.push(`【資料讀取狀態】\n${status.join('\n')}`);
+      if (!sections.length) return '目前未能從網站資料來源取得與問題相關的紀錄。請勿自行猜測。';
+      return `以下係由網站資料來源即時讀取嘅內容。只可以根據以下資料回答；資料不足要明確講明，唔可以估計或作假。請分清楚資料年份、日期、帳戶及大b／小b身份。資產金額以原始記錄為準，計算增減時要列明比較日期。\n\n${sections.join('\n\n').slice(0, 36000)}`;
+    }
+
     async function sendMessage() {
       const text = userInput.value.trim();
       if (!text && !pendingImage) return;
@@ -642,14 +821,25 @@
 
       try {
         const url = `${baseUrl}/v1beta/models/${model}:generateContent`;
+        const personalContext = text ? await buildPersonalDataContext(promptText) : '本次係圖片分析，未附加網站個人資料。';
+        const requestContents = chatHistory.map(item => ({
+          ...item,
+          parts: Array.isArray(item.parts) ? item.parts.map(part => ({ ...part })) : []
+        }));
+        const lastUserIndex = requestContents.map(x => x.role).lastIndexOf("user");
+        if (lastUserIndex >= 0) {
+          requestContents[lastUserIndex].parts.push({
+            text: `\n\n【FatKGem 網站資料檢索結果】\n${personalContext}`
+          });
+        }
         const res = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             system_instruction: {
-              parts: [{ text: systemInstruction }]
+              parts: [{ text: `${systemInstruction}\n\n【資料準確性要求】當問題涉及網站個人紀錄，必須優先依照本次附上的網站資料檢索結果回答；如資料來源未提供答案，直接說未找到紀錄，不得憑常識推測。資產比較須按日期及帳戶原始數字計算，清楚標示幣種。` }]
             },
-            contents: chatHistory
+            contents: requestContents
           })
         });
 
