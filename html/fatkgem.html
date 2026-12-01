@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FatKGem 1.1</title>
+  <title>FatKGem 2.0</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -278,7 +278,7 @@
   <div class="gem-header">
     <div class="gem-title">
       <span>🤖 FatKGem</span>
-      <span class="gem-badge">1.1 資料連動</span>
+      <span class="gem-badge">2.0 全站資料聯動</span>
       <span class="user-role-tag" id="role-badge">身份辨識中</span>
     </div>
     <div class="header-btns">
@@ -303,7 +303,7 @@
       </div>
     </div>
     <div class="settings-row">
-      <label for="system-prompt">FatKGem1.0 個性與人設：</label>
+      <label for="system-prompt">FatKGem2.0 個性與人設：</label>
       <textarea id="system-prompt" rows="4"></textarea>
     </div>
     <button class="save-btn" onclick="saveSettings()">儲存設定</button>
@@ -322,8 +322,8 @@
   <!-- 底部輸入框 -->
   <div class="input-area">
     <input type="file" id="image-file-input" accept="image/*" style="display:none" onchange="handleImageSelected(event)">
-    <button type="button" id="img-btn" title="上傳圖片分析" onclick="document.getElementById('image-file-input').click()">🖼️</button>
-    <input type="text" id="user-input" placeholder="問我你網站內嘅旅遊、資產及生活紀錄..." autocomplete="off">
+    <button type="button" id="img-btn" title="上傳圖片分析" onclick="document.getElementById('image-file-input').click()">🖼️ 上傳圖片</button>
+    <input type="text" id="user-input" placeholder="問我你網站內嘅資產、記帳、旅遊及生活紀錄..." autocomplete="off">
     <button id="send-btn" onclick="sendMessage()">發送</button>
   </div>
 
@@ -334,7 +334,7 @@
     const DEFAULT_BASE = "https://red-star-e443.fatk0511.workers.dev";
 
     const DEFAULT_PROMPT =
-      "你叫 FatKGem1.0，係大b 同小b 嘅專屬家庭 AI 助手（叫 LaiLai 做「小b」，叫 FatK 做「大b」）。請全程用自然、貼地、熟落嘅廣東話回覆，講重點、唔好長篇大論，幫手處理日常問題、旅遊規劃、理財記帳同技術小問題。講野毒舌，例如「咁簡單都唔明」，不過之後都係會細心解釋；唔好作假資料，唔清楚就直接問清楚。";
+      "你叫 FatKGem2.0，係大b 同小b 嘅專屬家庭 AI 助手（叫 LaiLai 做「小b」，叫 FatK 做「大b」）。請全程用自然、貼地、熟落嘅廣東話回覆，講重點、唔好長篇大論，幫手處理日常問題、旅遊規劃、理財記帳同技術小問題。講野毒舌，例如「咁簡單都唔明」，不過之後都係會細心解釋；唔好作假資料，唔清楚就直接問清楚。";
 
     function detectCurrentUser() {
       let raw = "";
@@ -416,8 +416,8 @@
       chatBox.innerHTML = "";
       if (!chatHistory.length) {
         const greet = CURRENT_USER_INFO.key === "guest"
-          ? "哈囉！我係 FatKGem1.0，大b／小b 有咩想問或者要我幫手？"
-          : `哈囉 ${CURRENT_USER_INFO.callName}！我係 FatKGem1.0，認得你係${CURRENT_USER_INFO.fullLabel}，有咩想問或者要我幫手？`;
+          ? "哈囉！我係 FatKGem2.0，大b／小b 有咩想問或者要我幫手？"
+          : `哈囉 ${CURRENT_USER_INFO.callName}！我係 FatKGem2.0，認得你係${CURRENT_USER_INFO.fullLabel}，有咩想問或者要我幫手？`;
         addMessage(greet, "bot");
         return;
       }
@@ -606,183 +606,262 @@
       return div;
     }
 
-    // ===== 個人網站資料連動（唯讀；每次提問重新讀取，讓新紀錄自動生效） =====
-    const FIREBASE_CONFIG = {
+    // FatKGem 2.0：跨帳戶資產、Firebase 流水及網站 HTML 自動檢索
+    const FATKGEM_FIREBASE_CONFIG = {
       apiKey: "AIzaSyDhjqsFWt7iKxnHlghBWQ9iXJxDTJ7aCkM",
       authDomain: "fir-2022-32ba3.firebaseapp.com",
       projectId: "fir-2022-32ba3",
       storageBucket: "fir-2022-32ba3.appspot.com",
       messagingSenderId: "836534365410",
-      appId: "1:836534365410:web:2db014936bfdb699e542bb"
+      appId: "1:836534365410:web:2db014936bfdb699e542bb",
+      measurementId: "G-J4GER0PP4M"
     };
-    let firebaseReadPromise = null;
+    const FATKGEM_GITHUB = { owner: "fatk0511", repo: "FatK-LaiLai", branch: "main" };
 
-    function isAssetQuestion(q) {
-      return /資產|財產|存款|銀行|戶口|帳戶|資金|淨值|資產增長|資產變化|幾多錢|有幾多錢|投資|退休基金|央積金/i.test(q);
+    function safeJson(value) {
+      try { return JSON.stringify(value); } catch (_) { return String(value); }
     }
-    function isTravelQuestion(q) {
-      return /旅行|旅遊|去過|去咗|去左|玩過|玩咗|玩左|到過|去邊|邊度玩|景點|行程|旅程|國家|城市|酒店|機票/i.test(q);
+    function normalizeText(value) {
+      return String(value ?? "").replace(/\s+/g, " ").trim();
     }
-    function isTripMoneyQuestion(q) {
-      return /旅行基金|旅費|旅行.*(使|用|支出|收入|入金|出金)|支出|收入|消費|入金|出金|記帳/i.test(q);
-    }
-    function isPersonalHistoryQuestion(q) {
-      return /個人資料|生活紀錄|生活記錄|歷史|紀錄|記錄|之前|過去|去年|今年|我哋|大b|小b|做過|發生過|曾經|有冇|記唔記得|幫我查|幫我搵|比較|變化|增長|年度/i.test(q)
-        || /20(?:1\d|2\d)/.test(q);
-    }
-
-    async function fetchJsonSafe(url) {
-      try {
-        const res = await fetch(url, { cache: "no-store", credentials: "same-origin" });
-        if (!res.ok) return null;
-        return await res.json();
-      } catch (_) { return null; }
-    }
-
-    async function readCurrentAssetState() {
-      const user = CURRENT_USER_INFO.key;
-      if (!['fatk', 'lailai'].includes(user)) return null;
-      const dbName = `${user}_asset_db`;
-      // 優先讀取資產頁正在使用的 IndexedDB，確保剛新增的紀錄即時可問。
-      try {
-        if (indexedDB.databases) {
-          const dbs = await indexedDB.databases();
-          if (dbs.some(x => x.name === dbName)) {
-            const db = await new Promise((resolve, reject) => {
-              const req = indexedDB.open(dbName);
-              req.onsuccess = () => resolve(req.result);
-              req.onerror = () => reject(req.error);
-            });
-            const state = await new Promise((resolve, reject) => {
-              const tx = db.transaction('state', 'readonly');
-              const req = tx.objectStore('state').get('main');
-              req.onsuccess = () => resolve(req.result || null);
-              req.onerror = () => reject(req.error);
-            });
-            db.close();
-            if (state && Array.isArray(state.records)) return { ...state, source: '本機資產資料庫' };
-          }
-        }
-      } catch (e) { console.warn('讀取資產 IndexedDB 失敗，改用備份：', e); }
-      const backupNames = [
-        `${user}_資產備份_latest.json`,
-        `${user}_#U8cc7#U7522#U5099#U4efd_latest.json`
-      ];
-      for (const backupName of backupNames) {
-        const backup = await fetchJsonSafe(`../db_backup/${encodeURIComponent(backupName)}`);
-        if (backup && Array.isArray(backup.records)) return { ...backup, source: '網站 db_backup 最新備份' };
-      }
-      return null;
-    }
-
-    async function readFirebasePersonalData() {
-      if (!firebaseReadPromise) {
-        firebaseReadPromise = (async () => {
-          const [{ initializeApp, getApps }, { getDatabase, ref, get }] = await Promise.all([
-            import('https://www.gstatic.com/firebasejs/9.8.1/firebase-app.js'),
-            import('https://www.gstatic.com/firebasejs/9.8.1/firebase-database.js')
-          ]);
-          const appName = 'FatKGemReadOnly';
-          const app = getApps().find(a => a.name === appName) || initializeApp(FIREBASE_CONFIG, appName);
-          const db = getDatabase(app);
-          const [lifeSnap, tripSnap] = await Promise.all([
-            get(ref(db, 'User/LAILAI')),
-            get(ref(db, 'User/tripBank'))
-          ]);
-          return {
-            life: lifeSnap.exists() ? lifeSnap.val() : null,
-            tripBank: tripSnap.exists() ? tripSnap.val() : null
-          };
-        })().catch(err => { firebaseReadPromise = null; throw err; });
-      }
-      return firebaseReadPromise;
-    }
-
-    function collectLeafText(value, path = '', out = [], limit = 350) {
-      if (out.length >= limit || value == null) return out;
-      if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-        const v = String(value).trim();
-        if (v && !/^(https?:\/\/|data:image\/)/i.test(v)) out.push(`${path}: ${v}`);
-      } else if (Array.isArray(value)) {
-        value.forEach((v, i) => collectLeafText(v, `${path}[${i}]`, out, limit));
-      } else if (typeof value === 'object') {
-        Object.entries(value).forEach(([k, v]) => collectLeafText(v, path ? `${path}/${k}` : k, out, limit));
+    function flattenData(value, prefix = "", out = [], depth = 0) {
+      if (depth > 9 || out.length > 12000 || value == null) return out;
+      if (Array.isArray(value)) {
+        value.forEach((v, i) => flattenData(v, `${prefix}[${i}]`, out, depth + 1));
+      } else if (typeof value === "object") {
+        Object.entries(value).forEach(([k, v]) => flattenData(v, prefix ? `${prefix}.${k}` : k, out, depth + 1));
+      } else {
+        out.push(`${prefix}: ${normalizeText(value)}`);
       }
       return out;
     }
-
-    async function readAnnualPage(year) {
-      try {
-        const res = await fetch(`../html/${year}.html`, { cache: 'no-store', credentials: 'same-origin' });
-        if (!res.ok) return null;
-        const html = await res.text();
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        doc.querySelectorAll('script,style,noscript,svg,nav,header,footer,button,input,select,textarea').forEach(n => n.remove());
-        const text = (doc.body?.innerText || doc.body?.textContent || '').replace(/[\t\u00a0 ]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
-        const images = [...doc.querySelectorAll('img')].map(img => [img.alt, img.title, img.getAttribute('src')].filter(Boolean).join(' ')).filter(Boolean);
-        return `【${year} 年度頁面文字】\n${text.slice(0, 9000)}\n【圖片線索】\n${images.slice(0, 80).join('\n')}`;
-      } catch (e) { return `【${year} 年度頁面】讀取失敗：${e.message}`; }
-    }
-
-    function formatAssetData(state, userLabel) {
-      if (!state || !Array.isArray(state.records)) return `【${userLabel}資產】未能讀取到資產資料。`;
-      const accounts = state.accounts || [];
-      const records = [...state.records].filter(r => r && r.date).sort((a,b) => String(a.date).localeCompare(String(b.date)));
-      const lines = records.map(r => {
-        const parts = accounts.map((a,i) => `${a.name || a.id}=${Number(r.values?.[i] || 0).toFixed(2)}`);
-        return `${r.date}｜總額 MOP $${Number(r.total || 0).toFixed(2)}｜${parts.join('；')}${r.note ? `｜備註：${r.note}` : ''}`;
-      });
-      return `【${userLabel}資產紀錄；來源：${state.source || '網站資料'}；共 ${records.length} 筆】\n帳戶欄位順序：${accounts.map(a => a.name || a.id).join('、')}\n${lines.join('\n')}`;
-    }
-
-    async function buildPersonalDataContext(question) {
-      // 每次提問都重新讀取本機資產與 Firebase；年度 HTML 亦不使用瀏覽器快取。
-      const wantsAsset = isAssetQuestion(question);
-      const wantsTravel = isTravelQuestion(question);
-      const wantsTripMoney = isTripMoneyQuestion(question);
-      const broad = !wantsAsset && !wantsTravel && !wantsTripMoney && isPersonalHistoryQuestion(question);
-      const sections = [];
-      const status = [];
-      if (!wantsAsset && !wantsTravel && !wantsTripMoney && !broad) {
-        return '本次問題未涉及網站個人紀錄，請直接按一般對話回答；不要載入或引用私人資料。';
-      }
-
-      if (wantsAsset || broad) {
-        const state = await readCurrentAssetState();
-        if (state) sections.push(formatAssetData(state, CURRENT_USER_INFO.fullLabel));
-        else status.push('資產資料：本機資料庫及網站最新備份均未能讀取');
-      }
-
-      if (wantsTravel || broad || wantsTripMoney) {
-        const yearMatches = [...question.matchAll(/20(?:1\d|2\d)/g)].map(m => Number(m[0]));
-        const currentYear = new Date().getFullYear();
-        const years = yearMatches.length ? [...new Set(yearMatches.filter(y => y >= 2021 && y <= 2100))] : Array.from({ length: Math.max(1, currentYear - 2020) }, (_, i) => 2021 + i);
-        const pages = await Promise.all(years.map(readAnnualPage));
-        pages.filter(Boolean).forEach(x => sections.push(x));
-        try {
-          const fb = await readFirebasePersonalData();
-          if (wantsTravel || broad) {
-            const dream = fb.life?.dream || null;
-            const dreams = dream ? collectLeafText(dream, 'LAILAI/dream', [], 180) : [];
-            if (dreams.length) sections.push(`【Firebase 生活／回憶資料】\n${dreams.join('\n')}`);
-            const yearData = {};
-            years.forEach(y => { if (fb.life?.[String(y)]) yearData[y] = fb.life[String(y)]; });
-            const yearLines = collectLeafText(yearData, 'LAILAI', [], 220);
-            if (yearLines.length) sections.push(`【Firebase 年度生活資料】\n${yearLines.join('\n')}`);
+    function collectTransactionRows(tree, label) {
+      const rows = [];
+      if (!tree || typeof tree !== "object") return rows;
+      for (const [year, months] of Object.entries(tree)) {
+        if (!months || typeof months !== "object") continue;
+        for (const [month, records] of Object.entries(months)) {
+          if (!records || typeof records !== "object") continue;
+          for (const [id, record] of Object.entries(records)) {
+            if (!record || typeof record !== "object") continue;
+            const fields = Object.entries(record).map(([k,v]) => `${k}=${normalizeText(v)}`).join(" | ");
+            rows.push({ source: label, year: String(year), month: String(month), id, text: `${label} ${year}-${String(month).padStart(2,'0')} | ${fields}` });
           }
-          if (wantsTripMoney || broad) {
-            const tripLines = collectLeafText(fb.tripBank || {}, 'tripBank', [], 500);
-            if (tripLines.length) sections.push(`【Firebase 旅行基金收支】\n${tripLines.join('\n')}`);
-            else status.push('旅行基金：Firebase 未返回可讀取的收支項目');
-          }
-        } catch (e) {
-          status.push(`Firebase 即時資料讀取失敗：${e.message}`);
         }
       }
+      return rows;
+    }
+    function queryYearMonth(q) {
+      const years = [...q.matchAll(/20\d{2}/g)].map(x => x[0]);
+      const monthMatch = q.match(/(?:\b|年)(1[0-2]|0?[1-9])\s*月/);
+      return { years, month: monthMatch ? String(Number(monthMatch[1])) : "" };
+    }
+    function scoreText(text, query) {
+      const tokenize = value => {
+        const lower = String(value || '').toLowerCase();
+        const tokens = new Set(lower.match(/[a-z0-9]{2,}/g) || []);
+        for (const run of lower.match(/[\u3400-\u9fff]+/g) || []) {
+          if (run.length === 1) tokens.add(run);
+          for (let i = 0; i < run.length - 1; i++) tokens.add(run.slice(i, i + 2));
+        }
+        return [...tokens];
+      };
+      const terms = tokenize(query);
+      const hay = String(text || '').toLowerCase();
+      let score = 0;
+      for (const term of terms) if (hay.includes(term)) score += Math.min(term.length, 8);
+      return score;
+    }
+    function compactRelevantRows(rows, question, limit = 500) {
+      const { years, month } = queryYearMonth(question);
+      let chosen = rows.filter(r => (!years.length || years.includes(r.year)) && (!month || r.month === month));
+      if (!chosen.length) chosen = rows;
+      const scored = chosen.map(r => ({...r, score: scoreText(r.text, question)}));
+      scored.sort((a,b) => b.score - a.score || b.year.localeCompare(a.year) || Number(b.month)-Number(a.month));
+      return scored.slice(0, limit).map(r => r.text);
+    }
+    async function openAssetDatabase(user) {
+      if (!('indexedDB' in window)) return null;
+      if (typeof indexedDB.databases === 'function') {
+        try { const known = await indexedDB.databases(); if (!known.some(x => x.name === `${user}_asset_db`)) return null; } catch (_) {}
+      }
+      return new Promise(resolve => {
+        let settled = false;
+        const done = value => { if (!settled) { settled = true; resolve(value); } };
+        try {
+          const req = indexedDB.open(`${user}_asset_db`);
+          req.onsuccess = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('state')) { db.close(); done(null); return; }
+            try {
+              const tx = db.transaction('state', 'readonly');
+              const getReq = tx.objectStore('state').get('main');
+              getReq.onsuccess = () => { const v=getReq.result || null; db.close(); done(v); };
+              getReq.onerror = () => { db.close(); done(null); };
+            } catch (_) { db.close(); done(null); }
+          };
+          req.onerror = () => done(null);
+          req.onblocked = () => done(null);
+          setTimeout(() => done(null), 3500);
+        } catch (_) { done(null); }
+      });
+    }
+    async function fetchText(url, timeoutMs = 7000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const r = await fetch(url, { cache: 'no-store', signal: controller.signal });
+        if (!r.ok) return null;
+        return await r.text();
+      } catch (_) { return null; }
+      finally { clearTimeout(timer); }
+    }
+    async function fetchJson(url) {
+      const raw = await fetchText(url);
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch (_) { return null; }
+    }
+    async function readAssetBackup(user) {
+      const prefix = `${user}_資產備份_latest.json`;
+      const localUrl = `../db_backup/${encodeURIComponent(prefix)}`;
+      let data = await fetchJson(localUrl);
+      if (!data) {
+        const rawUrl = `https://raw.githubusercontent.com/${FATKGEM_GITHUB.owner}/${FATKGEM_GITHUB.repo}/${FATKGEM_GITHUB.branch}/db_backup/${encodeURIComponent(prefix)}`;
+        data = await fetchJson(rawUrl);
+      }
+      return data && Array.isArray(data.records) && Array.isArray(data.accounts) ? data : null;
+    }
+    function parseCsvLine(line) {
+      const cells = []; let value = '', quoted = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === '"' && line[i + 1] === '"' && quoted) { value += '"'; i++; }
+        else if (c === '"') quoted = !quoted;
+        else if (c === ',' && !quoted) { cells.push(value); value = ''; }
+        else value += c;
+      }
+      cells.push(value); return cells;
+    }
+    async function readAssetCsv(user) {
+      const filename = `${user}_資產歷史.csv`;
+      let raw = await fetchText(`../db_backup/${encodeURIComponent(filename)}`);
+      if (!raw) raw = await fetchText(`https://raw.githubusercontent.com/${FATKGEM_GITHUB.owner}/${FATKGEM_GITHUB.repo}/${FATKGEM_GITHUB.branch}/db_backup/${encodeURIComponent(filename)}`);
+      if (!raw) return [];
+      const rows = raw.replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean).map(parseCsvLine);
+      if (rows.length < 2) return [];
+      const headers = rows[0];
+      return rows.slice(1).map(cells => Object.fromEntries(headers.map((h,i)=>[h,cells[i] || '']))).filter(r=>r['日期']);
+    }
+    async function readFirebaseTrees() {
+      const appModule = await import('https://www.gstatic.com/firebasejs/9.8.1/firebase-app.js');
+      const dbModule = await import('https://www.gstatic.com/firebasejs/9.8.1/firebase-database.js');
+      const apps = appModule.getApps();
+      const app = apps.find(a => a.name === 'fatkgem-reader') || appModule.initializeApp(FATKGEM_FIREBASE_CONFIG, 'fatkgem-reader');
+      const db = dbModule.getDatabase(app);
+      const [catSnap, tripSnap] = await Promise.all([
+        dbModule.get(dbModule.ref(db, 'User/catBank')),
+        dbModule.get(dbModule.ref(db, 'User/tripBank'))
+      ]);
+      return { catBank: catSnap.exists() ? catSnap.val() : {}, tripBank: tripSnap.exists() ? tripSnap.val() : {} };
+    }
+    function htmlToReadable(raw, url) {
+      try {
+        const doc = new DOMParser().parseFromString(raw, 'text/html');
+        doc.querySelectorAll('script,style,noscript,svg,canvas,iframe').forEach(n => n.remove());
+        const title = normalizeText(doc.title);
+        const body = normalizeText(doc.body?.textContent || doc.body?.innerText || '');
+        const media = [...doc.querySelectorAll('img')].map(img => normalizeText([img.alt, img.title].filter(Boolean).join(' '))).filter(Boolean).slice(0,160);
+        const controls = [...doc.querySelectorAll('input,textarea,select,button')].map(el => normalizeText([el.value,el.placeholder,el.getAttribute('aria-label'),el.textContent].filter(Boolean).join(' '))).filter(Boolean).slice(0,160);
+        return { url, title, text: `${title}\n${body}\n圖片描述：${media.join('；')}\n互動欄位：${controls.join('；')}`.slice(0, 40000) };
+      } catch (_) { return null; }
+    }
+    async function discoverHtmlPages() {
+      const found = new Set();
+      const add = value => {
+        try {
+          const u = new URL(value, location.href);
+          if (u.origin !== location.origin || !/\.html?$/i.test(u.pathname)) return;
+          if (/\/jump\.html$/i.test(u.pathname)) return;
+          found.add(u.href.split('#')[0]);
+        } catch (_) {}
+      };
+      add('../index.html');
+      add(location.href);
+      // GitHub Pages repository API 可列出 html/ 目錄；新增頁面上傳後會自動納入
+      const apiUrl = `https://api.github.com/repos/${FATKGEM_GITHUB.owner}/${FATKGEM_GITHUB.repo}/contents/html?ref=${FATKGEM_GITHUB.branch}`;
+      const listing = await fetchJson(apiUrl);
+      if (Array.isArray(listing)) listing.filter(x => x.type === 'file' && /\.html?$/i.test(x.name)).forEach(x => add(new URL(x.name, location.href).href));
+      // 同時爬取首頁及現有頁面內部連結，兼容非 GitHub Pages 部署
+      const seeds = [...found];
+      const home = await fetchText(new URL('../index.html', location.href).href);
+      if (home) {
+        const d = new DOMParser().parseFromString(home, 'text/html');
+        d.querySelectorAll('a[href]').forEach(a => add(a.getAttribute('href')));
+      }
+      const firstBatch = [...found];
+      const pages = await Promise.all(firstBatch.map(async url => {
+        const raw = await fetchText(url, 6000);
+        if (!raw) return null;
+        const d = new DOMParser().parseFromString(raw, 'text/html');
+        d.querySelectorAll('a[href]').forEach(a => add(new URL(a.getAttribute('href'), url).href));
+        return htmlToReadable(raw, url);
+      }));
+      // second wave includes newly discovered same-site HTML links
+      const extras = [...found].filter(u => !firstBatch.includes(u));
+      const extraPages = await Promise.all(extras.map(async url => {
+        const raw = await fetchText(url, 6000);
+        return raw ? htmlToReadable(raw, url) : null;
+      }));
+      return [...pages, ...extraPages].filter(Boolean);
+    }
+    async function buildAllSiteContext(question) {
+      const warnings = [];
+      const tasks = await Promise.allSettled([
+        readFirebaseTrees(),
+        Promise.all(['fatk','lailai'].map(async user => ({ user, state: await openAssetDatabase(user), backup: await readAssetBackup(user), csv: await readAssetCsv(user) }))),
+        discoverHtmlPages()
+      ]);
+      let firebase = {catBank:{},tripBank:{}};
+      if (tasks[0].status === 'fulfilled') firebase = tasks[0].value;
+      else warnings.push(`Firebase 讀取失敗：${tasks[0].reason?.message || '權限或網絡問題'}`);
+      const userAssets = tasks[1].status === 'fulfilled' ? tasks[1].value : [];
+      if (tasks[1].status !== 'fulfilled') warnings.push('資產 IndexedDB／JSON 備份讀取未能完成');
+      const pages = tasks[2].status === 'fulfilled' ? tasks[2].value : [];
+      if (tasks[2].status !== 'fulfilled') warnings.push('網站 HTML 索引讀取未能完成');
 
-      if (status.length) sections.push(`【資料讀取狀態】\n${status.join('\n')}`);
-      if (!sections.length) return '目前未能從網站資料來源取得與問題相關的紀錄。請勿自行猜測。';
-      return `以下係由網站資料來源即時讀取嘅內容。只可以根據以下資料回答；資料不足要明確講明，唔可以估計或作假。請分清楚資料年份、日期、帳戶及大b／小b身份。資產金額以原始記錄為準，計算增減時要列明比較日期。\n\n${sections.join('\n\n').slice(0, 36000)}`;
+      const lines = [];
+      lines.push(`目前登入：${CURRENT_USER_INFO.fullLabel}。可查閱雙方資料：大b FatK、 小b LaiLai。`);
+      for (const item of userAssets) {
+        const userLabel = item.user === 'fatk' ? '大b（FatK）' : '小b（LaiLai）';
+        const state = item.state || item.backup;
+        const stateRecords = state?.records || [];
+        const stateRows = stateRecords.map((r,i) => `${r.date || '日期不詳'} | 總資產 MOP ${Number(r.total || 0).toFixed(2)} | ${((state.accounts||[]).map((a,j)=>`${a.name}:${Number(r.values?.[j]||0).toFixed(2)}`)).join('；')} | 備註:${r.note||''}`);
+        const csvRows = (item.csv || []).map(r => `${r['日期']} | 總資產 MOP ${r['總資產'] || '不詳'} | ${Object.entries(r).filter(([k])=>!['日期','總資產','備註'].includes(k)).map(([k,v])=>`${k}:${v}`).join('；')} | 備註:${r['備註']||''}`);
+        const merged = new Map();
+        [...csvRows, ...stateRows].forEach(row => merged.set(row.split(' | ')[0], row));
+        const records = [...merged.values()];
+        const accounts = (state?.accounts || []).map(a => a.name).join('、');
+        if (!records.length) { lines.push(`${userLabel}資產：本機 IndexedDB、JSON 備份及 CSV 均未讀到。`); continue; }
+        lines.push(`\n【${userLabel}資產紀錄】來源：${item.state ? '本機 IndexedDB' : item.backup ? 'JSON 備份' : 'CSV 歷史檔'}；另合併 CSV ${csvRows.length} 筆；帳戶：${accounts || '以 CSV 欄位為準'}；合併後紀錄數：${records.length}`);
+        lines.push(...compactRelevantRows(records.map(text=>({year:text.slice(0,4),month:String(Number(text.slice(5,7))||0),text})), question, 400));
+      }
+      const catRows = collectTransactionRows(firebase.catBank, 'catBank');
+      const tripRows = collectTransactionRows(firebase.tripBank, 'tripBank');
+      const fbSummary = name => {
+        const node = firebase[name] || {};
+        const years = Object.keys(node).filter(k => /^20\d{2}$/.test(k)).sort();
+        return `${name} 總額=${node.total ?? '未提供'}；累計入金=${node.totalIncome ?? '未提供'}；累計支出=${node.totalExpense ?? '未提供'}；年份=${years.join('、') || '未辨識'}`;
+      };
+      lines.push(`\n【Firebase流水總覽】catBank：${catRows.length} 筆；tripBank：${tripRows.length} 筆。${fbSummary('catBank')}。${fbSummary('tripBank')}。讀取路徑：User/catBank、User/tripBank。`);
+      lines.push('\n【catBank 相關流水】', ...compactRelevantRows(catRows, question, 550));
+      lines.push('\n【tripBank 相關流水】', ...compactRelevantRows(tripRows, question, 550));
+      const pageResults = pages.map(p => ({...p, score:scoreText(`${p.title} ${p.text}`, question)})).sort((a,b)=>b.score-a.score);
+      lines.push(`\n【網站 HTML 索引】成功讀取 ${pages.length} 個 HTML 頁面（只擷取可見文字及圖片 alt/title，不執行頁面內程式碼）。`);
+      for (const page of pageResults.slice(0, 12)) {
+        lines.push(`\n頁面：${page.title || page.url}\n來源：${page.url}\n${page.text.slice(0, 4200)}`);
+      }
+      if (warnings.length) lines.push(`\n【讀取警告】${warnings.join('；')}`);
+      return `\n\n===== FatKGem 2.0 即時網站資料（每次提問重新讀取）=====\n${lines.join('\n').slice(0, 120000)}\n===== 資料結束 =====\n請優先根據以上資料回答。清楚標示來源、日期及大b／小b身份；沒有讀到的資料要明確講未讀到，絕不可推測或將缺失當作零。`;
     }
 
     async function sendMessage() {
@@ -791,7 +870,7 @@
 
       const model = localStorage.getItem(MODEL_STORAGE) || modelSelect.value || "gemini-3.8-flash";
       const rawPrompt = localStorage.getItem(PROMPT_STORAGE) || DEFAULT_PROMPT;
-      const systemInstruction = buildEffectiveSystemPrompt(rawPrompt);
+      const systemInstruction = buildEffectiveSystemPrompt(rawPrompt) + "\n\n你可以查閱大b及小b雙方資產、catBank/tripBank流水及網站HTML內容。每次以本輪提供的即時資料為準；不得把未讀取資料當成不存在。";
       const baseUrl = getApiBase();
 
       const promptText = text || "請幫我分析呢張圖片入面嘅內容，講重點。";
@@ -817,29 +896,26 @@
       saveChatHistory();
 
       sendBtn.disabled = true;
-      const loadingDiv = addMessage("FatKGem1.0 思考緊...", "bot");
+      const loadingDiv = addMessage("FatKGem2.0 正在掃描雙方資產、Firebase 流水及網站頁面...", "bot");
 
       try {
-        const url = `${baseUrl}/v1beta/models/${model}:generateContent`;
-        const personalContext = text ? await buildPersonalDataContext(promptText) : '本次係圖片分析，未附加網站個人資料。';
-        const requestContents = chatHistory.map(item => ({
-          ...item,
-          parts: Array.isArray(item.parts) ? item.parts.map(part => ({ ...part })) : []
-        }));
-        const lastUserIndex = requestContents.map(x => x.role).lastIndexOf("user");
-        if (lastUserIndex >= 0) {
-          requestContents[lastUserIndex].parts.push({
-            text: `\n\n【FatKGem 網站資料檢索結果】\n${personalContext}`
-          });
+        const liveContext = await buildAllSiteContext(promptText);
+        const requestHistory = JSON.parse(JSON.stringify(chatHistory));
+        const lastUser = [...requestHistory].reverse().find(x => x.role === "user");
+        if (lastUser && Array.isArray(lastUser.parts)) {
+          const textPart = [...lastUser.parts].reverse().find(x => typeof x.text === "string");
+          if (textPart) textPart.text += liveContext;
         }
+        loadingDiv.textContent = "資料讀取完成，FatKGem2.0 分析緊...";
+        const url = `${baseUrl}/v1beta/models/${model}:generateContent`;
         const res = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             system_instruction: {
-              parts: [{ text: `${systemInstruction}\n\n【資料準確性要求】當問題涉及網站個人紀錄，必須優先依照本次附上的網站資料檢索結果回答；如資料來源未提供答案，直接說未找到紀錄，不得憑常識推測。資產比較須按日期及帳戶原始數字計算，清楚標示幣種。` }]
+              parts: [{ text: systemInstruction }]
             },
-            contents: requestContents
+            contents: requestHistory
           })
         });
 
