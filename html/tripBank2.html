@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>旅行基金記帳</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 16px;
+            background-color: #f9f9f9;
+        }
+        .bar-chart {
+            display: flex;
+            width: 100%;
+            max-width: 600px;
+            height: 50px;
+            border: 1px solid #000;
+            position: relative;
+            background-color: #eee;
+        }
+        .bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            overflow: hidden;
+            white-space: nowrap;
+            transition: width 0.3s ease;
+        }
+        .apple {
+            background-color: #4CAF50;
+            height: 100%;
+        }
+        .pear {
+            background-color: red;
+            height: 100%;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 700px;
+            margin-top: 12px;
+            background-color: #fff;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+    </style>
+    <script src="../js/auth.js"></script>
+    <script>
+        const currentUser = getLoggedInUser();
+        if (!currentUser) {
+            window.location.href = "../index.html";
+        }
+    </script>
+</head>
+<body>
+    <center>
+        <br>
+        <h1>✈️旅行基金💰</h1>
+
+        <!-- 記帳系統 -->
+        <div id="expense-system">
+            <h2 id="user-greeting"></h2>
+
+            <!-- 記帳輸入表單 -->
+            <form id="expense-form">
+                <label for="category">類別:</label>
+                <select id="category" required>
+                    <option value="入金">入金</option>
+                    <option value="機票">機票</option>
+                    <option value="酒店">酒店</option>
+                    <option value="交通">交通</option>
+                    <option value="餐飲">餐飲</option>
+                    <option value="景點">景點</option>
+                    <option value="購物">購物</option>
+                    <option value="其他">其他</option>
+                </select><br><br>
+
+                <label for="amount">金額:</label>
+                <input type="number" id="amount" step="any" required><br><br>
+
+                <label for="note">備註:</label>
+                <textarea id="note"></textarea><br><br>
+
+                <button type="submit" id="test">記帳</button>
+            </form>
+
+            <br>
+            <div class="bar-chart">
+                <div class="bar apple" id="apple-bar">總收入: Loading...</div>
+                <div class="bar pear" id="pear-bar">總支出: Loading...</div>
+            </div>
+            <br>
+            <hr>
+
+            <!-- 下拉列表選擇年份和月份 -->
+            <br>
+            <label for="select-year">選擇年份:</label>
+            <select id="select-year">
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+            </select>
+
+            <label for="select-month">選擇月份:</label>
+            <select id="select-month">
+                <option value="1">1月</option>
+                <option value="2">2月</option>
+                <option value="3">3月</option>
+                <option value="4">4月</option>
+                <option value="5">5月</option>
+                <option value="6">6月</option>
+                <option value="7">7月</option>
+                <option value="8">8月</option>
+                <option value="9">9月</option>
+                <option value="10">10月</option>
+                <option value="11">11月</option>
+                <option value="12">12月</option>
+            </select>
+
+            <button type="button" id="filter-button" onclick="filterRecords()">月結單查詢</button>
+
+            <!-- 顯示記帳記錄 -->
+            <div id="record-display" style="display: none;">
+                <h3 id="record-title"></h3>
+                <table id="expense-table">
+                    <thead>
+                        <tr>
+                            <th>操作</th>
+                            <th>類別</th>
+                            <th>金額</th>
+                            <th>備註</th>
+                            <th>日期</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- 顯示總額 -->
+            <div id="total-div">
+                <p><strong>總額:</strong> <span id="total-amount">Loading...</span></p>
+            </div>
+            <div class="bar-chart" id="record-bar">
+                <div class="bar apple" id="apple-bar2">請選擇</div>
+                <div class="bar pear" id="pear-bar2">月份</div>
+            </div>
+        </div>
+        <br><br>
+    </center>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-analytics.js";
+        import { getDatabase, ref, child, get, update, push } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDhjqsFWt7iKxnHlghBWQ9iXJxDTJ7aCkM",
+            authDomain: "fir-2022-32ba3.firebaseapp.com",
+            projectId: "fir-2022-32ba3",
+            storageBucket: "fir-2022-32ba3.appspot.com",
+            messagingSenderId: "836534365410",
+            appId: "1:836534365410:web:2db014936bfdb699e542bb",
+            measurementId: "G-J4GER0PP4M"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getDatabase(app);
+        const dbref = ref(db);
+
+        const loggedUser = getLoggedInUser() || "未知";
+        document.getElementById("user-greeting").textContent = `歡迎，${loggedUser}`;
+
+        const expenseForm = document.getElementById("expense-form");
+        const categoryInput = document.getElementById("category");
+        const amountInput = document.getElementById("amount");
+        const noteInput = document.getElementById("note");
+        const expenseTableBody = document.getElementById("expense-table").getElementsByTagName("tbody")[0];
+
+        function setBarPercentages(appleId, pearId, income, expense, incomeLabel, expenseLabel) {
+            const inc = Number(income) || 0;
+            const exp = Number(expense) || 0;
+            const total = inc + exp;
+
+            const appleWidth = total > 0 ? (inc / total) * 100 : 50;
+            const pearWidth = total > 0 ? (exp / total) * 100 : 50;
+
+            document.getElementById(appleId).style.width = appleWidth + "%";
+            document.getElementById(pearId).style.width = pearWidth + "%";
+            document.getElementById(appleId).innerText = incomeLabel;
+            document.getElementById(pearId).innerText = expenseLabel;
+        }
+
+        // 記帳表單送出
+        expenseForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const category = categoryInput.value;
+            const amount = parseFloat(amountInput.value);
+            const note = noteInput.value.trim();
+
+            if (isNaN(amount)) {
+                alert("請輸入有效金額");
+                return;
+            }
+
+            if (!confirm(`確認輸入嗎?\n${category}: ${amount}\n備註: ${note}`)) {
+                alert("取消成功.");
+                return;
+            }
+
+            await updateTotalAmount(category, amount);
+            await updateRecord(category, amount, note);
+            await startupload();
+
+            amountInput.value = "";
+            noteInput.value = "";
+            alert("Updated.");
+        });
+
+        // 月結單查詢（掛到 window 供按鈕呼叫）
+        window.filterRecords = function () {
+            const selectYear = document.getElementById("select-year");
+            const selectMonth = document.getElementById("select-month");
+            const recordDisplay = document.getElementById("record-display");
+            const recordTitle = document.getElementById("record-title");
+
+            const tempYear = selectYear.value;
+            const tempMonth = selectMonth.value;
+            let totalExpense = 0;
+            let totalIncome = 0;
+
+            recordDisplay.style.display = "block";
+            recordTitle.textContent = `${tempYear}年${tempMonth}月記帳記錄`;
+            expenseTableBody.innerHTML = "";
+
+            get(child(dbref, `User/tripBank/${tempYear}/${tempMonth}/`)).then((snapshot) => {
+                if (snapshot.exists()) {
+                    snapshot.forEach((childSnapshot) => {
+                        const childData = childSnapshot.val();
+                        const row = expenseTableBody.insertRow();
+                        const itemAmount = parseFloat(childData.金額) || 0;
+
+                        row.insertCell(0).textContent = childData.操作 || "";
+                        row.insertCell(1).textContent = (childData.類型 || "").toString().substring(0, 2);
+
+                        if (childData.類型 === "入金") {
+                            row.insertCell(2).textContent = itemAmount.toString().substring(0, 8);
+                            totalIncome += itemAmount;
+                        } else {
+                            row.insertCell(2).textContent = "-" + itemAmount;
+                            totalExpense += itemAmount;
+                        }
+
+                        row.insertCell(3).textContent = childData.備註 || "";
+                        row.insertCell(4).textContent = `${tempYear}年${tempMonth}月`;
+                    });
+                } else {
+                    const row = expenseTableBody.insertRow();
+                    const cell = row.insertCell(0);
+                    cell.colSpan = 5;
+                    cell.textContent = "本月暫無記帳記錄";
+                }
+
+                setBarPercentages(
+                    "apple-bar2",
+                    "pear-bar2",
+                    totalIncome,
+                    totalExpense,
+                    `${tempMonth}月收入: ${totalIncome.toFixed(2)}`,
+                    `${tempMonth}月支出: ${totalExpense.toFixed(2)}`
+                );
+            });
+        };
+
+        // 寫入單筆記帳記錄
+        async function updateRecord(category, amount, note) {
+            const snapshot = await get(child(dbref, "User/"));
+            const tripBankData = snapshot.val()?.tripBank || {};
+            const now = new Date();
+            const tempYear = tripBankData.year || now.getFullYear();
+            const tempMonth = tripBankData.month || (now.getMonth() + 1);
+
+            const newKey = push(child(ref(db), `User/tripBank/${tempYear}/${tempMonth}/`)).key;
+            await update(ref(db, `User/tripBank/${tempYear}/${tempMonth}/${newKey}`), {
+                類型: category,
+                金額: amount,
+                備註: note,
+                操作: loggedUser
+            });
+        }
+
+        // 更新總額、總收入、總支出
+        async function updateTotalAmount(category, amount) {
+            const snapshot = await get(child(dbref, "User/"));
+            const tripBankData = snapshot.val()?.tripBank || {};
+
+            let tempTotal = parseFloat(tripBankData.total) || 0;
+            let tempIncome = parseFloat(tripBankData.totalIncome) || 0;
+            let tempExpense = parseFloat(tripBankData.totalExpense) || 0;
+
+            if (category === "入金") {
+                tempTotal += amount;
+                tempIncome += amount;
+            } else {
+                tempTotal -= amount;
+                tempExpense += amount;
+            }
+
+            await update(ref(db, "User/tripBank"), {
+                total: tempTotal,
+                totalIncome: tempIncome,
+                totalExpense: tempExpense
+            });
+        }
+
+        // 載入總覽與更新日期
+        async function startupload() {
+            const d = new Date();
+            const snapshot = await get(child(dbref, "User/"));
+            const tripBankData = snapshot.val()?.tripBank || {};
+
+            const total = parseFloat(tripBankData.total) || 0;
+            const totalIncome = parseFloat(tripBankData.totalIncome) || 0;
+            const totalExpense = parseFloat(tripBankData.totalExpense) || 0;
+
+            document.getElementById("total-amount").innerHTML = total;
+            setBarPercentages(
+                "apple-bar",
+                "pear-bar",
+                totalIncome,
+                totalExpense,
+                `總收入: ${totalIncome}`,
+                `總支出: ${totalExpense}`
+            );
+
+            if (tripBankData.day !== d.getDate()) {
+                await update(ref(db, "User/tripBank"), {
+                    year: d.getFullYear(),
+                    month: d.getMonth() + 1,
+                    day: d.getDate()
+                });
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            startupload();
+        });
+    </script>
+</body>
+</html>

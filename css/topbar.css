@@ -1,0 +1,95 @@
+.topbar {
+  background-color: #333;
+  color: #fff;
+  padding: 5px 20px; /* 調整 topbar padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative; /* Topbar 保留在頁面上方的固定版面列 */
+  flex: 0 0 auto;
+  z-index: 10000;
+}
+
+/* 新增：將使用者狀態與漢堡選單靠右對齊 */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#user-bar {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #fff;
+}
+
+#logout-btn {
+  padding: 4px 10px;
+  background: #d9534f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#logout-btn:hover {
+  background: #c9302c;
+}
+
+.icon img {
+  width: 50px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.3s ease; /* 添加动画过渡效果 */
+}
+
+.icon:hover img {
+  transform: scale(1.2); /* 鼠标悬停时放大图标 */
+}
+
+.menu {
+  cursor: pointer;
+}
+
+.menu-bar {
+  width: 25px;
+  height: 3px;
+  background-color: #fff;
+  margin: 4px 0;
+}
+
+.dropdown-content {
+  position: absolute;
+  background-color: #555;
+  min-width: 100px;
+  z-index: 1;
+  padding: 0px;
+  border-radius: 5px;
+  top: 95%; /* 將下拉式表單移到 topbar 下方 */
+  right: 0;
+  width: 100%; /* 讓下拉式表單擴展至最左到最右 */
+  text-align: center; /* 將文字置中 */
+  overflow: hidden; /* 隐藏超出容器的内容 */
+  transition: max-height 0.3s ease; /* 添加動畫效果 */
+  max-height: 0; /* 初始時高度為 0 */
+}
+
+.dropdown-content.active {
+  max-height: 500px; /* 設置最大高度，根據內容自動調整 */
+}
+
+.dropdown-content a {
+  color: white;
+  padding: 10px 11px; /* 調整下拉選項的 padding */
+  text-decoration: none;
+  display: block;
+  font-size: 44px; /* 增加字體大小 */
+}
+
+.dropdown-content a:hover {
+  background-color: #333;
+}

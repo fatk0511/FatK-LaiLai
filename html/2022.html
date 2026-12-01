@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<title>FatK&LAILAI_LevelUP</title>
+<link rel="icon" href=ico.png>
+<link rel="stylesheet" href="topbar.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+* {
+  box-sizing: border-box;
+}
+div{font-size: 88%;}
+#content-title2{
+                position:relative;
+                top: 10px;
+                justify-content: center;
+                align-items: center;
+}
+#topbar {position: fixed;z-index: 200;top: 0px;}
+        a{text-decoration:none;}
+
+        .dir{
+            background-color: white;
+            width: 68%;
+            height: 280px;
+            border-style: solid;
+            border-color: #c5dbff;
+            border-radius: 38px;
+            opacity: 0.9;
+        }
+
+        #topbar a{color: #F0F0F0;}
+        #topbar a:hover{background-color: black;}
+body {
+  background-color:#d6e3f3; 
+  background-image: url('../images/background.jpg');
+  font-family: Helvetica, sans-serif;
+  padding: 0;
+  margin: 0;
+}
+html{
+	padding: 0;
+	margin: 0;
+}
+
+.Fixed{
+            position: fixed;
+            top: 0px;
+			width: 300%;
+            z-index: 200;
+}
+
+/* The actual timeline (the vertical ruler) */
+.timeline {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align : center;
+  top: 10px;
+}
+
+/* The actual timeline (the vertical ruler) */
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  background-color: white;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -3px;
+}
+
+/* Container around content */
+.container {
+  padding: 10px 40px;
+  position: relative;
+  background-color: inherit;
+  width: 50%;
+}
+
+/* The circles on the timeline */
+.container::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  right: -17px;
+  background-color: white;
+  border: 4px solid #FF9F55;
+  top: 15px;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Place the container to the left */
+.left {
+  left: 0;
+}
+
+/* Place the container to the right */
+.right {
+  left: 50%;
+}
+
+/* Add arrows to the left container (pointing right) */
+.left::before {
+  content: " ";
+  height: 0;
+  position: absolute;
+  top: 22px;
+  width: 0;
+  z-index: 1;
+  right: 30px;
+  border: medium solid white;
+  border-width: 10px 0 10px 10px;
+  border-color: transparent transparent transparent white;
+}
+
+/* Add arrows to the right container (pointing left) */
+.right::before {
+  content: " ";
+  height: 0;
+  position: absolute;
+  top: 22px;
+  width: 0;
+  z-index: 1;
+  left: 30px;
+  border: medium solid white;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent white transparent transparent;
+}
+
+/* Fix the circle for containers on the right side */
+.right::after {
+  left: -16px;
+}
+
+/* The actual content */
+.content {
+  padding: 10px 0px;
+  background-color: white;
+  position: relative;
+  border-radius: 6px;
+}
+
+/* Media queries - Responsive timeline on screens less than 600px wide */
+@media screen and (max-width: 600px) {
+  /* Place the timelime to the left */
+  .timeline::after {
+  left: 31px;
+  }
+  
+  /* Full-width containers */
+  .container {
+  width: 100%;
+  padding-left: 70px;
+  padding-right: 25px;
+  }
+  
+  /* Make sure that all arrows are pointing leftwards */
+  .container::before {
+  left: 60px;
+  border: medium solid white;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent white transparent transparent;
+  }
+
+  /* Make sure all circles are at the same spot */
+  .left::after, .right::after {
+  left: 15px;
+  }
+  
+  /* Make all right containers behave like the left ones */
+  .right {
+  left: 0%;
+  }
+}
+</style>
+
+<style type="text/css">
+	.img1{
+		border-radius:6px;
+		height: 298px;
+		width:200px;
+		vertical-align : middle;
+	}
+	
+	.img2{
+		width: 100%;
+		height: 100%;
+		max-height: 188px;
+		max-width: 280px;
+		object-fit: contain;
+		border-radius:6px;
+	}
+	
+	.img3{
+		width: 90%;
+		height: 90%;
+		max-width: 280px;
+	}
+	
+	
+</style>
+
+ <script type="text/javascript">
+ function popDiv(){
+  // 獲取div元素
+  var popBox = document.getElementById("popDiv");
+  var popLayer = document.getElementById("popLayer");
+
+  // 控制兩個div的顯示與隱藏
+  popBox.style.display = "block";
+  popLayer.style.display = "block";
+ }
+ function changeTime(){
+	//var gettime = document.getElementById("time");
+	//gettime.src="time.GIF";
+	var getdream = document.getElementById("dreamimg");
+	getdream.src="time.GIF";
+	popDream();
+ }
+ function popDiv2(){
+  // 獲取div元素
+  var popBox = document.getElementById("popDiv2");
+  var popLayer = document.getElementById("popLayer2");
+
+  // 控制兩個div的顯示與隱藏
+  popBox.style.display = "block";
+  popLayer.style.display = "block";
+ }
+ function popDream(){
+  // 獲取div元素
+   
+  var popBox = document.getElementById("popDream");
+  var popLayer = document.getElementById("popLayer3");
+
+  // 控制兩個div的顯示與隱藏
+  popBox.style.display = "block";
+  popLayer.style.display = "block";
+ 	 
+ }
+function popblack(){
+  // 獲取div元素
+  var popBox = document.getElementById("popblack");
+  var popLayer = document.getElementById("popLayer3");
+  // 控制兩個div的顯示與隱藏
+  popBox.style.display = "block";
+  popLayer.style.display = "block";
+ }
+ function closePop2022_02_11(){
+	let popDiv = document.getElementById("popDiv");
+	popDiv.style.display = "none";
+ }
+ function dlc2022_03_02(){
+	let popDiv = document.getElementById("dlc1");
+	popDiv.style.display = "block";
+ }
+ function closePop(){
+  // 獲取彈出視窗元素
+  let popDiv = document.getElementById("popDiv");
+  let popDiv2 = document.getElementById("popDiv2");
+  let popDream = document.getElementById("popDream");
+  let popblack = document.getElementById("popblack");
+	document.getElementById("dreamtext").innerHTML = "穿梭中..."
+
+  popDiv.style.display = "none";
+  popDiv2.style.display = "none";
+  popDream.style.display = "none";
+  popblack.style.display  = "none";
+ }
+ </script>
+ <style type="text/css">
+ #popDream{
+border-radius: 10px 10px 10px 10px;
+  display: none;
+  background-color: WHITE ;
+  z-index: 101;
+  width: 80%;
+  height: 80%;
+  position:fixed;
+  top:0;
+  right:0;
+  left:0;
+  bottom:0;
+  margin:auto;
+  white-space: nowrap;
+overflow:auto;
+text-overflow:ellipsis;
+}
+ #popblack{
+  display: none;
+  background-color: black;
+  opacity: 0.85;
+  z-index: 99;
+  width: 100%;
+  height: 100%;
+  position:fixed;
+  top:0;
+  right:0;
+  left:0;
+  bottom:0;
+  margin:auto;
+  white-space: nowrap;
+overflow:auto;
+text-overflow:ellipsis;
+}
+ #popDiv{
+border-radius: 10px 10px 10px 10px;
+  display: none;
+  background-color: WHITE ;
+  z-index: 201;
+  width: 80%;
+  height: 100%;
+  position:fixed;
+  top:0;
+  right:0;
+  left:0;
+  bottom:0;
+  margin:auto;
+  white-space: nowrap;
+overflow:auto;
+text-overflow:ellipsis;
+}
+  #popDiv2{
+border-radius: 10px 10px 10px 10px;
+  display: none;
+  background-color: WHITE ;
+ 
+z-index:101;
+position:fixed;
+  width: 100%;
+  height: 60%;
+ 
+  top:0;
+  right:0;
+  left:0;
+  bottom:0;
+  margin:auto;
+  white-space: nowrap;
+overflow:auto;
+text-overflow:ellipsis;
+
+ }
+ /* 關閉按鈕樣式 */
+ #popDream .close a {
+  text-decoration: none;
+  color: #f8f8f8;
+ }
+ /* 彈出介面的關閉按鈕 */
+ #popDream .close{
+  text-align: right;
+  margin-right: 15px;
+  background-color: #97DAFF;
+ }
+ #popDiv .close a {
+  text-decoration: none;
+  color: #f8f8f8;
+ }
+ /* 彈出介面的關閉按鈕 */
+ #popDiv .close{
+  text-align: right;
+  margin-right: 15px;
+  background-color: #97DAFF;
+ }
+ #popDiv2 .close a {
+  text-decoration: none;
+  color: #f8f8f8;
+ }
+ /* 彈出介面的關閉按鈕 */
+ #popDiv2 .close{
+  text-align: right;
+  margin-right: 15px;
+  background-color: #97DAFF;
+ }
+ #popDiv p{
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+ }
+#popDiv2 p{
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+ }
+#popDream p{
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+ }
+ #poploadingDiv{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background-color: WHITE ;
+            z-index: 101;
+            height: 100%;
+            position:fixed;
+            top:0;
+            right:0;
+            left:0;
+            bottom:0;
+            margin:auto;
+            white-space: nowrap;
+            overflow:auto;
+            text-overflow:ellipsis;
+        }
+        #poploadingDiv img{
+            width: 100%;
+            max-height: 100%;
+            max-width: 100%;
+        }
+ </style>
+ <script>
+var switchon=1;
+function oct(){
+	document.getElementById("oct").style.display = "block";
+}
+function aug(){
+	document.getElementById("aug").style.display = "block";
+}
+function july(){
+	let text;
+	let person = prompt("此月份傳出的可怕叫聲", "");
+	if (person != "二姑") {
+		alert("提示:日文,親戚.");
+	} else {
+		alert("呢度乜都冇.")
+		document.getElementById("july").style.display = "block";
+	}
+}
+function popspell() {
+  let text;
+  let person = prompt("Try enter your spell:", "");
+  if (person != "番9點6點35分都5訓") {
+    alert("SPELL:番9點6點35分都5訓");
+  } else {
+    alert("When(愛!=0)\n{\n   Switch(Love)\n  {\n    case KK LOVE LAILAI:\n                              NOT ENOUGH;\n    case LAILAI LOVE KK:\n                              NOT ENOUGH;\n    case LAILAI LOVE KK && KK LOVE LAILAI\n                              LOVE FOREVER;\n  }\n}");
+  }
+}
+function popspell2022_02_24() {
+  let text;
+  let person = prompt("你中2邊個日出多D?", "A,B");
+  if (person == "A") {
+	alert('希望你2個都中2.XD')
+	document.getElementById("feb3").style.display = "block";
+	document.getElementById("feb1").style.display = "none";
+	document.getElementById("feb2").style.display = "none";
+	//window.location.href='../images/2022_img/2022-02-24_pop3.jpg';
+  } else if(person =="B") {
+	alert('希望你2個都中2.XD')
+	document.getElementById("feb2").style.display = "block";
+	document.getElementById("feb3").style.display = "none";
+	document.getElementById("feb1").style.display = "none";
+	//window.location.href='../images/2022_img/2022-02-24_pop2.png';
+  }
+  else{
+	  alert('我係彩蛋~~景然比你搵到我:)')
+	  document.getElementById("feb1").style.display = "block";
+	  document.getElementById("feb2").style.display = "none";
+	  document.getElementById("feb3").style.display = "none";
+	  //window.location.href='../images/2022_img/2022-02-24_pop1.jpg';
+  }
+}
+function may(){
+	//window.location.href='../images/2022_img/2022-05-DLC.jpg';
+	document.getElementById("may").style.display = "block";
+}
+</script>
+</head>
+<body>
+
+<!--<div id="poploadingDiv"><img src="Loading.gif" width="100%" style="width: 100%;max-height: 100vh;max-width: 100%;"></div>-->
+	<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDhjqsFWt7iKxnHlghBWQ9iXJxDTJ7aCkM",
+    authDomain: "fir-2022-32ba3.firebaseapp.com",
+    projectId: "fir-2022-32ba3",
+    storageBucket: "fir-2022-32ba3.appspot.com",
+    messagingSenderId: "836534365410",
+    appId: "1:836534365410:web:2db014936bfdb699e542bb",
+    measurementId: "G-J4GER0PP4M"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+	
+	//以下測試---------------------------------------------------------
+	import {getDatabase, ref, set, child, get, update, push, onChildAdded, onChildChanged, onChildRemoved} from "https://www.gstatic.com/firebasejs/9.8.1/firebase-database.js";
+	const db = getDatabase();
+	const dbref = ref(db);
+	var pointx = 2;
+	var codex = 1;
+	var dreamSL = 1;
+	var a1 = document.getElementById("a1");
+	var a2 = document.getElementById("a2");
+	var getTime = document.getElementById("time");
+	var btn1 = document.getElementById("btn1");
+	var btn2 = document.getElementById("btn2");
+	var btn3 = document.getElementById("btn3");
+
+	var btn4 = document.getElementById("btn4");
+	var btn44 = document.getElementById("btn44");
+	var btn45 = document.getElementById("btn45");
+
+	var btn5 = document.getElementById("btn5");
+	var btn6 = document.getElementById("btn6");
+	var btn7 = document.getElementById("btn7");
+	var btn8 = document.getElementById("btn8");
+	var btn9 = document.getElementById("btn9");
+	var btn10 = document.getElementById("btn10");
+	var btn11 = document.getElementById("btn11");
+	var btn12 = document.getElementById("btn12");
+	var btn13 = document.getElementById("btn13");
+	var btn14 = document.getElementById("btn14");
+	var btn15 = document.getElementById("btn15");
+	var btn16 = document.getElementById("btn16");
+	var btn17 = document.getElementById("btn17");
+	var btn18 = document.getElementById("btn18");
+	var btn19 = document.getElementById("btn19");
+	var btn20 = document.getElementById("btn20");
+	var btn21 = document.getElementById("btn21");
+	var btn22 = document.getElementById("btn22");
+	var btn23 = document.getElementById("btn23");
+	var btn24 = document.getElementById("btn24");
+	var btn25 = document.getElementById("btn25");
+	var btn26 = document.getElementById("btn26");
+	var btn27 = document.getElementById("btn27");
+	var btn28 = document.getElementById("btn28");
+	var btn29 = document.getElementById("btn29");
+	var btn30 = document.getElementById("btn30");
+
+	/*a1.addEventListener('click', showBlack);
+	a2.addEventListener('click', showBlack);
+	getTime.addEventListener('click', showTime);
+	btn1.addEventListener('click', btnaction);
+	btn2.addEventListener('click', btnaction);
+	btn3.addEventListener('click', btnaction);
+	btn5.addEventListener('click', btnaction);
+	btn4.addEventListener('click', btnaction2);
+	btn6.addEventListener('click', check);
+	btn7.addEventListener('click', btnaction);
+	btn8.addEventListener('click', btnaction);
+	btn9.addEventListener('click', addPool);
+	btn10.addEventListener('click', testbtn);
+	btn11.addEventListener('click', btnaction);
+	btn12.addEventListener('click', btnaction);
+	btn13.addEventListener('click', dreamPoolcheck);
+	btn14.addEventListener('click', dreamPoolnext);
+	btn15.addEventListener('click', dreamPoolprev);
+	btn16.addEventListener('click', btnaction);
+	btn17.addEventListener('click', btnaction);*/
+	btn18.addEventListener('click', btnaction);
+	btn19.addEventListener('click', btnaction);
+	btn20.addEventListener('click', btnaction);
+	btn21.addEventListener('click', btnaction);
+	btn22.addEventListener('click', btnaction);
+	btn23.addEventListener('click', btnaction);
+	btn24.addEventListener('click', btnaction);
+	btn25.addEventListener('click', btnaction);
+	btn26.addEventListener('click', btnaction);
+	btn27.addEventListener('click', btnaction);
+	btn28.addEventListener('click', btnaction);
+	btn29.addEventListener('click', btnaction);
+	btn30.addEventListener('click', btnaction);
+	btn44.addEventListener('click', btnaction2);
+	btn45.addEventListener('click', btnaction2);
+	function testbtn(){
+		alert("未到開獎日期.");
+	}
+	
+	//以下dreamPoolCheck測試---------------------------------------------------------
+	function dreamPoolcheck2(t,s){
+		//alert(t);
+		if(s==1){
+			get(child(dbref, "User/LAILAI/dreampool/"+ t)).then((snapshot)=>{
+				if(snapshot.val()){
+					dreamUpdate(t);
+				}else{
+					dreamPoolnext();
+				}
+			});
+		}else{
+			get(child(dbref, "User/LAILAI/dreampool/"+ t)).then((snapshot)=>{
+				if(snapshot.val()){
+					dreamUpdate(t);
+				}else{
+					dreamPoolprev();
+				}
+			});
+		}
+	}
+	function dreamPoolprev(){
+		if(dreamSL==1){
+			alert("無啦，最底啦！")
+		}else{
+			dreamSL= dreamSL -1;
+			//alert("prev"+dreamSL);
+			dreamPoolcheck2("dream"+dreamSL,0);
+		}
+	}
+	function dreamPoolnext(){
+		if(dreamSL>=9){
+			alert("無啦，最盡啦！")
+		}else{
+			dreamSL = dreamSL +1;
+			//alert("next"+dreamSL);
+			dreamPoolcheck2("dream"+dreamSL,1);
+		}
+	}
+	function dreamPoolcheck(){
+		dreamSL =1;
+		get(child(dbref, "User/LAILAI/dreampool/"+"dream1")).then((snapshot)=>{
+			if(snapshot.val()){
+				dreamUpdate("dream1");
+			}else{
+				dreamPoolnext();
+			}
+		});
+		popDream();
+	}
+	//以下showBlack測試---------------------------------------------------------
+	function showBlack(){
+		popblack();
+	}
+	//以下Dream測試---------------------------------------------------------
+	function showTime(){
+		var yesno = confirm('確定使用積分嗎？');
+		if(yesno){
+			get(child(dbref, "User/")).then((snapshot)=>{
+					if(snapshot.exists()){
+						if(snapshot.val().LAILAI.point<1){
+							alert("沒有足夠的積分.");
+							closePop();
+						}else{
+							get(child(dbref, "User/")).then((snapshot)=>{
+								var count=snapshot.val().LAILAI.dream.count;
+								alert("不建議短時間內重複抽奬\n ***能往返的時空共 "+count+"個！***");
+								var r = Math.floor(Math.random()*count+1);
+								var temp="dream"+r;
+								dreamSL=r;
+								setTimeout(dreamUpdate, 1300, temp);
+								dreamPool(temp);
+								
+								var tempPoint = snapshot.val().LAILAI.point;
+								tempPoint = tempPoint - 1;
+								update(ref(db, "User/"+ "LAILAI"),{
+									point: tempPoint,
+								});
+							});
+						}
+					}
+			});
+		}else{
+			alert("取消成功.");
+			closePop();
+		}
+	}
+	function dreamUpdate(t){
+   	get(child(dbref, "User/LAILAI/dream/" + t)).then((snapshot)=>{
+			//alert(snapshot.val().value);
+			document.getElementById("dreamtext").innerHTML = snapshot.val().value;
+			var getdream = document.getElementById("dreamimg");
+			getdream.src=t+".jpg";
+		});
+
+		popblack();
+	}
+	function dreamPool(t){
+		get(child(dbref, "User/LAILAI/dream/"+t)).then((snapshot)=>{
+			const updates = {};
+			updates["User/"+ "LAILAI/dreampool/"+t] = t;
+			update(ref(db), updates);
+		});
+	}
+	//以下check測試---------------------------------------------------------
+	function check(){
+		get(child(dbref, "User/")).then((snapshot)=>{
+			if(snapshot.exists()){
+				if(snapshot.val().LAILAI.pool.count==0){
+					alert("奬池空空如也.");
+				}else if(snapshot.val().LAILAI.pool.count==1){
+					alert(snapshot.val().LAILAI.pool.name1);
+				}else if(snapshot.val().LAILAI.pool.count==2){
+					alert(snapshot.val().LAILAI.pool.name1+"\n"+
+					snapshot.val().LAILAI.pool.name2);
+				}else if(snapshot.val().LAILAI.pool.count==3){
+					alert(snapshot.val().LAILAI.pool.name1+"\n"+
+					snapshot.val().LAILAI.pool.name2+"\n"+
+					snapshot.val().LAILAI.pool.name3);
+				}
+				else{
+					alert(snapshot.val().LAILAI.pool.name1+"\n"+
+					snapshot.val().LAILAI.pool.name2+"\n"+
+					snapshot.val().LAILAI.pool.name3+"\n"+
+					snapshot.val().LAILAI.pool.name4);
+				}
+			}
+		});	
+	}
+	//以下updateCode優惠卷測試---------------------------------------------------------
+	function updateCode(){
+		get(child(dbref, "User/")).then((snapshot)=>{
+			if(snapshot.exists()){
+				if(codex==1){
+					var tempCode = snapshot.val().LAILAI.code;
+					tempCode = tempCode + 1;
+					update(ref(db, "User/"+ "LAILAI"),{
+						code: tempCode,
+					});
+					alert("公氣獲得優惠卷+1.");
+				}else{
+					codex=codex-1;
+					var yesno = confirm('確定使用嗎？');
+					if(yesno){
+						get(child(dbref, "User/")).then((snapshot)=>{
+							if(snapshot.exists()){
+								if(snapshot.val().LAILAI.code<=0){
+									alert("沒有足夠的優惠卷.");
+								}else{
+									alert("購買成功.");
+									var tempCode = snapshot.val().LAILAI.code;
+									tempCode = tempCode - 1;
+									update(ref(db, "User/"+ "LAILAI"),{
+										code: tempCode,
+									});
+								}
+							}
+						});
+					}else{
+						alert("取消成功.");
+					}
+				}
+				
+			}
+		});
+	}
+	//以下updatePoint測試---------------------------------------------------------
+	function updatePoint(){
+		get(child(dbref, "User/")).then((snapshot)=>{
+			if(snapshot.exists()){
+				var tempPoint = snapshot.val().LAILAI.point;
+				if(pointx==2){
+					tempPoint = tempPoint + 10;
+					alert("成功+10 point.");
+				}else if(pointx==3){
+					tempPoint = tempPoint - 50;
+					alert("成功.");
+				}else{
+					tempPoint = tempPoint + 15;
+					alert("成功+15 point.(待審核)");
+				}
+				update(ref(db, "User/"+ "LAILAI"),{
+						point: tempPoint,
+					});
+			}
+		});
+	}
+	//以下addpool測試---------------------------------------------------------
+	function addPool(){
+		var yesno = confirm('確定使用積分嗎？');
+		if(yesno){
+			let temp = prompt("輸入想要的禮物:");
+			if(temp==null){
+				alert("取消成功.");
+			}else{
+				get(child(dbref, "User/")).then((snapshot)=>{
+					if(snapshot.exists()){
+						if(snapshot.val().LAILAI.point<50){
+							alert("沒有足夠的積分.");
+						}else{
+							alert("加入成功.");
+							var count = snapshot.val().LAILAI.pool.count;
+							count = count +1;
+							var tempName = "name" + count;
+							update(ref(db, "User/"+ "LAILAI/pool"),{
+								count: count
+							});
+							const updates = {};
+							updates["User/"+ "LAILAI/pool/"+tempName] = temp;
+							update(ref(db), updates);
+						
+							var tempPoint = snapshot.val().LAILAI.point;
+							tempPoint = tempPoint - 50;
+							update(ref(db, "User/"+ "LAILAI"),{
+								point: tempPoint,
+							});
+						}
+					}
+				});
+			}
+		}else{
+			alert("取消成功.");
+		}
+	}
+	//以下btnAction2測試---------------------------------------------------------
+	function btnaction2(){
+		var getID = event.target.id;
+		get(child(dbref, "User/" + getID)).then((snapshot)=>{
+			if(snapshot.exists()){
+				if(snapshot.val().value==99){
+					pointx=3;
+					let temp = prompt("積分解鎖50分(1)或用優惠卷(2)解鎖:", "1 or 2");
+					if(temp==1){
+						updatePoint();
+						update(ref(db, "User/"+ getID),{
+						name: "打開",
+						value: 0
+					});
+					}else if(temp==2){
+						alert("已暫停使用優惠卷.")
+					}else{
+						alert("出現錯誤或取消.")
+					}
+				}else{
+					document.getElementById("dlc1").style.display = "block";
+					document.getElementById("dlc2").style.display = "block";
+					document.getElementById("dlc3").style.display = "block";
+				}
+			}
+		});
+	}
+	//以下btnAction測試---------------------------------------------------------
+	function btnaction(){
+		var getID = event.target.id;
+		//alert(getID);
+		get(child(dbref, "User/" + getID)).then((snapshot)=>{
+			if(snapshot.exists()){
+				if(snapshot.val().value==1){
+					updateCode();
+					update(ref(db, "User/"+ getID),{
+						value: 0
+					});
+				}else if(snapshot.val().value==2){
+					pointx=2;
+					updatePoint();
+					update(ref(db, "User/"+ getID),{
+						value: 0
+					});
+				}else if(snapshot.val().value==3){
+					pointx=1;
+					let comm = prompt("回覆:", "回覆將會被審核");
+					if(comm==null){
+						alert("取消成功.");
+					}else{
+						alert("回覆已送出.")
+						update(ref(db, "User/"+ getID),{
+							pm: comm 
+						});
+						updatePoint();
+						update(ref(db, "User/"+ getID),{
+						value: 0
+						});
+					}
+				}else if(snapshot.val().value==4){
+					alert("解鎖年尾抽奬活動(11月24開奬)");
+					updatePoint();
+					update(ref(db, "User/"+ getID),{
+					value: 0
+					});
+				}else{
+					alert("優惠卷已領/已簽到/已留言.");
+				}
+			}
+		});
+	}
+	//以下autoupdate背景測試---------------------------------------------------------
+	function testAutoupdate(){
+		get(child(dbref, "User/")).then((snapshot)=>{
+			if(snapshot.exists()){
+				document.getElementById("showName").innerHTML = "用戶:" + snapshot.val().LAILAI.name;
+				document.getElementById("showPoint").innerHTML = "積分:" + snapshot.val().LAILAI.point;
+				document.getElementById("showCode").innerHTML = "優惠卷數量:" + snapshot.val().LAILAI.code;
+				btn4.innerHTML = snapshot.val().btn4.name;
+				btn44.innerHTML = snapshot.val().btn44.name;
+				btn45.innerHTML = snapshot.val().btn45.name;
+				alert("test");
+			}
+		});
+	}
+//<!--Startup FUN--------------------------------------------------------------------------------------------------------------------------------------------------------------------->
+function startupload(){
+            get(child(dbref, "User/")).then((snapshot)=>{
+                document.getElementById("topbarpoint").innerHTML = snapshot.val().LAILAI.point;
+				document.getElementById("topbarpoint2").innerHTML = snapshot.val().LAILAI.point;
+                document.getElementById("bottomdate").innerHTML = snapshot.val().LAILAI.bottom;
+				document.getElementById("btn3show").innerHTML = "LAILAI:&nbsp;" + snapshot.val().btn3.pm;
+				document.getElementById("btn8show").innerHTML = "LAILAI:&nbsp;" + snapshot.val().btn8.pm;
+				document.getElementById("btn17show").innerHTML = "LAILAI:&nbsp;" + snapshot.val().btn17.pm;
+				document.getElementById("btn19show").innerHTML = "LAILAI:&nbsp;" + snapshot.val().btn19.pm;
+				document.getElementById("btn21show").innerHTML = "LAILAI:&nbsp;" + snapshot.val().btn21.pm;
+				document.getElementById("btn23show").innerHTML = "LAILAI:&nbsp;" + snapshot.val().btn23.pm;
+				document.getElementById("btn24show").innerHTML = "LAILAI:&nbsp;" + snapshot.val().btn24.pm;
+				document.getElementById("btn26show").innerHTML = "LAILAI:&nbsp;" + snapshot.val().btn26.pm;
+				document.getElementById("btn28show").innerHTML = "LAILAI:&nbsp;" + snapshot.val().btn28.pm;
+            });
+        }
+	    window.onload = function() {setInterval(startupload, 1000);}
+
+//#region 每日簽到 FUN -->
+var DailyCheck = document.getElementById("DailyCheck");
+  var DailyCheck2 = document.getElementById("DailyCheck2");
+  DailyCheck.addEventListener('click', DailyCheckAction);
+  DailyCheck2.addEventListener('click', DailyCheckAction);
+	var Today=new Date();
+	//alert(Today.getDate());
+	function DailyCheckAction(){
+		const temp = confirm("每日簽到?");
+		if(temp){
+			get(child(dbref, "User/")).then((snapshot)=>{
+				if(snapshot.val().LAILAI.today!=Today.getDate()){
+					var tempPoint = snapshot.val().LAILAI.point;
+					tempPoint = tempPoint + 1;
+					update(ref(db, "User/"+ "LAILAI"),{
+						point: tempPoint,
+						today: Today.getDate()
+					});
+					alert("簽到成功.");
+				}else{
+					alert("已經簽到.");
+				}
+            });
+		}else{
+			alert("Cancelled.")
+		}
+	}
+//#endregion 每日簽到 FUN END-->
+</script>
+<a id="top"></a>
+<!-- CONTENT TITLE -->
+<div id="content-title2">
+	<center>
+		<a id="top" href="#bottom">&#128640;(我係一架好神奇GE火箭)</a>
+	</center>
+</div>
+<!-- CONTENT TITLE END -->
+<div class="timeline">
+   <div class="container left">
+    <div class="content">
+      <h2><font color=white>&#128143;<span style="background-color: #FF9797">2022-01-03 [LV.888]</font></span>&#128081;</h2>
+      <p>
+		&#128146;&#128145;2022年最開心一日<br>
+		沒有之一.&#128107;<br>
+		<img class="img2" src="../images/2022_img/2022-01-03.png"></a><br>
+		<font size=2>(相片僅供參考:不是當天)</font><br><br>
+		&#128147;多謝你愛上那個滿身缺點的我.&#128149;<br>
+		<font size=2>&#128541;(澳門仲有邊個湖邊我地未坐過...)<br></font>
+		<font size=1 color=white>(如果已經無曬話題~坐曬澳門所有湖..<br>
+		你仲願意陪我..一直落去嗎?)</font>(Ctrl+A)
+	  </p>
+    </div>
+  </div>
+  <div class="container right">
+    <div class="content">
+      <h2>2022-01-0? [LV.9]</h2>
+      <p>
+		&#128075;我隻手好香呀!!! ლ（´∀`ლ）<br>
+		<img class="img2" src="../images/2022_img/2022-01-0X.jpg"></a><br>
+		&#128538;&#128538;&#128538;
+	  </p>
+	  <h2>2022-01-11 [LV.10]</h2>
+	  <h3>&#9977;運動日</h3>
+	  &#128518;個傻笑想點~~<br>
+	  &#128540;睇100次笑101次<br><br>
+	  <iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/aewPQQd5qQA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+	(&#129325;激嬲我就外流比人睇)<br>
+    </div>
+  </div>
+  <div class="container left">
+    <div class="content">
+      <h2>2022-01-16 [LV.11]</h2>
+      <p>
+		&#128064;睇熊貓貓~轉呀~轉呀&#128060;<br>
+		<iframe class=img3  width="560" height="315" src="https://www.youtube.com/embed/COQt8E30fno" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+		<br><font size=2>(石排灣郊野公園)</font></a><br><br>
+		&#128248;LAILAI好靚靚~&#129322;(吹哨~吹哨~)<br>
+		(&#129300;到底係影得好定MODEL本身靚)
+		<img class="img3" src="../images/2022_img/2022-01-16_1.jpg"></a><br><br>
+		我做廢人GE一日,&#129313;<br>
+		好野~5洗林去邊,&#128692;<br>
+		中2放空就放空~又5洗林食乜,&#127837;<br>
+		你呀~下次5洗請甘貴貴加啦.&#128565;<br>
+		~爽~爽~爽~~爽~爽~&#128563;<br>
+		<img class="img3" src="../images/2022_img/2022-01-16_2.jpg"></a><br>
+		
+		<font size=2>&#128541;(多謝LAILAI~BB~請食飯飯)<br></font>
+		<a href="https://www.youtube.com/watch?v=aIxF_2wtPwc"><font size=1>&#127765;&&#128721;</font></a><br>
+		<font color=white>願你的白月光，也是相伴一生的朱砂痣!</font>(Ctrl+A)
+	  </p>
+    </div>
+  </div>
+   <div class="container right">
+    <div class="content">
+      <h2>2022-01-23 [LV.12]</h2>
+      <p>
+		&#129325;.我件衫好香呀 ⁄(⁄ ⁄•⁄ω⁄•⁄ ⁄)⁄<br>
+		<img src="../images/2022_img/2022-01-23.png"><br>
+		<font size=2>&#128164;&#128164;&#128164;訓左個靚教.爽<br></font>
+	  </p>
+    </div>
+  </div>
+   <div class="container left">
+    <div class="content">
+      <h2><font color=white>&#128143;<span style="background-color: #97DAFF">2022-01-28 [LV.13_14]</font></span>&#128081;</h2>
+      <p>
+		<h3>VR_days.</h3>
+		晴天寶寶~LAILAI.
+		<img class="img3" src="../images/2022_img/2022-01-28_1.jpg"><br>
+		<font size=2>&#128069;隻腳好好J<br></font><br>
+		&#129412;騎馬仔&#129351;<br>
+		<img class="img3" src="../images/2022_img/2022-01-28_2.jpg"><br><br>
+		123~ 牽著手&#128107;<br> 456~ 抬起頭 &#127917;<br>
+		<div id="popLayer">
+		789~ 
+		<a id="a1" onclick="popDiv();">&#128640;</a>
+		我們私奔到月球&#127773;<br>
+		</div>
+
+	
+		<a href="https://www.youtube.com/watch?v=IFTZtuXKzFs"><img class="img3" src="../images/2022_img/2022-01-28_3.jpg"><br>
+		 <font size=1>MAYDAY五月天 [ 私奔到月球 ]</font><br>
+		</a>
+		&#127751;&#128704;&#128069;
+	  </p>
+    </div>
+  </div>
+    <div class="container right">
+    <div class="content">
+      <h2>2022-01-29 [LV.15]</h2>
+      <p>
+		<h3>&#128563;大日子&#129378;</h3>
+		發現LAILAI好中2比YEAH!&#129310;<br>
+		&#128166;呢張隻腳都好好J&#128069;<br>
+		<img class="img3" src="../images/2022_img/2022-01-29_1.jpg"><br>
+		<font size=2>又帶我食好西	(｡•﹃•｡)<br></font><br>
+		<font size=2 color=green>~~ERROR404~~<br>
+		見..家...長....<br>
+		報.........告.!<br>
+		位於 0x000lsk1314520ktl的指令參考位於<br> 0x000103051124的記憶體.<br>該記憶不能為[READ].<br>
+		失去所有相關記憶.請按<a href="javascript:alert('網站大型更新次數: 04');">[確定]</a>終止程式</font>
+		
+		<img class="img3" src="../images/2022_img/2022-01-29_2.jpg"><br>
+		<font color=white>好撚緊張呀~屌你老母.</font>(Ctrl+A)<br>
+		&#127846;&#128269;&#127789;
+	  </p>
+    </div>
+
+	</div>
+      <div class="container left">
+    <div class="content">
+      <h2>2022-02-01 [LV.16]</h2>
+      <p>
+		<h3>&#127879;!~新年快樂~!&#127878;</h3>
+		<img class="img3" src="../images/2022_img/2022-02-01_1.png"><br>
+		<font size=1>(&#127887;補番倒數,新一年多多指教&#127886;)<br></font><br>
+		同LAILAI 第一次影貼紙相<br>
+		<font size=1>[date: 2022-02-02]<br></font>
+		<img class="img3" src="../images/2022_img/2022-02-012_2.jpg"><br>
+		<font size=1>(.希望以後每一年....<br>都可以甘開心我GE小公主&#128120;)<br></font><br>
+		<img src="../images/2022_img/2022-02-01_3.png" width=98 height=90><br>
+	  </p>
+    </div>
+  </div>
+        <div class="container right">
+    <div class="content">
+      <h2>2022-02-02 [LV.17]</h2>
+      <p>
+		<h3>食飯飯~竇利是🧧</h3>
+		<img class="img2" src="../images/2022_img/2022-02-02.jpg"><br>
+		HI~祝LAILAI全家<br>
+如龍似虎! &#128005;<br>
+龍驤虎步! &#128005;<br>
+虎嘯祥瑞! &#128005;<br>
+虎氣沖天! &#128005;<br>
+鷹揚虎視! &#128005;<br>
+將門虎子! &#128005;<br>
+龍騰虎嘯! &#128005;<br>
+降龍伏虎! &#128005;<br>
+虎威笙風! &#128005;<br>
+龍騰虎躍! &#128005;<br>
+虎躍新程! &#128005;<br>
+🧨身體健康! 
+新年快樂! 🧨
+	  </p>
+    </div>
+  </div>
+       <div class="container left">
+    <div class="content">
+      <h2>2022-02-04 [LV.18]</h2>
+      <p>
+		<h3>.簡單.幸福</h3>
+		<img class="img3" src="../images/2022_img/2022-02-04.jpg"><br>
+		<font size=1>😍Love formula:😍<br>!~Is you plus me~!<br></font><br>
+	  </p>
+	  <h2>2022-02-06 [LV.19]</h2>
+	   <p>
+		<h3>今日發生左個意外🤕</h3>
+		🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻<br>
+		🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻<br>
+		🧔🏻🧔🏻🧔🏻🧔🏻同叔叔打左個車輪🧔🏻🧔🏻🧔🏻🧔🏻<br>
+		🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻<br>
+		🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻🧔🏻<br><br>
+		<font size=1>🧔🏻~全劇完~🧔🏻<br></font><br>
+	  </p>
+    </div>
+  </div>
+         <div class="container right">
+    <div class="content">
+      <h2>2022-02-11 [LV.20]</h2>
+      <p>
+		<h3>~ERROR404~</h3>
+
+		<font size=2>🌈此日為彩蛋🥚<br></font>
+		<font size=1>請乘坐
+		火箭<a href="javascript:alert('.邊有甘易比你搵到呀~傻豬');">&#128640;</a>
+		前往.🙏<br></font><br>
+		<a href="javascript:alert('.都5係我呀~傻豬');"><img src="../images/2022_img/2022-02-11.gif" width=98 height=90><br></a>
+		
+	  </p>
+    </div>
+  </div>
+  <div class="container left">
+    <div class="content">
+      <h2>2022-02-13 [LV.21]</h2>
+      <p>
+	  抄✍🏻抄✍🏻抄✍🏻抄✍🏻抄✍🏻<br>
+		龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 龔天麗! 
+		Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! Tina! <br>
+	 <font size=1>🗣Tina!🗣龔天麗!🗣Tina!🗣龔天麗!🗣Tina!🗣龔天麗!<br></font><br>
+	 </p>
+    </div>
+	  <div id="popDiv" >
+			<div class="close">
+				<a href="javascript:void(0)" onclick="closePop2022_02_11()"> .我係一個叉[X].</a>
+			</div>
+				 <h2>2022-02-11 [LV.20]</h2>
+		<p>
+		<h3> 叻女WO甘都搵到( ´･ω･)ﾉ(._.`)</h3>
+		<font size=2>🌈以下內容含有18禁內容🥚<br></font>
+		<img src="../images/2022_img\2022-02-11.jpg" width=220 height=280><br>
+		<font size=1>(相片僅供參考:圖文不符)<br></font>
+		是咁的...<br>
+		今日有人話全日陪我,,我好開心甘等到放工,,<BR>點知佢要陪友友買野,,嬲爆,,🙂<BR>最後見到lailai個傻樣好快又開心番^3^<BR>
+		<font size=1>(題外話:我一唔開心就想食想甜野ufufu好食:)) <br></font>
+		當所有野都變得美好ge時候..我景然口賤..<br>睇乜9野wechat呀...😰😰😰<BR>
+		我真的..不願再看到你流淚..😢<br>
+		我真的..很愛很愛你,,<br>
+		-----------------------------------------<br>
+		車票:[從現在<font size=1> 1月3日</font> -> 未來<font size=1> 永遠</font>]<br>
+		<font color=white>車票:</font>[MOP:<font size=1>$1314520 </font><font color=white> -> 未來</font><font size=1 color=white> 永遠</font>]<br>
+		-----------------------------------------<br>
+		💗🧡💛希望你我都5會中途轉車💛🧡💗<br>
+		<font size=1>(可能會嚇到你跳車^^)<br></font>
+		好舒服GE一個晚上	<br>👄Σ>―(〃°ω°〃)♡→💥<br><br>
+	<hr width=50% height=0.1px>
+	  </p>
+		</div>
+  </div>
+      <div class="container right">
+    <div class="content">
+      <h2><font color=white>🌹<span style="background-color: #FF9797">2022-02-14 [LV.22]</font></span>&#128081;</h2>
+      <p>
+		<h3>💘[*~.情人節快樂.~*]💌</h3>
+	    🍴最中2就林到咩食咩(泰國餐.正).<br>
+		🤗.多謝LAILAI~B.🤗<br>
+		- 香薰 (🙂🙂🙂🙂☻)<br>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 無線充電板(🙂🙂☻☻☻)<br>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 朱古力餅(🙂🙂🙂🙂🙂)<br>
+		<img class="img2" src="../images/2022_img/2022-02-14.jpg"><br>
+		<font size=1>💗🧡💛讓愛一直如初💛🧡💗</font><br>
+	  </p>
+	  <h2>2022-02-15 [LV.23]</h2>
+	   <p>
+	   『どんなときも傍にいたいんだ.』
+	   <iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/oPdIjsctolE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+		<font size=1>👏👏👏</font><br><br>
+		<a href="javascript:alert('.人生像一埸煙火,至少你我相遇令它變得盛大.');"><img src="../images/2022_img/2022-02-15.gif" width=68 height=128><br></a>
+		<font size=1>.我與你相遇🤗<br>.是我人生最盛大的花火🎆</font><br>
+	   </p>
+    </div>
+  </div>
+
+<div class="container left">
+    <div class="content">
+      <h2>2022-02-17 [LV.24]</h2>
+      <p>
+		<h1>Orz</h1>
+		<h2>📫LAILAI.十二戒條📰</h3>
+		<h4>第一條 - 『.....』</h4>
+		<h4>第二條 - 『.....』</h4>
+		<h4>第三條 - 『.....』</h4>
+		<h4>第四條 - 『.....』</h4>
+		<h4>第五條 - 『.....』</h4>
+		<h4>第六條 - 『.....』</h4>
+		<h4>第柒條 - 『.....』</h4>
+		<h4>第八條 - 『.....』</h4>
+		<h4>第狗條 - 『.....』</h4>
+		<h4>第十條 - 『.....』</h4>
+		<h4>第十一條 - 『.....』</h4>
+		<h4>第十二條 - 『.....』</h4>
+		<font size=1>🧙‍♂️rememberthemagicspell?
+		<a onclick="popspell()">[...]</a></font>
+	  </p>
+    </div>
+	
+  </div>
+   
+  <div class="container right">
+    <div class="content">
+      <h2>2022-02-23到25 [LV.25]</h2>
+      <p>
+		<h1>~路氹遊~</h1>
+		<h2>🌪️轉呀轉🚘</h2>
+		<iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/QbAW3HtRqgw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+		<h3>.順境.逆境 都陪你承受</h3>
+		<img class="img2" src="../images/2022_img/2022-02-24_1.jpg"><br>
+		<font size=1>愛情經歷過磨難,才會更加精彩</font><br>
+		(.一半喜🙂 .一半悲🙃)<br>
+		<h2>🙇‍♀️歡迎光臨~官也街</h2>
+		<img class="img3" src="../images/2022_img/2022-02-24_2.jpg"><br>
+		<font size=1>天麗做我GE私人導遊</font><br><br>
+
+		<h2>好靚好大GE日出呀🌅</h2>
+		<h4>🤤點解果日個葡撻特別好食?</h4>
+		<img class="img3" onclick="popspell2022_02_24()" src="../images/2022_img/2022-02-24_3.jpg"><br>
+		<font size=1>🥧請點擊上圖.🥧</font><br>
+		<center><img id="feb3" class="img2" src="../images/2022_img/2022-02-24_pop3.jpg" style="display:none"></center><br>
+		<center><img id="feb2" class="img2" src="../images/2022_img/2022-02-24_pop2.png" style="display:none"></center><br>
+		<center><img id="feb1" class="img2" src="../images/2022_img/2022-02-24_pop1.jpg" style="display:none"></center><br>
+	  </p>
+    </div>
+  </div>
+
+  <div class="container left">
+    <div class="content">
+      <h2>2022-02-28 [LV.26]</h2>
+      <p>
+		<h1>🥧飽+醉🍺</h1>
+		<h2>🥳壽喜燒</h2>
+		<img class="img1" src="../images/2022_img/2022-02-28_1.jpg"><br>
+		<h4>救命呀~有人借醉XX</h4>
+		<img class="img2" src="../images/2022_img/2022-02-28_2.jpg"><br>
+		<font size=1>🍺醉貓係咩樣加呢:)?<br>
+		<a href="javascript:alert('喵');">[呢邊有得睇a_a]</a>
+		<br></font>
+	  </p>
+    </div>
+  </div>
+  
+ 
+  <div class="container right">
+    <div class="
+content">
+      <h2>2022-03-02 [LV.27]</h2>
+      <p>
+		<h1>🌞好晒呀救命..🌞</h1>
+		<h2>👪好似多左個女甘:)</h2>
+		<iframe class="img3" width="560" height="315" src="https://www.youtube.com/embed/eJNUqHhe8U8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+		<font size=1>(孫逸仙大馬路休憩區)</font><br>
+		<font size=3>👫因為有你才敢做不一樣的自己❤<br>但係過山車都係要林林先🤪</font><br><br>
+		<h2>三月.March</h2>
+		<h3>🙏感謝你讓平凡的日子變得不平凡🙏</h3>
+		<img class="img3" src="../images/2022_img/2022-03-02_1.jpg"><br>
+		<font size=1>(~最近因疫情關係升級緩慢~)</font><br><br>
+		------三月份額外DLC(開放購買中)------<br>
+		購買解鎖內容 - [橫琴遊]<br><br>
+		<button onClick="dlc2022_03_02()" type="button">打開</button><br>
+	  </p>
+    </div>
+  </div>
+  
+	<div class="container right" id="dlc1" style="display:none">
+		<div class="content">
+			<button id="btn7" type="button" onClick="this.disabled=true">簽到+10分</button>
+			<h1>🇨🇳橫琴遊 - 正式開始!🏃</h1>
+			<h2><font color=white>🚴<span style="background-color: #FF9F55">2022-03-31 [LV:不明]</font></span>🥳</h2>
+			<img class="img1" src="../images/2022_img/2022-03-31_1.jpg"><br><br>
+			👉第一站：XX廣埸打卡📸
+			<img class="img2" src="../images/2022_img/2022-03-31_2.jpg"><br>
+			<font size=1>😫點解大陸d 路又長又大攰死.Orz...</font><br><br>
+			👉第二站：獅門娛樂天地🕹️<br>
+			🎢好彩個過山車5係好恐怖😱<br>
+			<img class="img2" src="../images/2022_img/2022-03-31_3.jpg"><br>
+			<font size=1>叻叻！👍</font><br>
+			<img class="img2" src="../images/2022_img/2022-03-31_4.jpg"><br><br>
+			<font size=1>等左成日都冇巴士番屋企ge...🚌</font><br>
+			<img class="img2" src="../images/2022_img/2022-03-31_5.jpg"><br>
+			<font size=1>🏍︎揸車車好好玩🏍︎</font><br><br>
+			👉第三站：踩單車去中央龨🚴<br>
+			<img class="img2" src="../images/2022_img/2022-03-31_6.jpg"><br>
+			<font size=1>希望可以同你去更多唔同地方,<br>
+			留下彼此更多回憶.🥰🥰🥰
+			</font><br><br>
+			<button id="btn8" type="button" onClick="this.disabled=true" disabled="disabled">回覆+15分</button><br><br>
+			<font size =4 color=pink id="btn8show">LAILAI:&nbsp;Loading....</font><br><br>
+			--------------------------<br>
+			<iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/Mb7owWs9y2Q" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+			<font size="1">生活很疲累<br>
+				工作很沈重<br>
+				放下一切 這幾天出去走走<br>
+				有些事情因為有你我才敢做🎢
+			</font>
+		</div>
+	</div>
+	
+  <div class="container left">
+    <div id="oImg" class="content">
+      <h2>2022-04-10 [LV.28]</h2>
+		👿今日係換床單ge好天氣。你話係5係？🚰<br>
+		<h2>2022-04-12 [LV.29]</h2>
+      行路番屋企過夜夜？
+		<img class="img2" src="../images/2022_img/2022-04-12_1.jpg"><br>
+		點解買野食都可以自拍癲完未？？
+		<img class="img2" src="../images/2022_img/2022-04-12_2.jpg"><br>
+		<font size=1>👿👿👿</font><br><br>
+		<h2>2022-04-16 [LV.30]</h2>
+		<h3>輕軌遊</h3>
+		Step 1:買飛飛<br>
+		<iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/wdvx7WH1gNU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br><br>
+		Step 2:等車車<br>
+		<img class="img2" src="../images/2022_img/2022-04-16.jpg"><br><br>
+		Step 3:上車車<br>
+		<iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/21GERzJb6Mw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br><br>
+		<h2>2022-04-18 [LV.31]</h2>
+		松山遊<br>
+		<img class="img2" src="../images/2022_img/2022-04-18.jpg"><br>
+		<font size=1>(二龍喉公園)</font><br><br>
+		<button id="btn1" type="button" onClick="this.disabled=true" disabled="disabled">㩒我拎取優惠卷減免8.8$</button><br>
+		-------四月份額外DLC-------<br>
+		購買解鎖內容 - [四月驚喜大禮包]<br><br>
+		<button id="btn5" type="button" onclick="this.disabled=true" disabled="disabled"><font>免費領取</font></button></font><br>
+    </div>
+</div>
+
+	<div class="container right">
+		<div class="content">
+			<button id="btn2" type="button" onClick="this.disabled=true" disabled="disabled">簽到+10分</button>
+			<h2>2022-05-05 [LV.32]</h2>
+			<h2>🏠爆房前準備 - GOGOGO</h2>     
+			👫出大陸買行街街🚶🏃
+			<img class="img2" src="../images/2022_img/2022-05-05_1.jpg"><br>
+			<font size="1">🏖雖然最後都係無去海灘🏊︎<br>但係奶奶好好飲呀🍼</font><br><br>
+			🩱買泳衣<br>  
+			<iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/yTD4mXHyQsI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+			<font size="1">搖呀搖呀～BYE呀BYE呀</font><br> 
+			
+			<h2><font color=white><a style="text-decoration:none;" href="javascript:alert('行更多ge路\n睇更多5同ge風景\n 重點係同我愛ge人一齊做以上ge野.');">🎂</a>
+			<span style="background-color: #FF9912">2022-05-11 [LV:33]</font></span>🥳</h2>
+			<h1>🥰祝我自己生日快樂🥳</h1>
+			<img class="img3" src="../images/2022_img/2022-05-11_1.jpg"><br><br>
+			🏠爆房房lu<br>
+			<img class="img2" src="../images/2022_img/2022-05-11_2.jpg"><br>
+			<font size="1">第一年同lailai過生日日. 開心<br>🍰好味味</font><br><br>
+			<font size="1">🌞帶住lailai去玩真好 5洗驚落雨☂</font><br><br>
+			<button id="btn3" type="button" onClick="this.disabled=true" disabled="disabled">回覆+15分</button><br><br>
+			<font size =4 color=pink id="btn3show">LAILAI:&nbsp;Loading....</font><br><br>
+			-------五月份額外DLC-------<br>
+			🕯㩒熄蠟燭看生日願望🕯<br>
+			購買解鎖內容 - [神秘畫作]<br>
+			<button type="button" onClick="may()">打開</button><br>
+			<center><img id="may" class="img2" src="../images/2022_img/2022-05-DLC.jpg" style="display:none"></center><br>
+
+		</div>
+	</div>
+	
+	<div class="container left">
+		<div class="content">
+			<button id="btn16" type="button" onClick="this.disabled=true" disabled="disabled">簽到+10分</button>
+			<h2>2022-06 [LV.33]</h2>
+			<h3>踩鴨鴨🦆</h3>
+			<font size="2">😫攰死我拉~踩呀~踩呀~🦶</font><br> 
+			<img class="img3" src="../images/2022_img/2022-06-18_1.jpg"><br>
+			<font size="1">(🤔點解張相影得一D都5似我GE🤔)</font><br><br>
+			<font size="2">🎥有片為證得我踩加渣📹</font><br>
+			<iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/GMEuEEuiEZ8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+			<br><font size="1">(好慘呀我.😫)</font><br><br>
+			
+			<h3>去科學館玩LU🔭</h3>
+			<font size="2">💜💚💛🧡❤心形樹❤🧡💛💚💜</font><br>
+			<img class="img3" src="../images/2022_img/2022-06-18_2.jpg">
+			<br><font size="1">(📸我地真係要影多D相呀📸)</font><br>
+			<font size="1">[2022-06-18]</font><br><br>
+			<button id="btn17" type="button" onClick="this.disabled=true" disabled="disabled">回覆+15分</button><br><br>
+			<font size =4 color=pink id="btn17show">LAILAI:&nbsp;Loading....</font><br><br>
+			-------六月份額外DLC-------<br>
+			BBi帶我做番小朋友<br>
+			希望每個月至少拍一日拖~愛你~❤
+			<img class="img1" src="../images/2022_img/2022-06-18_3.png"><br>
+			<font size="1">(☺希望你中2☺)</font><br>
+		</div>
+	</div>
+
+	<div class="container left">
+		<div class="content">
+			<button id="btn18" type="button" onClick="this.disabled=true" disabled="disabled">簽到+10分</button>
+			<h2>2022-07 [LV.34]</h2>
+			<h3>🚫請不要打開封印⚠️</h3>
+			<a onclick="july()">😨[可怕封印]😱</a></font><br><center>
+			<!--<img id="july" class="img3" src="2022-07.png" style="display:none"><br></center>-->
+			<h3>~ 沒有特別的事 ~</h3>
+			-------七月份額外DLC-------<br>
+			<font size="2">❤送上可愛LAILAI一張❤</font><br>
+			<img class="img3" src="../images/2022_img/2020-07.jpg"><br>
+			<font size="1">[2020-07-03]</font><br><br>
+			<button id="btn19" type="button" onClick="this.disabled=true" disabled="disabled">回覆+15分</button><br><br>
+			<font size =4 color=pink id="btn19show">LAILAI:&nbsp;Loading....</font><br><br>
+		</div>
+	</div>
+
+	<div class="container right">
+		<div class="content">
+			<button id="btn20" type="button" onClick="this.disabled=true" disabled="disabled">簽到+10分</button>
+			<h2>2022-08 [LV.35]</h2>
+			<h3>🙏媽閣遊-海事博物館🐟️</h3>
+			<font size="2">🚢出海啦~LAILAI❤</font><br>
+			<img class="img3" src="../images/2022_img/2022-08_3.jpg"><br>
+			<font size="1">(換左新電話影D相好長._.)</font><br><br><br>
+			
+			<font size="2">🛺拉車妹去司打口幾錢<br>💛去你個心入邊又幾錢呀?</font><br>
+			<img class="img3" src="../images/2022_img/2022-08_2.jpg"><br>
+			<font size="1">(真係好長._.好長.. 好長)</font><br><br>
+			<h3>🏖️黑沙遊☀️</h3>
+			<font size="2">食腸仔🌭玩水水!</font><br>
+			<img class="img3" src="../images/2022_img/2022-08_4.jpg"><br>
+			<font size="1">(因為D相真係太長~太長~逼我CUT圖)</font><br><br>
+			-------八月份額外DLC-------<br>
+			💩玩屎水都玩到你甘開心❤<br>
+			大慨是因為愛❤<br>
+			<font size="1">(愛玩水??)</font><br>
+			<img class="img1" src="../images/2022_img/2022-08_5.png"><br>
+			<font size="1">[FALL_IN_LOVE]</font><br><br>
+			<button id="btn21" type="button" onClick="this.disabled=true" disabled="disabled">回覆+15分</button><br><br>
+			<font size =4 color=pink id="btn21show">LAILAI:&nbsp;Loading....</font><br><br>
+			------八月份額外DLC------<br>
+			😪今日訓晏左💤<br>
+			<a onclick="aug()">👐[打開]🖱️</a></font><br><center>
+			<img id="aug" class="img2" src="../images/2022_img/2022-08_1.png" style="display:none"><br></center>
+		</div>
+	</div>
+
+	<div class="container left">
+		<div class="content">
+			<button id="btn22" type="button" onClick="this.disabled=true" disabled="disabled">簽到+10分</button>
+			<h2>2022-09 [LV.36]</h2>
+			<h3>🗼360xLunchxBuffet🍴</h3>
+			<font size="2">😋邊食邊轉😵食到暈陀陀~</font><br>
+			<img class="img2" src="../images/2022_img/2022-09_1.jpg"><br>
+			<font size="1">(你中2邊張多D?上?下?)</font><br><br>
+			<font size="2">💑肥仔x肥妹💑</font><br>
+			<img class="img2" src="../images/2022_img/2022-09_2.jpg"><br>
+			<font size="1">(我估你中2呢張多D💖💖💖)</font><br><br>
+
+			<h3>👨🏻‍🦼👩🏻‍🦼坐轞車🚠</h3>
+			<font size="2">💄靚靚LAILAI👧 + 嚇到半死GE其其😨</font><br>
+			<img class="img3" src="../images/2022_img/2022-09_3.png"><br>
+			<font size="1">(二龍喉公園)</font><br><br>
+			<button id="btn23" type="button" onClick="this.disabled=true" disabled="disabled">回覆+15分</button><br><br>
+			<font size =4 color=pink id="btn23show">LAILAI:&nbsp;Loading....</font><br><br>
+			------九月份額外DLC(開放購買中)------<br>
+			購買解鎖內容 - [廣州遊]<br><br>
+			<button id="btn44" type="button">打開</button>
+		</div>
+	</div>
+	<div class="container left" id="dlc2" style="display:none">
+		<div class="content">
+			<h1>🇨🇳廣州遊 - 正式開始!🏃</h1>
+			<h2><font color=white>🚴<span style="background-color: #FF9F55">2022-09-19 [LV:不明]</font></span>🥳</h2>
+			<img class="img3" src="../images/2022_img/2022-09_dlc1.jpg"><br>
+			<font size=1>Let's Go!</font><br><br>
+
+			<h3>👉第一站：📸融倉滑雪雪LU🏂️</h3>
+			<img class="img3" src="../images/2022_img/2022-09_dlc2.jpg"><br>
+			<font size=1>一開波就滑雪(👩大媽POST無得輸)</font><br><br>
+			<b><br>🏂️訓練一:平推<br>
+			<iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/srs4yqq6fHU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+			<br>🏂️訓練二:仆街<br>
+			<iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/VLRugI4rQcc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+			<br>🏂️訓練三:未學行先學走<br></b>
+			<iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/m2ftxNPQ398" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+			<br>
+			<h3>👉第二站：📸廣州塔🗼+行街街</h3>
+			<img class="img2" src="../images/2022_img/2022-09_dlc3.jpg"><br>
+			<font size=1>Let's Go!</font><br><br>
+			<font size="2">👓BB你望下係廣州塔呀!🗼</font>
+			<img class="img2" src="../images/2022_img/2022-09_dlc4.jpg"><br>
+			<font size=1>(🏊︎最可惜冇去遊珠江🏊︎)</font><br><br>
+			<font size="2">👑公主LAILAI👸</font><br>
+			<img class="img3" src="../images/2022_img/2022-09_dlc5.jpg"><br>
+			<font size=1>(我不是王子🤴,我是養豬人🐖.)</font><br><br>
+			<br>
+			<h3>👉第三站：📸海洋館🐟️</h3>
+			<font size="2">🧜🏻‍♂靚靚美人獅🧜‍♀️</font><br>
+			<img class="img3" src="../images/2022_img/2022-09_dlc6.jpg"><br>
+			<font size=1>(🐧D企鵝訓晒教教😪)</font><br><br>
+			<br>
+			<h3>👉第四站：📸長隆水世界🎢</h3>
+			<font size="2">🤸🏻由頭玩到落尾🚶‍♀️<br>😆乜都比我地玩晒啦~超抵😆</font><br>
+			<img class="img3" src="../images/2022_img/2022-09_dlc7.jpg"><br>
+			<font size=1>(📲有人跌左我部電話落水呀!!!😠)</font><br><br>
+			<button id="btn24" type="button" onClick="this.disabled=true" disabled="disabled">回覆+15分</button><br><br>
+			<font size =4 color=pink id="btn24show">LAILAI:&nbsp;Loading....</font><br><br>
+			--------------------------<br>
+			<iframe class=img3 	width="560" height="315" src="https://www.youtube.com/embed/5cYb-rJhm6I" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+			<font size="1">
+				我们一起去太空旅行<br>
+				宇宙的有趣我才不在意<br>
+				我在意的是 你牵我的手 而乱跳的心<br>
+			</font>
+		</div>
+	</div>
+
+	<div class="container right">
+		<div class="content">
+			<button id="btn25" type="button" onClick="this.disabled=true" disabled="disabled">簽到+10分</button>
+			<h2>2022-10 [LV.37]</h2>
+			<h3>🚡松山遊-行人隧道</h3>
+			<font size="2">我地到底有幾無聊🥱<br>🌏澳門到底仲有邊度我地未去過?🚲︎🚶</font><br>
+			<img class="img3" src="../images/2022_img/2022-10_1.png"><br>
+			<font size="1">(已經第二次松山遊LO-點擊回顧)</font><br><br>
+
+			<font size="2">合照永遠靚靚的你🧝‍♀️醜醜的我🧟‍♂</font><br>
+			<img class="img3" src="../images/2022_img/2022-10_2.jpg"><br>
+			<font size="1">(生氣不說了😠哼)</font><br><br>
+			<button id="btn26" type="button" onClick="this.disabled=true" disabled="disabled">回覆+15分</button><br><br>
+			<font size =4 color=pink id="btn26show">LAILAI:&nbsp;Loading....</font><br><br>
+			------十月份額外DLC(開放購買中)------<br>
+			🙅點擊一下~解除封印🚫<br>
+			<a onclick="oct()">👐[打開]🖱️</a></font><br><center>
+			<img id="oct" class="img2" src="../images/2022_img/2022-10_3.jpg" style="display:none"><br></center>
+		</div>
+	</div>
+
+	<div class="container left">
+		<div class="content">
+			<button id="btn27" type="button" onClick="this.disabled=true" disabled="disabled">簽到+10分</button>
+			<h2><font color=white><a style="text-decoration:none;" href="javascript:alert('行更多ge路\n睇更多5同ge風景\n 重點係同我愛ge人一齊做以上ge野.');">🎂</a>
+			<span style="background-color: #FF9912">2022-11 [LV.38]</font></span>🥳</h2>
+			<h3>“😋”食隻炸雞先🍗</h3>
+			<font size="2">BB食得好開心WO“😋” <br>希望你減肥果陣都可以甘開心LA😈<br></font>
+			<img class="img3" src="../images/2022_img/2022-11_1.jpg"><br>
+			<font size="1">(📷肥妹仔飲食集製作中...)</font><br><br>
+			<h3>👾佳景遊🎮	</h3>
+			<font size="2">🎮要用最終秘技先打爆機.<br>🧙發動秘技:金錢力量💰</font>
+			<img class="img3" src="../images/2022_img/2022-11_2.jpg"><br>
+			<font size="1">(😱用左成廿幾三十$😱)</font><br>
+			
+			<font size="2">👀欣賞下LAILAI GE 舞姿先💃</font>
+			<img class="img2" src="../images/2022_img/2022-11_3.gif"><br><br><br></font>
+
+			<font size="2">打保齡🎳</font><br>
+			<img class="img2" src="../images/2022_img/2022-11_4.gif"><br>
+			<font size="1">🤟全中???🤔</font><br>
+			<img class="img3" src="../images/2022_img/2022-11_5.jpg"><br></font>
+			<font size="1">(🤙好啦,打和~SUPER!)</font><br><br>
+			------十一月份額外DLC------<br>
+			(>禁下蛋糕<)<br><br></h5>
+			<button id="btn28" type="button" onClick="this.disabled=true" >回覆+15分</button><br><br>
+			<font size =4 color=pink id="btn28show">LAILAI:&nbsp;Loading....</font><br><br>
+		</div>
+	</div>
+
+	<div class="container right">
+		<div class="content">
+			<button id="btn29" type="button" onClick="this.disabled=true">簽到+10分</button>
+			<h2>2022-12 [LV.39]</h2>
+			<h3>🎅又到聖誕,又到聖誕🍾</h3>
+			<font size="2">🎄同BB過聖誕,考慮緊要5要整番個聖誕集🎄<br></font>
+			<img class="img2" src="../images/2022_img/2022-12_1.jpg"><br>
+			<font size="1">🦌 🦌 🦌 </font><br>
+			<img class="img2" src="../images/2022_img/2022-12_2.jpg"><br>
+			<font size="1">行街街👫🏻 </font><br><br>
+			🤗.多謝LAILAI~B今年聖誕禮物好正.🤗<br>
+    		- 聖誕節相(🙂🙂🙂🙂🙂)<br>
+    		- 洗眼鏡盒(🙂🙂🙂🙂☻)<br>
+    		- 聖誕節卡同個盒(🙂🙂🙂🙂☻)<br>
+			- 襪仔(🙂🙂🙂☻☻)<br><br>
+			------十二月份額外DLC(開放購買中)------<br>
+			購買解鎖內容 - [御溫泉]<br><br>
+			<button id="btn45" type="button">購買</button>
+		
+		</div>
+	</div>
+	<div class="container right" id="dlc3" style="display:none">
+		<div class="content">
+			<h1>🇨🇳御溫泉 - 正式開始!🏃</h1>
+			<h2><font color=white>🚴<span style="background-color: #97DAFF">2022-12 [LV:不明]</font></span>♨️</h2>
+			<img class="img3" src="../images/2022_img/2022-12_dlc1.jpg"><br>
+			GOGOGO🏃🏃<br>
+			<h3>👉第一站：📸打卡卡+周圍行👫🏻</h3>
+			<font size=2>😊BB係鐵路呀🚂,影相相啦📸</font>
+			<img class="img3" src="../images/2022_img/2022-12_dlc2.jpg"><br>
+			<font size="1">(🤔溫泉關鐵路咩事?影啦,5好理📸)</font><br><br><font size="2">🧐關事加 見5見到呀長盛站呀.🚏</font><br>
+			<img class="img3" src="../images/2022_img/2022-12_dlc3.jpg"><br>
+			<font size="1">(但係我地係搭UBER🚕黎加WO.)</font><br><br>
+			<font size="2">🤩係牛牛呀🐮</font><br>
+			<img class="img3" src="../images/2022_img/2022-12_dlc4.jpg"><br>
+			<font size="1">(😤你5好問關咩事呀!影啦)</font><br><br>
+
+			<h3>👉第二站：浸溫泉</h3>
+			<img class="img3" src="../images/2022_img/2022-12_dlc5.jpg"><br>
+			<font size="1">🤬佢地D溫泉真係幾垃圾!☹<br>間房仲要冇浴缸🛀</font><br>
+
+			<h3>👉第三站：大餐廟會🐖</h3>
+			<img class="img3" src="../images/2022_img/2022-12_dlc6.jpg"><br>
+			正式開始啦🏃🏃<br><br>	
+			<img class="img3" src="../images/2022_img/2022-12_dlc7.jpg"><br>
+			(我地都係上等靚豬🐖)<br>
+			<img class="img3" src="../images/2022_img/2022-12_dlc8.jpg"><br>
+			<img class="img3" src="../images/2022_img/2022-12_dlc9.jpg"><br>
+			<font size="2">總結:♨️溫泉好垃圾<br>🚴‍♀️踩單車同玩遊戲冇影相<br>廟會真係好好食👅加好好玩.<br>BTW全個旅程我都好滿意🤭</font><br>
+
+			<h3>👉第四站：番歸</h3>
+			<img class="img3" src="../images/2022_img/2022-12_dlc10.jpg"><br><br>
+			--------------------------<br>
+			<font size="1">
+				❤︎肥其冇人要,得LAILAI要❤︎<br>
+				❤︎肥LAI冇人要,得其其要!❤︎<br>
+				❤︎愛你❤︎<br>
+			</font>
+			<img class="img3" src="../images/2022_img/2022-12_dlc11.jpg"><br>
+			
+		</div>
+		</div>
+	</div>
+	<br><center><br><br><br><br><br>
+	<div class="container ">
+		<div class="content">
+			<h2><font color=white><a style="text-decoration:none;" href="">🎅</a>
+			<span style="background-color: #FF9912">2022-12-31 [LV.40]</font></span>🥳</h2>
+			<h3>2022年最後一日啦B</h3>
+			<img src="../images/2022_img/2022-12_3.jpg" width=100% height=100%><br>
+			<h4>一年已過去~~經歷了許多</h4>
+			<h4>已經40樓了...也許真的會累.</h4>
+			<h4>或許我能做的只有提醒你我<br>~要~更..更.更愛大家</h4>
+			<h5>愛你沒有期限.<br>
+			希望下年繼續多多指教!<br><br>
+			<button id="btn30" type="button" onClick="this.disabled=true" >回覆+15分</button><br>
+		</div>
+		</div>
+	</div>
+</center>
+</div>
+<!-- CONTENT BOTTOM -->
+<center>
+    <div id="content-botton">
+        <a id="bottom" href="#top">&#128640;3 ! 2! 1! 飛回最頂</a><br><br><br>
+    </div>
+</center>
+<!-- CONTENT BOTTOM END-->
+
+</body>
+</html>

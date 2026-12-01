@@ -1,0 +1,17 @@
+{
+  "short_name": "FatKxLaiLai",
+  "name": "FatKxLaiLaiv1",
+  "start_url": "/",
+  "background_color": "#ff9cf5",
+  "description": "",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/images/index_img/ico.png",
+      "sizes": "36x36",
+      "type": "image/png",
+      "density": "0.75"
+    }
+  ]
+}

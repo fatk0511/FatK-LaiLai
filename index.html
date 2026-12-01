@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <link rel="icon" href="images/index_img/ico.png">
+  <link rel="manifest" href="js/manifest.json" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FatKxLaiLai</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden; /* 外層頁面不再產生捲動條 */
+    }
+    body {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+    }
+    .content {
+      flex: 1 1 auto;
+      min-height: 0; /* 讓中間內容在剩餘高度內收縮 */
+      width: 100%;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .content iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    #user-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #fff;
+    }
+    #logout-btn {
+      padding: 4px 10px;
+      background: #d9534f;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    #logout-btn:hover {
+      background: #c9302c;
+    }
+  </style>
+  <script src="js/auth.js"></script>
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/slideshow.css">
+</head>
+<body>
+  <!-- 登入遮罩框框 -->
+  <div id="login-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 9999; justify-content: center; align-items: center;">
+    <div style="background: #fff; padding: 25px 30px; border-radius: 10px; width: 300px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); font-family: sans-serif;">
+      <h2 style="margin-top: 0; color: #333;">系統登入</h2>
+
+      <div style="margin-bottom: 15px; text-align: left;">
+        <label for="login-user" style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">帳號：</label>
+        <select id="login-user" style="width: 100%; padding: 8px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px;">
+          <option value="fatk">fatk</option>
+          <option value="lailai">lailai</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom: 20px; text-align: left;">
+        <label for="login-pass" style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">密碼：</label>
+        <input type="password" id="login-pass" placeholder="請輸入密碼" style="width: 100%; padding: 8px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+      </div>
+
+      <p id="login-error" style="color: red; font-size: 14px; display: none; margin-bottom: 10px;">密碼錯誤，請重試！</p>
+
+      <button onclick="handleLogin()" style="width: 100%; padding: 10px; background: #4CAF50; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold;">登入</button>
+    </div>
+  </div>
+
+  <!-- #region TOP BAR -->
+  <div class="topbar">
+    <div class="icon" onclick="showHomeSlideshow()">
+      <img src="images/index_img/ico.png" alt="Home">
+    </div>
+
+    <div class="topbar-right">
+      <div id="user-bar">
+        <span>歡迎，<strong id="current-user-display"></strong>！</span>
+        <button id="logout-btn" onclick="logout()">登出</button>
+      </div>
+
+      <div class="menu" onclick="toggleMenu()">
+        <div class="menu-bar"></div>
+        <div class="menu-bar"></div>
+        <div class="menu-bar"></div>
+      </div>
+    </div>
+
+    <div id="menuDropdown" class="dropdown-content">
+      <a href="javascript:doSomething('html/asset_dashboard.html');">📒記帳仔🧾</a>
+      <a href="javascript:doSomething('html/retirement_plan.html');">👴👵退休計劃✈️</a>
+      <a href="javascript:doSomething('html/fatkgem.html');">🤖FatKGem1.0(要VPN)</a>
+    </div>
+  </div>
+  <!-- #endregion TOP BAR END -->
+
+  <!-- #region CONTENT -->
+  <div class="content" id="content">
+    <div class="slideshow-container" id="slideshow-container"></div>
+  </div>
+  <!-- #endregion CONTENT -->
+
+  <!-- #region FOOTER -->
+  <div class="footer">
+    <div class="footer-item" onclick="playAnimation(this, 'html/list.html')">
+      <img src="images/index_img/folder.png" alt="Button 1">
+    </div>
+    <div class="footer-item" onclick="playAnimation(this, 'html/catBank.html')">
+      <img src="images/index_img/catBank.png" alt="Button 2">
+    </div>
+    <div class="footer-item" onclick="playAnimation(this, 'html/tripBank2.html')">
+      <img src="images/index_img/tripBank.png" alt="Button 3">
+    </div>
+  </div>
+  <!-- #endregion FOOTER END -->
+
+  <!--換頁,下拉式,footer,icon功能-->
+  <script src="js/script.js"></script>
+
+  <!--走馬燈功能-->
+  <script src="js/slideshow.js"></script>
+
+  <!--下拉式表單與主頁切換功能-->
+  <script>
+    function doSomething(url) {
+      const content = document.getElementById('content');
+      const slideshow = document.getElementById('slideshow-container');
+
+      // 隱藏走馬燈但保留 DOM，方便隨時切返主頁
+      if (slideshow) {
+        slideshow.style.display = 'none';
+      }
+
+      // 移除舊的 iframe（如有）
+      const oldFrame = content.querySelector('iframe');
+      if (oldFrame) {
+        oldFrame.remove();
+      }
+
+      const iframe = document.createElement('iframe');
+      iframe.src = url;
+      content.appendChild(iframe);
+
+      const dropdownMenu = document.getElementById('menuDropdown');
+      if (dropdownMenu) {
+        dropdownMenu.classList.remove('active');
+      }
+    }
+
+    function showHomeSlideshow() {
+      const content = document.getElementById('content');
+      const oldFrame = content.querySelector('iframe');
+      if (oldFrame) {
+        oldFrame.remove();
+      }
+
+      const slideshow = document.getElementById('slideshow-container');
+      if (slideshow) {
+        slideshow.style.display = 'flex';
+      } else {
+        window.location.href = 'https://fatk0511.github.io/FatK-LaiLai/';
+      }
+    }
+  </script>
+
+  <!--登入狀態與事件-->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const currentUser = getLoggedInUser();
+      if (!currentUser) {
+        document.getElementById('login-modal').style.display = 'flex';
+      } else {
+        document.getElementById('login-modal').style.display = 'none';
+        document.getElementById('user-bar').style.display = 'flex';
+        document.getElementById('current-user-display').textContent = currentUser;
+      }
+    });
+
+    function handleLogin() {
+      const user = document.getElementById('login-user').value;
+      const pass = document.getElementById('login-pass').value;
+      const errorMsg = document.getElementById('login-error');
+
+      if (verifyLogin(user, pass)) {
+        errorMsg.style.display = 'none';
+        document.getElementById('login-modal').style.display = 'none';
+        document.getElementById('user-bar').style.display = 'flex';
+        document.getElementById('current-user-display').textContent = user;
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    }
+
+    document.getElementById('login-pass').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        handleLogin();
+      }
+    });
+  </script>
+</body>
+</html>

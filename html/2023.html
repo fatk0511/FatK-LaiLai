@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<title>FatK&LAILAI_LevelUP</title>
+<link rel="icon" href=ico.png>
+<link rel="stylesheet" href="topbar.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+* {
+  box-sizing: border-box;
+}
+div{font-size: 88%;}
+#content-title2{
+                position:relative;
+                top: 10px;
+                justify-content: center;
+                align-items: center;
+}
+/* The actual timeline (the vertical ruler) */
+.timeline {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align : center;
+  top: 10px;
+}
+/* The actual timeline (the vertical ruler) */
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  background-color: white;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -3px;
+}
+/* Container around content */
+.container {
+  padding: 10px 40px;
+  position: relative;
+  background-color: inherit;
+  width: 50%;
+}
+/* The circles on the timeline */
+.container::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  right: -17px;
+  background-color: white;
+  border: 4px solid #FF9F55;
+  top: 15px;
+  border-radius: 50%;
+  z-index: 1;
+}
+/* Place the container to the left */
+.left {
+  left: 0;
+}
+/* Place the container to the right */
+.right {
+  left: 50%;
+}
+/* Add arrows to the left container (pointing right) */
+.left::before {
+  content: " ";
+  height: 0;
+  position: absolute;
+  top: 22px;
+  width: 0;
+  z-index: 1;
+  right: 30px;
+  border: medium solid white;
+  border-width: 10px 0 10px 10px;
+  border-color: transparent transparent transparent white;
+}
+/* Add arrows to the right container (pointing left) */
+.right::before {
+  content: " ";
+  height: 0;
+  position: absolute;
+  top: 22px;
+  width: 0;
+  z-index: 1;
+  left: 30px;
+  border: medium solid white;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent white transparent transparent;
+}
+/* Fix the circle for containers on the right side */
+.right::after {
+  left: -16px;
+}
+/* The actual content */
+.content {
+  padding: 10px 0px;
+  background-color: white;
+  position: relative;
+  border-radius: 6px;
+}
+/* Media queries - Responsive timeline on screens less than 600px wide */
+@media screen and (max-width: 600px) {
+  /* Place the timelime to the left */
+  .timeline::after {
+  left: 31px;
+  }
+  /* Full-width containers */
+  .container {
+  width: 100%;
+  padding-left: 70px;
+  padding-right: 25px;
+  }
+  /* Make sure that all arrows are pointing leftwards */
+  .container::before {
+  left: 60px;
+  border: medium solid white;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent white transparent transparent;
+  }
+  /* Make sure all circles are at the same spot */
+  .left::after, .right::after {
+  left: 15px;
+  }
+  /* Make all right containers behave like the left ones */
+  .right {
+  left: 0%;
+  }
+
+}
+</style>
+<style type="text/css">
+	.img1{
+		border-radius:6px;
+		height: 298px;
+		width:200px;
+		vertical-align : middle;
+	}
+	
+	.img2{
+		width: 100%;
+		height: 100%;
+		max-height: 188px;
+		max-width: 280px;
+		object-fit: contain;
+		border-radius:6px;
+	}
+	
+	.img3{
+		width: 90%;
+		height: 90%;
+		max-width: 280px;
+	}
+	body{
+    background-image: url('../images/background.jpg');
+  }
+	
+</style>
+<script>
+//#region 一月份 FUN -->
+  function Jan(){
+		var audio = new Audio("../images/2023_img/2023.mp3");
+		audio.play();
+		document.getElementById("JanDiv1").style.display = "none";
+		document.getElementById("JanDiv2").style.display = "block";
+		alert("Thanks,【Ado】新時代 now playing...");
+	}
+  function JanDlc(){
+    document.getElementById("jandlcpng").style.display = "block";
+  }
+//#endregion 一月份 FUN End -->
+</script>
+</head>
+<body>
+<script type="module">
+	import { initializeApp } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-app.js";
+	import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-analytics.js";
+	const firebaseConfig = {
+    	apiKey: "AIzaSyDhjqsFWt7iKxnHlghBWQ9iXJxDTJ7aCkM",
+    	authDomain: "fir-2022-32ba3.firebaseapp.com",
+    	projectId: "fir-2022-32ba3",
+    	storageBucket: "fir-2022-32ba3.appspot.com",
+    	messagingSenderId: "836534365410",
+    	appId: "1:836534365410:web:2db014936bfdb699e542bb",
+    	measurementId: "G-J4GER0PP4M"
+  	};
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+	import {getDatabase, ref, set, child, get, update, push, onChildAdded, onChildChanged, onChildRemoved} from "https://www.gstatic.com/firebasejs/9.8.1/firebase-database.js";
+	const db = getDatabase();
+	const dbref = ref(db);
+  var pointx ="123";
+//#region Startup FUN -->
+	function startupload(){
+            get(child(dbref, "User/")).then((snapshot)=>{
+              document.getElementById("topbarpoint").innerHTML = snapshot.val().LAILAI.point;
+              document.getElementById("topbarpoint2").innerHTML = snapshot.val().LAILAI.point;
+              document.getElementById("bottomdate").innerHTML = snapshot.val().LAILAI.bottom;
+            });
+            get(child(dbref, "User/LAILAI/2023/monthcomment/")).then((snapshot)=>{
+              for (let i = 1; i <= 12; i++) {
+              const elementId = "cbtn" + i + "show";
+              document.getElementById(elementId).innerHTML = "LAILAI: " + snapshot.val()["cbtn" + i].pm;
+              }
+            });
+            get(child(dbref, "User/LAILAI/2023/buydlc/")).then((snapshot)=>{
+              for (let i = 1; i <= 12; i++) {
+              const elementId = "bbtn" + i ;
+              document.getElementById(elementId).innerHTML =snapshot.val()["bbtn" + i].string;
+              }
+            });
+            
+    }window.onload = function() {setInterval(startupload, 1000);}
+//#endregion Startup FUN END -->
+
+//#region 每月簽到 FUN -->
+  var btnIds = ["0","btn1","btn2","btn3","btn4","btn5","btn6","btn7","btn8","btn9","btn10","btn11","btn12"];
+  var btn = [];
+  btnIds.forEach(function(id) {
+    btn.push(document.getElementById(id));
+  });
+  for (var i = 1; i < btn.length; i++) {
+    btn[i].addEventListener('click', MonthCheck);
+  }
+  function MonthCheck(){
+    var getID = event.target.id;
+		//alert(getID);
+    get(child(dbref, "User/LAILAI/2023/monthcheck/" + getID)).then((snapshot)=>{
+      //alert(snapshot.val().value);
+      if(snapshot.val().value==2){
+        update(ref(db, "User/LAILAI/2023/monthcheck/"+ getID),{
+						value: 0,
+				});
+        alert("簽到成功 + 0 points.");
+        get(child(dbref, "User/LAILAI/")).then((snapshot)=>{
+          var temppoint = snapshot.val().point;
+          //alert(temppoint);
+          temppoint = temppoint + 0 ; 
+          update(ref(db, "User/LAILAI/"),{
+						point: temppoint,
+				  });
+        });
+      }else{
+        alert("已經簽到.");
+      }
+    });
+  }
+//#endregion 每月簽到 FUN END -->
+
+//#region 每月留言 FUN -->
+var cbtnIds = ["0","cbtn1","cbtn2","cbtn3","cbtn4","cbtn5","cbtn6","cbtn7","cbtn8","cbtn9","cbtn10","cbtn11","cbtn12"];
+  var cbtn = [];
+  cbtnIds.forEach(function(id){
+    cbtn.push(document.getElementById(id));
+  });
+  for (var i = 1; i < cbtn.length; i++) {
+    cbtn[i].addEventListener('click', MonthComment);
+  }
+  function MonthComment(){
+    var getID = event.target.id;
+		//alert(getID);
+    get(child(dbref, "User/LAILAI/2023/monthcomment/" + getID)).then((snapshot)=>{
+      if(snapshot.val().value==3){
+        let comm = prompt("回覆:", "回覆將會被審核");
+        if (comm=="" || comm===null){
+          alert("Cancelled.");
+        }else{
+          alert("回覆已送出 + 0 points.");
+          update(ref(db, "User/LAILAI/2023/monthcomment/" + getID),{
+						pm: comm,
+            value: 0,
+				  });
+          get(child(dbref, "User/LAILAI/")).then((snapshot)=>{
+            var temppoint = snapshot.val().point;
+            //alert(temppoint);
+            temppoint = temppoint + 0 ; 
+            update(ref(db, "User/LAILAI/"),{
+						  point: temppoint,
+				    });
+          });
+        }
+      }else{
+        alert("已回覆.");
+      }
+    });
+  }
+//#endregion 每月留言 FUN END -->
+
+//#region DLC購買 FUN -->
+var bbtnIds = ["0","bbtn1","bbtn2","bbtn3","bbtn4","bbtn5","bbtn6","bbtn7","bbtn8","bbtn9","bbtn10","bbtn11","bbtn12"];
+var bbtn = [];
+bbtnIds.forEach(function(id){
+  bbtn.push(document.getElementById(id));
+});
+for (var i = 1; i < bbtn.length; i++) {
+  bbtn[i].addEventListener('click', BuyDlc);
+}
+function BuyDlc(){
+  var getID = event.target.id;
+	//alert(getID);
+  get(child(dbref, "User/LAILAI/2023/buydlc/" + getID)).then((snapshot)=>{
+    if(snapshot.val().value==99){
+      const temp = confirm("積分解鎖?(-0 points)");
+      if(temp){
+        pointx = "BuyDlc";
+        alert("購買成功.")
+        update(ref(db, "User/LAILAI/2023/buydlc/"+ getID),{
+					string: "打開",	
+          value: 0,
+				});
+      }else{
+        alert("Canceled.")
+      }
+    }else if(snapshot.val().value==0){
+      document.getElementById(getID+"dlc").style.display = "block";
+    }
+  });
+}
+//#endregion DLC購買 FUN END --> 
+</script>
+<!-- #region CONTENT TITLE -->
+<div id="content-title2">
+  <center>
+      <a id="top" href="#bottom">&#128640;(我係一架好神奇GE火箭)</a>
+  </center>
+</div>
+<!-- #endregion CONTENT TITLE END -->
+
+<!-- #region CONTENT -->
+<div class="timeline">
+<!-- #region Jar -->
+	<div class="container left">
+		<div class="content">
+			<button id="btn1" type="button" onClick="this.disabled=true" >簽到+10分</button>
+			<h2>2023-01 [LV.41]</h2>
+			<p>
+				<div id="JanDiv1">
+					<h3><a onclick='Jan()'>😢</a>這個月份本應是黑白色的</h3>
+					<img class="img2" src="../images/2023_img/2023-01.jpg"></a><br>
+					<font size=1>(提示:把我的眼淚抺掉.)</font><br><br>
+				</div>
+				<div id="JanDiv2" style="display: none;">
+					<h3>🚴華發商都,🎥睇戲戲LU🎫</h3>
+					<img class="img2" src="../images/2023_img/2023-01_2.jpg"></a><br>
+					<font size=1>(係紅髮呀!!!!!🤩)</font><br><br>
+					<img class="img2" src="../images/2023_img/2023-01_6.jpg"></a><br>
+					<font size=1>(咯咯咯咯咯咯咯咯!OhMyJack!)</font><br><br>
+
+					<h3>貓貓CAFE😺😹😻😽😸</h3>
+					<img class="img2" src="../images/2023_img/2023-01_3.jpg"></a><br>
+					<font size=1>咪咪...咪....咪(我要食包包呀...食呀....食呀😋)</font><br><br>
+					<img class="img2" src="../images/2023_img/2023-01_4.jpg"></a><br>
+					<font size=1>(😻係JORDAN呀😻)</font><br><br>
+
+					<h3>這個月份,幸好有你.💖</h3>
+					<img class="img3" src="../images/2023_img/2023-01_5.png"></a><br>
+					
+					<h3>🚶新馬路任我行!🚧</h3>
+					<img class="img2" src="../images/2023_img/2023-01_7.jpg"></a><br>
+					<font size=1>(🐓條友又食緊野GE?😋😋😋)</font><br><br>
+					<img class="img3" src="../images/2023_img/2023-01_8.jpg"></a><br>
+					<font size=1>(樂在其中:LAILAI的快樂在其其中💖)</font><br><br>
+				</div>
+				------一月份額外DLC------<br>
+				購買解鎖內容 - [香港遊]<br><br>
+				<button id="bbtn1" type="button">購買</button>
+        <button id="cbtn1" type="button" onClick="this.disabled=true" >回覆</button><br><br>
+        <font size =4 color=pink id="cbtn1show">LAILAI:&nbsp;Loading....</font><br><br>
+		  </p>
+		</div>
+	</div>
+  <div class="container left" style="display: none;" id="bbtn1dlc">  
+		<div class="content">
+			<p>
+				<h1>🇭🇰肥仔團 - GoGoGo!🏃</h1>
+				<h2><font color=white>🚢<span style="background-color: #97DAFF">2023-01 [LV:不明]</font></span>🍣</h2>
+        <h3>👉第一站：梗係周圍食啦🍴</h3>
+        <img class="img2" src="../images/2023_img/2023-01_DLC1.jpg"><br>
+        🦐合資格GE肥仔團😋<br><br>
+        <img class="img2" src="../images/2023_img/2023-01_DLC2.gif"><br>
+        😋😋😋
+
+        <h3>👉第二站：梗係周圍飲啦☕</h3>
+        <img class="img2" src="../images/2023_img/2023-01_DLC3.jpg"><br>
+        行攰左?坐底飲杯咖啡先啦😋
+
+        <h3>👉第三站：旺角🛒</h3>
+        <img class="img3" src="../images/2023_img/2023-01_DLC4.jpg"><br>
+        💗可惜買5到令BB心動GE眼鏡👓<br><br>
+        <img class="img3" src="../images/2023_img/2023-01_DLC5.png"><br>
+        😺喵,喵,,,喵喵喵(👒BB話送野比你都5要👒)<br><br>
+        <img class="img2" src="../images/2023_img/2023-01_DLC6.jpg"><br>
+        😋最後梗係要食食食啦!🍴
+
+        <h3>👉第四站：尖沙咀⛴️</h3>
+        <img class="img3" src="../images/2023_img/2023-01_DLC7.png"><br><br>
+        <img class="img3" src="../images/2023_img/2023-01_DLC8.jpg"><br>
+        ⛴️同BB第一次坐渡海小輪⚓
+
+        <h3>👉第五站：銅鑼灣🚃</h3>
+        <img class="img3" src="../images/2023_img/2023-01_DLC9.jpg"><br>
+        Hi,時代廣埸🛒<br><br>同BB坐電車._.<br>
+        <img class="img3" src="../images/2023_img/2023-01_DLC10.png"><br>
+        旅程開始,旅程結束.<br>
+        有開心,<a onClick="JanDlc()">有唔開心.👈</a><br>
+        我只想以後都係你.<br><center>
+        <img class=img3 id="jandlcpng" style="display: none" src="../images/2023_img/2023-01_DLC11.png"></center><br><br>
+        --------------------------<br>
+        <iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/5AqeZ2LUmWs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+        即使要BB要離開我<br>
+        即使要跨過大海<br>
+        我也會乘上電車去找你.<br><br>
+        <img class="img1" src="../images/2023_img/2023-01_DLC11.jpg"><br>
+      </p>
+		</div>
+	</div>
+<!-- #endregion Jar End -->
+
+<!-- #region Feb -->
+	<div class="container right">
+		<div class="content">
+			<button id="btn2" type="button" onClick="this.disabled=true" >簽到+10分</button>
+			<h2>2023-02 [LV.42]	</h2>
+			<p>
+				<h3>🚴出發!中山石岐.🚩</h3>
+				<img class="img2" src="../images/2023_img/2023-02_1.jpg"></a><br>
+				<font size=1>(仲記得個日唔識搭車🚗~差小小去唔成😢)</font><br><br>
+				<img class="img3" src="../images/2023_img/2023-02_2.jpg"></a><br>
+				<font size=1>(🏆中山解鎖!!!你覺得要5要整番個成就系統?🤔)</font><br><br>
+				------二月份額外DLC------<br>
+				購買解鎖內容 - [迪迪遊🐭]<br><br>
+				<button id="bbtn2" type="button">購買</button>
+        <button id="cbtn2" type="button" onClick="this.disabled=true" >回覆</button><br><br>
+        <font size =4 color=pink id="cbtn2show">LAILAI:&nbsp;Loading....</font><br><br>
+		  </p>
+		</div>
+	</div>
+  <div class="container right" style="display: none;" id="bbtn2dlc">  
+		<div class="content">
+			<p>
+				<h1>🇭🇰迪迪遊🐭 - GoGoGo!🏃</h1>
+				<h2><font color=white>🚢<span style="background-color: #ff97de">2023-02 [LV:不明]</font></span>🧜‍♀️</h2>
+        <h3>👉第一站：哇係迪士尼呀</h3>
+        <img class="img2" src="../images/2023_img/2023-02_DLC1.jpg"><br>
+        🦀一去到梗係買頭飾啦🧜‍♀️<br><br>
+        <img class="img2" src="../images/2023_img/2023-02_DLC2.jpg"><br>
+        🦀🧜‍♀️🐙
+
+        <h3>👉第二站：係城堡呀</h3>
+        <img class="img2" src="../images/2023_img/2023-02_DLC3.jpg"><br>
+        BB係我唯一GE公主.👸
+
+        <h3>👉第三站：係3D Movie呀🎥</h3>
+        <img class="img3" src="../images/2023_img/2023-02_DLC4.jpg"><br>
+        👓我已經5記得睇左D乜🤔
+
+        <h3>👉第四站：係小娃娃呀🧸</h3>
+        <iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/ArIFhD_ogWo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+        可惜無連WIFI📶
+
+        <h3>👉第五站：係旋轉木馬呀🎠</h3>
+        <img class="img2" src="../images/2023_img/2023-02_DLC5.jpg"><br>
+        又同BB解鎖新成就🏆<br>🎠轉呀~轉🎡<br><br>
+        --------------------------<br>
+        <iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/TrRbB-qUJfY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+        Shalalalalala<br>
+        Don't be scared<br>
+        鼓起勇氣往前去親吻LAILAI<br><br>
+        <img class="img2" src="../images/2023_img/2023-02_DLC6.jpg"><br>
+      </p>
+		</div>
+	</div>
+	<!-- #endregion Feb End -->
+
+<!-- #region Mar -->	
+  <div class="container left">
+		<div class="content">
+			<button id="btn3" type="button" onClick="this.disabled=true" >簽到+10分</button>
+			<h2>2023-03 [LV.43]				
+			<p>
+				<h3>💪認真生活.✊</h3>
+				<img class="img2" src="../images/2023_img/2023-03_1.jpg"></a><br>
+				<font size=1>(💻努力工作..或許你我能更幸福.🏠)</font><br><br>
+				<img class="img3" src="../images/2023_img/2023-03_2.jpg"></a><br>
+				<font size=1>(🛌不想工作..或許你我能更快樂.🧳)</font><br><br>
+				------三月份額外DLC------<br>
+				公告: <br>👦👩其其為你準備緊一隻屬於你我GE	<br>🕹️Game Where's my happy ending(動力:0%😫)<br><整體完成度:80%><br><br>
+				購買解鎖內容 - [WhichEnd草圖]<br><br>
+				<button id="bbtn3" type="button">已開啟</button>
+        <button id="cbtn3" type="button" onClick="this.disabled=true" >回覆</button><br><br>
+        <font size =3 color=pink id="cbtn3show">LAILAI:&nbsp;Loading....</font><br><br>
+		  </p>
+		</div>
+	</div>
+<!-- #endregion Mar End -->
+
+<!-- #region Apr -->
+	<div class="container right">
+		<div class="content">
+			<button id="btn4" type="button" onClick="this.disabled=true" >簽到+10分</button>
+			<h2>2023-04 [LV.44]</h2>	
+			<p>
+        <h3>✈️無人機試飛</h3>
+        <img class="img2" src="../images/2023_img/Aug/1.jpg"><br>
+				------四月份額外DLC------<br>
+				購買解鎖內容 - [台灣遊]<br><br>
+				<button id="bbtn4" type="button">購買</button>
+        <button id="cbtn4" type="button" onClick="this.disabled=true" >回覆</button><br><br>
+        <font size =4 color=pink id="cbtn4show">LAILAI:&nbsp;Loading....</font><br><br>
+		  </p>
+		</div>
+	</div>
+  <div class="container right"  id="bbtn4dlc" style="display: none;">  
+		<div class="content">
+			<p>
+				<h1>🇹🇼台灣遊🏝️ - GoGoGo!🏃</h1>
+        PS:時間線全亂,敬請原諒.
+				<h2><font color=white>✈️<span style="background-color: #2546ff">2023-04[LV: </span><span style="background-color: #ff3434">不明]</font></span>🎡</h2>
+        <h3>👉第一站：開吃吧~六合夜市</h3>
+        <img class="img3" src="../images/2023_img/Aug/2.jpg"><br>
+        🍣肥豬KK & LAILAI🍢<br><br>
+
+        <h3>👉第二站：去行街街啦</h3>
+        <img class="img3" src="../images/2023_img/Aug/3.jpg"><br>
+        高雄一定要黎美麗島打卡GE~~🏝️<br>
+        <img class="img3" src="../images/2023_img/Aug/4.jpg"><br>
+        🏍日常行下商埸打下機:)呢部機幾好玩!🎮<br>
+        <img class="img3" src="../images/2023_img/Aug/5.jpg"><br>
+        福利來了👙<br>
+        <img class="img3" src="../images/2023_img/Aug/5.5.jpg"><br>
+        🎡係摩天輪呀,我一d都唔驚WO😲~<br><BR>
+
+        <h3>👉第三站：旗津</h3>
+        <img class="img3" src="../images/2023_img/Aug/6.jpg"><br>
+        🛺你ge司機到啦! 快上車!<br>
+        <img class="img3" src="../images/2023_img/Aug/7.jpg"><br>
+        好大....呀......個喇叭📢.<br>
+        <img class="img3" src="../images/2023_img/Aug/8.jpg"><br>
+        🏳️‍🌈:)呢舊乜鬼野黎🌈<br>
+        <img class="img3" src="../images/2023_img/Aug/9.jpg"><br>
+        仲記5記得我呀~台灣貓貓🐈<br><br>
+
+        <h3>👉第四站：回老家</h3>
+        🥰好開心番到自己熟識GE地方~是多麼熟識又陌生.<br><br>
+        <似夢非夢><br><br>
+        <img class="img3" src="../images/2023_img/Aug/10.jpg"><br>
+        甘岩撞正音樂節🎵~想當年係係我學校擺攤<br>
+        真懷念係屋企聽到出面鬼殺甘吵GE日子(PS:住好近)<br>
+        <img class="img3" src="../images/2023_img/Aug/11.jpg"><br>
+        👲🏻Mario: Let's-a Go.🏰🍄<br>
+        <img class="img3" src="../images/2023_img/Aug/12.jpg"><br>
+        (This one... is for my one and only true love, LaiLai Fat)<br><br>
+        <iframe class="img3" width="560" height="315" src="https://www.youtube.com/embed/imSefM4GPpE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><br><br>
+        夢裡真的有我想要的東西嗎.<br>
+        醒來後還會期待嗎.<br>
+        還會想有實現的一天嗎.<br>
+        <答案><br>
+        <img class="img2" src="../images/2023_img/Aug/13.jpg"><br><br>
+
+        <h3>👉第五站：小琉球</h3>
+        解鎖成就清單:✅<br>
+        <img class="img3" src="../images/2023_img/Aug/16.jpg"><br>
+        餵鹿鹿✅<br><br>
+        <img class="img3" src="../images/2023_img/Aug/17.jpg"><br>
+        玩賽車✅<br><br>
+        <img class="img3" src="../images/2023_img/Aug/18.jpg"><br>
+        玩獨木舟✅<br><br>
+        <img class="img3" src="../images/2023_img/Aug/19.jpg"><br>
+        浮潛✅<br><br><br>
+        旅程結束 =下段旅程開始<br>
+        想睇KK整GE台灣小短片????<br>
+        幫忙集氣啦~~係回覆時加入EMOJI✈️✈️✈️<br>
+        --------------------------<br>
+        <iframe class="img3" width="560" height="315" src="https://www.youtube.com/embed/_5Bbfkl4fwE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><br>
+        I look around for all the things I’ve lost<br>
+        But nothing’s found for nothing’s truly lost<br><br>
+        所有遺失的東西，我們到處尋找，也許什麼也找不到，<br>
+        因為，沒有什麼東西是真正遺失的。<br><br>
+      </p>
+		</div>
+	</div>
+<!-- #endregion Apr End -->
+
+<!-- #region May -->
+<div class="container left">
+  <div class="content">
+    <button id="btn5" type="button" onClick="this.disabled=true" >簽到+10分</button>
+    <h2>2023-05 [LV.45]</h2>	
+    <p>
+      五月份 - 重大回顧<br>
+      <iframe class="img3" width="560" height="315" src="https://www.youtube.com/embed/GgcbESKD-tg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><br>
+      Man's Power!💪<br><br>
+      <img class="img2" src="../images/2023_img/May/1.jpg"><br>
+      Man's Power?💪<br><br>
+      <img class="img2" src="../images/2023_img/May/2.jpg"><br>食🍕<br><br>
+      <img class="img2" src="../images/2023_img/May/3.jpg"><br>食🥭<br><br>
+      <img class="img2" src="../images/2023_img/May/4.jpg"><br>食🦐<br><br>
+      <img class="img2" src="../images/2023_img/May/5.jpg"><br>食🎂<br><br>
+      ⚠︎警告: 發生錯誤....5月份回憶掉失🚨<br>
+      🎂hap...p.y birth..da.y to ...me?<br><br><br>
+      ------五月份額外DLC------<br>
+      購買解鎖內容 - [他媽哥其]<br><br>
+      <button id="bbtn6" type="button">已開啟</button>
+      <button id="cbtn5" type="button" onClick="this.disabled=true" >回覆</button><br><br>
+      <font size =4 color=pink id="cbtn5show">LAILAI:&nbsp;Loading....</font><br><br>
+    </p>
+  </div>
+</div>
+<!-- #endregion May End -->
+
+<!-- #region June -->
+<div class="container right">
+  <div class="content">
+    <button id="btn6" type="button" onClick="this.disabled=true" >簽到+10分</button>
+    <h2>2023-06 [LV.46]</h2>	
+    <p>
+      🔫出發去香港打機機🎮<br>
+      <img class="img2" src="../images/2023_img/June/1.jpg"><br>選手1號: 手快射不準🐙<br><br>
+      <img class="img2" src="../images/2023_img/June/2.jpg"><br>選手2號: 戰地清掃員🦑<br><br>
+      <img class="img3" src="../images/2023_img/June/3.jpg"><br>手快射不準🐙: 1253P<br>戰地清掃員🦑: 1230P<br>我地會唔會太carry🤪<br><br>
+      大戰完之後梗係要去食野補充能量
+      <img class="img3" src="../images/2023_img/June/4.jpg"><br>🇰🇷韓國炸雞都係食一件就夠...太..膩🍗<br><br>
+      <img class="img3" src="../images/2023_img/June/5.jpg"><br>🇯🇵又日本野🍣<br><br>
+      ------六月份額外DLC------<br>
+      購買解鎖內容 - [海洋公園(水上樂園)]<br><br>
+      <button id="bbtn5" type="button">購買</button>
+      <button id="cbtn6" type="button" onClick="this.disabled=true" >回覆</button><br><br>
+      <font size =4 color=pink id="cbtn6show">LAILAI:&nbsp;Loading....</font><br><br>
+    </p>
+  </div>
+</div>
+<div class="container right"  id="bbtn5dlc" style="display: none;">  
+  <div class="content">
+    <p>
+      <h1>海洋公園 - GoGoGo!🏃</h1>
+      <h2><font color=white>🚢<span style="background-color: #2586ff">2023-04[LV: </span><span style="background-color: gray">不明]</font></span>🎡</h2>
+      PS:非正式統計今年已經去左3,4,5次香港啦<br>
+      BTW 廢話小講開始旅程啦!<br>
+      <h3>👉第一站：海洋公園🐬</h3>
+      <img class="img3" src="../images/2023_img/May/6.jpg"><br>
+      🧍🧍🧍都5係好多人姐🧍🧍🧍<br><br>
+      <img class="img3" src="../images/2023_img/May/7.jpg"><br>
+      呢個時候,呢2條友🤡都未知一陣會經歷D乜<br><br>
+
+      <h3>👉第二站：排隊😫😫😫</h3>
+      <img class="img3" src="../images/2023_img/May/8.jpg"><br>
+      🧍🧍🧍真係5係好多人姐🧍🧍🧍<br><br>
+      <img class="img3" src="../images/2023_img/May/9.jpg"><br>
+      🔥第一個GAME 仲記得好熱又焗🥵<br>流晒汗都未玩到水甘排🔥<br><br>
+      <img class="img3" src="../images/2023_img/May/11.jpg"><br>
+      😫排,仲可以笑住甘排🔥<br><br>
+      <img class="img3" src="../images/2023_img/May/10.jpg"><br>
+      😫排,就快到我地但仲係要排🔥<br><br>
+      <img class="img3" src="../images/2023_img/May/12.jpg"><br>
+      😫排,落住水排🔥<br><br>
+      <img class="img3" src="../images/2023_img/May/13.jpg"><br>
+      😫排,終於排到冇晒表情甘排🔥<br><br>
+
+      <h3>👉第二站：玩</h3>
+      🏄🏄🏄<br>
+      <iframe class="img3" width="560" height="315" src="https://www.youtube.com/embed/vKJvHytEBIk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><br>
+      痛苦面具解鎖🎭<br>
+      --------------------------<br>
+      雖然排左好耐隊,,但都解鎖左好多野🥰🥰🥰<br>
+      我都係唔敢想像我景然敢玩90度滑水梯~大癲<br>
+      最後希望我地環球影城順利LA.<br><br>
+    </p>
+  </div>
+</div>
+<!-- #endregion June End -->
+
+<!-- #region July -->
+<div class="container left">
+  <div class="content">
+    <button id="btn7" type="button" onClick="this.disabled=true" >簽到+10分</button>
+    <h2>2023-07 [LV.47]</h2>	
+    <p>
+      辛勞月😓<br>
+      <img class="img3" src="../images/2023_img/July/1.jpg"><br>
+      辛勤工作的男人👨‍🏭 + 享受電視的女人👩📺<br><br>
+      登登登!登👰<br>
+      <img class="img3" src="../images/2023_img/July/2.jpg"><br>
+      💍幾時到我地企中間扮傻仔💒<br>
+      (幫手影相但其實乜都冇做的一天📷)<br><br>
+      帶BB食好西.🔥🐮🔥<br>
+      <img class="img3" src="../images/2023_img/July/3.jpg"><br>
+      (🐮: 好熱呀!)<br><br>
+      I'm Just Ken👱‍♂️<br>
+      <img class="img3" src="../images/2023_img/July/4.jpg"><br>
+      (二手lailai芭B公仔👩: 99$usd)<br>
+      <iframe class="img3" width="560" height="315" src="https://www.youtube.com/embed/VDCnJHyMuyU?si=J5RRdZCX-JdpOqZ0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <br><br>------7月份額外DLC------<br>
+      購買解鎖內容 - [???(???)]<br><br>
+      <button id="bbtn7" type="button">購買</button>
+      <button id="cbtn7" type="button" onClick="this.disabled=true" >回覆</button><br><br>
+      <font size =4 color=pink id="cbtn7show">LAILAI:&nbsp;Loading....</font><br><br>
+    </p>
+  </div>
+</div>
+<div class="container left"  id="bbtn7dlc" style="display: none;">  
+  <div class="content">
+    <p>
+      <h1>就什麼都沒有呀.</h1>
+      <img class="img3" src="../images/2023_img/July/5.jpg"><br>
+    </p>
+  </div>
+</div>
+<!-- #endregion July End -->
+
+<!-- #region Aug -->
+<div class="container right">
+  <div class="content">
+    <button id="btn8" type="button" onClick="this.disabled=true" >簽到+10分</button>
+    <h2>2023-08 [LV.48]</h2>	
+    <p>
+      唔7撈啦💼<br>
+      <img class="img3" src="../images/2023_img/Aug2/1.jpg"><br>
+      (byeby金沙)<br><br>
+      <iframe class="img3" width="560" height="315" src="https://www.youtube.com/embed/VnyMzKtfJhc?si=NAgg-uljfdrMiF6H" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><br>
+      (蛋蓋飯🥚)<br><br>
+
+      呢個野做咩又拎住個行李箱?<br>
+      <img class="img3" src="../images/2023_img/Aug2/2.jpg"><br>
+      (快快打開DLC啦!)<br><br>
+      ------八月份額外DLC------<br>
+      購買解鎖內容 - [日本-環球遊🌏]<br><br>
+      <button id="bbtn8" type="button">購買</button>
+      <button id="cbtn8" type="button" onClick="this.disabled=true" >回覆</button><br><br>
+      <font size =4 color=pink id="cbtn8show">LAILAI:&nbsp;Loading....</font><br><br>
+    </p>
+  </div>
+</div>
+<div class="container right"  id="bbtn8dlc" style="display: none;">  
+  <div class="content">
+    <p>
+      <h1>日本&USJ - GoGoGo!🏃</h1>
+      <h2><font color=white>✈️<span style="background-color: #ff97de">2023-08 [LV:不明]</font></span>🧙‍♂️🧙‍♀️</h2>
+      <img class="img3" src="../images/2023_img/Aug2/3.jpg"><br>
+      🚀出發啦~~回鄉之旅<br><br>
+      <img class="img3" src="../images/2023_img/Aug2/4.jpg"><br>
+      又同BB解鎖新成就🏆<br>
+      <img class="img3" src="../images/2023_img/Aug2/5.jpg"><br>
+      🍫有冇人想食Pocky呀🥢<br><br>
+      USJJJJJJJJJJJ🏃🌎<br>
+      其其疲勞度🔋: 0%<br>
+      <img class="img3" src="../images/2023_img/Aug2/6.jpg"><br>
+      🏃🏃🏃入園啦,,,,<br><br>
+      其其疲勞度🔋: 33%<br>
+      <img class="img3" src="../images/2023_img/Aug2/7.jpg"><br>
+      🧎排.🧎‍♂️..🧎‍♀️.隊.🧍‍♂️🧍‍♀️..🧍🧍🧍.🧎‍♂️🧎‍♂️🧎‍♂️....🧍<br><br>
+      其其疲勞度🔋: 10%<br>
+      <img class="img3" src="../images/2023_img/Aug2/8.jpg"><br>
+      🍚食飯飯~ 回復體力中<br>🥤隻杯好實用^^<br><br>
+      其其疲勞度🔋: 44%<br>
+      <img class="img3" src="../images/2023_img/Aug2/9.jpg"><br>
+      🧑‍🎤bababa...babalala~~~<br><br>
+      其其疲勞度🔋: 66%<br>
+      <img class="img3" src="../images/2023_img/Aug2/10.jpg"><br>
+      行左成日啦!!!!!!😟點解條友仲笑得出GE<br><br>
+      其疲勞度🔋: 100%<br>
+      <img class="img3" src="../images/2023_img/Aug2/11.jpg"><br>
+      強顏歡笑其;;;;;🙂🙂🙂<br><br>
+
+      番歸LU~~~~<br>
+      <img class="img3" src="../images/2023_img/Aug2/12.jpg"><br>
+      <img class="img3" src="../images/2023_img/Aug2/13.jpg"><br>
+      好好食:)甘WO~<br>
+      (已經加入最新的肥妹仔飲食集)<br>
+    </p>
+  </div>
+</div>
+<!-- #endregion Aug -->
+
+<!-- #region Sep -->
+<div class="container left">
+  <div class="content">
+    <button id="btn9" type="button" onClick="this.disabled=true" >簽到+10分</button>
+    <h2>2023-09 [LV.49]</h2>	
+    <p>
+      <h1>新工作💼</h1>
+      <img class="img3" src="../images/2023_img/Sep/1.jpg"><br>
+      <h2>休息一個月更新</h2>
+      <h3>(其實係冇乜特别)</h3>
+      <h4>準備屋企...中</h4>
+      ------9月份額外DLC------<br>
+      購買解鎖內容 - [???(???)]<br><br>
+      <button id="bbtn9" type="button">購買</button>
+      <button id="cbtn9" type="button" onClick="this.disabled=true" >回覆</button><br><br>
+      <font size =4 color=pink id="cbtn9show">LAILAI:&nbsp;Loading....</font><br><br>
+    </p>
+  </div>
+</div>
+<div class="container left"  id="bbtn9dlc" style="display: none;">  
+  <div class="content">
+    <p>
+      <h1>新成員🐈</h1>
+      <h2>🧑😼👧</h2>
+      <img class="img3" src="../images/2023_img/Sep/2.jpg"><br>
+      (名:粒粒 年齡:2 )<br>喜好:咬人🦷
+    </p>
+  </div>
+</div>
+<!-- #endregion Sep -->
+
+<!-- #region Oct -->
+<div class="container right">
+  <div class="content">
+    <button id="btn10" type="button" onClick="this.disabled=true" >簽到+10分</button>
+    <h2>2023-10 [LV.50]</h2>	
+    <p>
+      🦷公喜咬人粒粒😼喜提新面罩<br>
+      <img class="img3" src="../images/2023_img/Oct/1.jpg"><br>
+      (😼:我天朝起身咬你地腳趾.)<br><br>
+      😢😢😢有冇人知呢個野喊乜???<br>
+      <img class="img3" src="../images/2023_img/Oct/2.jpg"><br>
+      (😼:我天朝起身咬你地腳趾.)<br><br>
+      ------十月份額外DLC------<br>
+      購買解鎖內容 - [堔圳遊]<br><br>
+      <button id="bbtn10" type="button">購買</button>
+      <button id="cbtn10" type="button" onClick="this.disabled=true" >回覆</button><br><br>
+      <font size =4 color=pink id="cbtn10show">LAILAI:&nbsp;Loading....</font><br><br>
+    </p>
+  </div>
+</div>
+<div class="container right"  id="bbtn10dlc" style="display: none;">  
+  <div class="content">
+    <p>
+      <h1>堔圳遊 - GoGoGo!🏃</h1>
+      <h2><font color=white>✈️<span style="background-color: #ff97de">2023-10 [LV:不明]</font></span>🧙‍♂️🧙‍♀️</h2>
+      <img class="img3" src="../images/2023_img/Oct/3.jpg"><br>
+      🚀出發啦~~沒有華強北的深圳旅行🇨🇳<br><br>
+      📷想學人影照騙????<br>
+      <img class="img3" src="../images/2023_img/Oct/7.jpg"><br>
+      (深圳萬達廣場)<br><br>
+      🔫神槍手&賽車手🚗LAILAI
+      <img class="img3" src="../images/2023_img/Oct/8.jpg"><br>
+      (party day運動超樂場)<br><br>
+      😳第一次同LAILAI溜冰⛸️<br>
+      <iframe class="img3" width="560" height="315" src="https://www.youtube.com/embed/8vAcNQayYog?si=jUVofuSWl96ONeBg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><br>
+      🏃小朋友表示:乜料呀呢條友<br><br>
+      💣深水炸彈黎啦!!!<br>
+      <iframe class="img3" width="560" height="315" src="https://www.youtube.com/embed/RSRvo8CZnyM?si=UWidfXhHzzt9DSUQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><br>
+      好好好好好好玩~🕺<br><br>
+      🧐唔知你做緊乜😕<br>
+      <iframe class="img3" width="560" height="315" src="https://www.youtube.com/embed/X230bzrVaxc?si=o7LxTz0aTzWqQI4L" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><br>
+      跳起左啦?????🤔🤔🤔<br><br>
+      🏹百發百中!❤️<br>
+      <iframe class="img3" width="560" height="315" src="https://www.youtube.com/embed/LiSj_Uk4ztk?si=3Qi9vQiLQG5dWFis" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><br>
+      其實有冇中到??🤔🤔🤔<br><br>
+      👓好野玩到眼鏡到爛埋👓<br>
+      <img class="img3" src="../images/2023_img/Oct/16.jpg"><br>
+      😟點解仲笑得出GE<br><br>
+      睇番D相都想再黎<br>
+      <img class="img3" src="../images/2023_img/Oct/17.jpg"><br>
+      甘坑古鎮<br><br>
+      最後又到我地GE肥妹仔飲食集GE時間<br>
+      <img class="img3" src="../images/2023_img/Oct/18.gif"><br>
+      <img class="img3" src="../images/2023_img/Oct/20.jpg"><br>
+      (已經加入最新的肥妹仔飲食集)<br>
+    </p>
+  </div>
+</div>
+<!-- #endregion Oct -->
+
+<!-- #region Nov -->
+<div class="container left">
+  <div class="content">
+    <button id="btn11" type="button" onClick="this.disabled=true" >簽到+10分</button>
+    <h2>2023-11 [LV.51]</h2>	
+    <p>
+      <h1>🍦食貨月🦞</h1>
+      <img class="img3" src="../images/2023_img/Nov/1.jpg"><br>
+      (設計對白:隻青蛙腳好似幾好食🐸)<br><br>
+
+      <img class="img3" src="../images/2023_img/Nov/2.jpg"><br>
+      (終於食到mezza9,,🦞)<br><br>
+      <img class="img3" src="../images/2023_img/Nov/3.jpg"><br>
+      (唔可以話好好食,,,但都唔可以話唔好食GE,,,🥴)<br><br>
+      <img class="img3" src="../images/2023_img/Nov/4.jpg"><br>
+      (標題: 等食的肥妹🐖 售價:999USD🤑)<br><br>
+      ------十一月份額外DLC------<br>
+      購買解鎖內容 - [???(???)]<br><br>
+      <button id="bbtn11" type="button">購買</button>
+      <button id="cbtn11" type="button" onClick="this.disabled=true" >回覆</button><br><br>
+      <font size =4 color=pink id="cbtn11show">LAILAI:&nbsp;Loading....</font><br><br>
+    </p>
+  </div>
+</div>
+<div class="container left"  id="bbtn11dlc" style="display: none;">  
+  <div class="content">
+    <p>
+      <h1>💸食食食💸</h1>
+      <img class="img3" src="../images/2023_img/Nov/5.jpg"><br>
+      (我記得我已經食晒D雪糕先比你,個脆皮筒好5好食呀😏)
+    </p>
+  </div>
+</div>
+<!-- #endregion Nov -->
+
+<!-- #region Dec -->
+<div class="container right">
+  <div class="content">
+    <button id="btn12" type="button" onClick="this.disabled=true" >簽到+10分</button>
+    <h2>2023-12 [LV.52]</h2>	
+    <p>
+      <h1>😿虐貓 - Step 1</h1>
+      <img class="img3" src="../images/2023_img/Dec/1.jpg"><br>
+      (🐈屈佢話佢成日望窗想出街(=‐ω‐=)<br><br>
+      <h1>😿虐貓 - Step 2</h1>
+      <img class="img3" src="../images/2023_img/Dec/2.jpg"><br>
+      (🐈比貓條佢食之後問佢係咪想出街😾)<br><br>
+      <h1>😿虐貓 - Step 3</h1>
+      <img class="img3" src="../images/2023_img/Dec/3.jpg"><br>
+      (🐈搵個同黨放貓~全程佢放~等粒粒嬲佢~唔嬲我😼)<br><br>
+      <h1>😿虐貓 - Step 4</h1>
+      <img class="img3" src="../images/2023_img/Dec/4.jpg"><br>
+      (🐈番到屋企安慰粒粒~~講全部都係LAILAI林出黎😼)<br><br>
+      <h1>🦌鹿鹿LAILAI👧</h1>
+      <img class="img3" src="../images/2023_img/Dec/5.jpg"><br>
+      (❤️得意:D)<br><br>
+      <h1>🐖仲有豬豬LAILAI🐽👧</h1>
+      <img class="img3" src="../images/2023_img/Dec/6.jpg"><br>
+      (❤️❤️仲得意:D)<br><br>
+      <h1>🎅🏻🎁!聖誕快樂!🎄☃️</h1>
+      <img class="img3" src="../images/2023_img/Dec/7.jpg"><br>
+      (❤️❤️❤️素顏都得意:D)<br><br>
+      ------十二月份額外DLC------<br>
+      購買解鎖內容 - [???(???)]<br><br>
+      <button id="bbtn12" type="button">購買</button>
+      <button id="cbtn12" type="button" onClick="this.disabled=true" >回覆</button><br><br>
+      <font size =4 color=pink id="cbtn12show">LAILAI:&nbsp;Loading....</font><br><br>
+    </p>
+  </div>
+</div>
+<div class="container right"  id="bbtn12dlc" style="display: none;">  
+  <div class="content">
+    <p>
+      <h1>🤔你估下我地係邊?🤫</h1>
+      <img class="img3" src="../images/2023_img/Dec/8.jpg"><br>
+      (🚫唔比偷睇🤫🤫🤫)<br><br><br><br><br><br><br><br>
+      <h1>好啦~👸係迪士尼呀🏰</h1>
+      <img class="img3" src="../images/2023_img/Dec/9.jpg"><br>
+      (❄️❄️❄️好想再玩多次ELSA~Let it go🎵)<br><br>
+      <h1>再一次🎅🏻🎁!聖誕快樂!🎄☃️</h1>
+      <img class="img3" src="../images/2023_img/Dec/10.jpg"><br>
+      (係咪都要幫BB整番個靚靚LAILAI相冊呢?)<br>
+      (可惜我無影太多相,不過唔緊要!仲有下面)<br><br><br><br><br><br><br><br>
+
+      <h1>🤔你又估下我地係邊?🤫</h1>
+      <img class="img3" src="../images/2023_img/Dec/11.jpg"><br>
+      (🚫唔比偷睇🤫🤫🤫)<br><br><br><br><br><br><br><br>
+      <h1>♨️好啦~😄係海泉灣呀🌊</h1>
+      <img class="img3" src="../images/2023_img/Dec/12.jpg"><br>
+      (😄操緊副業~🚧你係澳門未來🛢️!)<br><br>
+      <h1>好似有D怪🤔</h1>
+      <img class="img3" src="../images/2023_img/Dec/13.jpg"><br>
+      (😂😂😂救命~有無人知佢隻手想點👋🦄)<br><br>
+      <h1>🔥救火英雄🧑‍🚒~LAILAI</h1>
+      <img class="img3" src="../images/2023_img/Dec/14.jpg"><br>
+      (💦望落好似幾好玩~可惜關左🚒)<br><br>
+      <h1>🏹甘快又見到神經女射手LAILAI🏹</h1>
+      <iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/nmgTgloBMKs?si=BwuHUvnLkH1m1ZJA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+      (🏹有冇人見到支箭去左邊~~)<br><br>
+      <h1>❄️呢度都有雪玩❄️</h1>
+      <img class="img3" src="../images/2023_img/Dec/16.jpg"><br>
+      (驚唔驚喜😂意唔意外)<br><br>
+      <h1>.....</h1>
+      <img class="img3" src="../images/2023_img/Dec/17.jpg"><br>
+      (唔知個神經女射手做乜)<br><br>
+      <h1>😂都...幾好玩GE...</h1>
+      <iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/77wW2D-jF2E?si=FyGdToKAFIsW3mk6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+      (😂目測:斜坡有30度)<br><br>
+      <h1>🎢其實都幾好玩🎡♨️</h1>
+      <img class="img3" src="../images/2023_img/Dec/19.jpg"><br>
+      (睇完呢張想🫂想抱抱BB🫂)<br><br>
+      <h1>再再一次🎅🏻🎁!聖誕快樂!🎄☃️</h1>
+      <img class="img3" src="../images/2023_img/Dec/20.jpg"><br>
+      (😂呢個大媽POST無番24年經驗都做唔到😂)<br><br>
+    </p>
+  </div>
+</div>
+<!-- #endregion Dec End -->
+</div><br>
+<!-- #endregion CONTENT END -->
+
+<!-- #region CONTENT BOTTOM -->
+<center>
+  <div id="content-botton">
+      <a id="bottom" href="#top">&#128640;3 ! 2! 1! 飛回最頂</a><br><br><br>
+  </div>
+</center>
+<!-- #endregion CONTENT BOTTOM END-->
+
+</body>
+</html>

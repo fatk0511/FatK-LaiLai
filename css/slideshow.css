@@ -1,0 +1,58 @@
+/* ==========================================
+   走馬燈容器
+   CSS 檔案位置：css/slideshow.css
+   圖片位置：images/slideshowImage/phone/ & windows/
+========================================== */
+
+.slideshow-container {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1a1a1a;
+}
+
+/* 每張幻燈片容器 */
+.mySlides {
+  display: none;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 手機版圖片（<= 767px）— 直接拉伸填滿，無黑邊 */
+.background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+/* 電腦版圖片（>= 768px）— 直接拉伸填滿，無黑邊 */
+.background-image2 {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+/* 淡入淡出動畫 */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}

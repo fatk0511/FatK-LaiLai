@@ -1,0 +1,40 @@
+  .footer {
+    background-color: #333;
+    color: #fff;
+    position: relative; /* 改由外層 flex 版面固定在視窗底部 */
+    bottom: auto;
+    flex: 0 0 100px;
+    box-sizing: border-box;
+    height: 100px;
+    width: 100%;
+    align-items: center;
+    display: flex;
+    justify-content: space-evenly; /* 平均分布 */
+    z-index: 9999; /* 永遠在最底 */
+    padding: 4px 0;
+  }
+  .footer-item {
+    position: relative;
+  }
+  .footer-item img {
+    width: 64px; /* 調整圖片寬度 */
+    height: auto; /* 讓圖片高度根據寬度自動調整 */
+    cursor: pointer;
+    position: relative;
+    z-index: 1; /* 确保图片位于圆形图案的前面 */
+  }
+  .footer-item::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 60%;
+    top: -30px;
+    background-color: #333;
+    border-radius: 50%;
+    transform: scale(0, 0); /* 初始时不可见 */
+    transition: transform 0.3s ease; /* 添加动画效果 */
+    z-index: 0; /* 将圆形图案放置在图片的后面 */
+  }
+  .footer-item.clicked::before {
+    transform: scale(1, 1); /* 点击时放大圆形图案 */
+  }

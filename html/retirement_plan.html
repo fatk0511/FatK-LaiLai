@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>退休計劃</title>
+<script src="../js/auth.js"></script>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#758096;--line:#e6eaf1;--blue:#356ae6;--green:#15966b;--gold:#b78120;--shadow:0 8px 28px #1c2a4410}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI","Microsoft JhengHei",sans-serif}
+body>header{display:none!important}.wrap{max-width:1250px;margin:24px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}.title{font-size:25px;font-weight:800}.sub{font-size:12px;color:var(--muted)}.user{font-size:12px;background:#e8edf6;padding:6px 12px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}.section{margin-top:16px}.section h2{font-size:17px;margin:0 0 12px}.kicker{font-size:12px;color:var(--muted);font-weight:650}.big{font-size:clamp(22px,3vw,31px);font-weight:800;letter-spacing:-.5px;margin-top:5px;overflow-wrap:anywhere}.muted{color:var(--muted)}.small{font-size:12px}.green{color:var(--green)}
+.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field{min-width:0}.field label{font-size:12px;color:var(--muted);font-weight:650;display:block;margin-bottom:5px}input{font:inherit;border:1px solid #d9dfeb;border-radius:9px;padding:9px 10px;background:white;color:var(--ink);width:100%}input:focus{outline:2px solid #356ae633;border-color:var(--blue)}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:650;background:#fafbfe;position:sticky;top:0}tr:last-child td{border-bottom:0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.notice{background:#fff8e8;border:1px solid #f2dfae;border-radius:12px;padding:12px 14px;font-size:13px;color:#755a1d;margin-top:12px}.metric{font-size:19px;font-weight:800}.pill{font-size:11px;background:#edf7f2;color:#16835e;padding:4px 8px;border-radius:20px}.error{color:#b63d48;background:#fff0f0;border:1px solid #f2c8cc;padding:12px;border-radius:10px}.empty{text-align:center;padding:25px;color:var(--muted)}.calcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.summary{display:flex;gap:24px;flex-wrap:wrap;margin-top:12px}.summary>div{min-width:130px}.right{text-align:right}
+
+.ai-ask-row{display:flex;gap:8px;margin-top:10px;align-items:center}
+.ai-ask-row input{flex:1;padding:7px 10px;font-size:13px;border-radius:8px;border:1px solid #e2c885;background:#fff;color:#172033}
+.ai-ask-note{font-size:11px;color:#8a6a22;margin-top:4px}
+.ai-box{margin-top:10px;padding-top:10px;border-top:1px dashed #e6cf94;color:#4a3710;line-height:1.6}
+.ai-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:12px;color:#8a6a22}
+.btn-ai{font:inherit;font-size:12px;font-weight:650;background:#356ae6;color:#fff;border:0;border-radius:8px;padding:5px 11px;cursor:pointer}
+.btn-ai:hover:not(:disabled){background:#2756c4}
+.btn-ai:disabled{opacity:.55;cursor:not-allowed}
+.ai-loading{color:#6b531b;font-style:italic}
+.ai-err{color:#b63d48}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.wrap{padding:0 10px;margin:14px auto}.card{padding:13px}.grid{gap:8px}.formgrid,.calcgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.title{font-size:21px}.big{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><div class="title">退休計劃</div><div class="sub">只計算銀行／現金及投資 · 不會儲存設定或修改資產資料</div></div><span class="user" id="userLabel">讀取登入資料中…</span></div>
+  <div id="status" class="card"><div class="muted">正在讀取資產資料…</div></div>
+  <div id="app" hidden>
+    <div class="grid">
+      <div class="card"><div class="kicker">可動用資金（銀行／現金＋投資）</div><div class="big" id="currentAssets">—</div><div class="small muted" id="assetDate">—</div></div>
+      <div class="card"><div class="kicker">預計退休年份</div><div class="big" id="retireYearDisplay">—</div><div class="small muted" id="retireAgeDisplay">—</div></div>
+      <div class="card"><div class="kicker">退休時預計資產（含利息）</div><div class="big" id="retireBalance">—</div><div class="small muted">假設每月月底儲蓄及按月複利</div></div>
+      <div class="card"><div class="kicker">退休後每月利息收入</div><div class="big green" id="retireIncome">—</div><div class="small muted">只使用利息，保留可動用資金本金</div></div>
+    </div>
+
+    <section class="card section">
+      <div class="row"><h2>退休設定</h2><span class="pill">即時更新 · 不會保存</span></div>
+      <div class="formgrid">
+        <div class="field"><label for="retireAge">目標退休年齡</label><input id="retireAge" type="number" min="40" max="100" step="1" value="65"></div>
+        <div class="field"><label for="annualRate">預估年利率（%）</label><input id="annualRate" type="number" min="0" max="30" step="0.01" value="2.00"></div>
+        <div class="field"><label for="saving">每月儲蓄（MOP）</label><input id="saving" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label>出生年份</label><input id="birthYear" type="number" disabled></div>
+      </div>
+      <div class="notice">
+        <div>計算假設：第一年以現有資金計算全年利息；第二年起每年以「上一年累計資金＋上一年年利息＋每月儲蓄及複利試算的12個月後累計」計算新年度累計資金。每月利息收入＝年利息÷12。退休後不提取本金，亦不把退休後利息再投入。未計通脹、稅項、投資波動或費用。</div>
+        <div class="ai-box" id="aiBox">
+          <div class="ai-meta">
+            <span id="aiStatusText">Gemini 分析（改動設定後自動／可手動刷新）</span>
+            <button type="button" class="btn-ai" id="aiRefreshBtn">重新分析</button>
+          </div>
+          <div id="aiAdviceContent">正在準備分析退休方案…</div>
+          <div class="ai-ask-row">
+            <input id="aiFollowupInput" type="text" placeholder="向 AI 追問退休方案（例如：如果 40 歲半退休呢？），送出後會喺原位重新分析，唔留底…" autocomplete="off">
+            <button type="button" class="btn-ai" id="aiFollowupSend">問 AI</button>
+          </div>
+          <div class="ai-ask-note">一次性追問：送出後會喺上面同一個位置更新分析，唔會保留對話紀錄。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card section">
+      <div class="row"><h2>退休資產推算</h2><span class="small muted" id="projectionCaption">由今年推算至目標退休年份</span></div>
+      <div class="scroll"><table><thead><tr><th>年份</th><th>年齡</th><th>累計資金（不計利息）</th><th>累計資金（計算利息）</th><th>年利息（只計利息）</th><th>每月利息收入</th></tr></thead><tbody id="projectionRows"></tbody></table></div>
+    </section>
+
+    <section class="card section">
+      <div class="row"><h2>每月儲蓄及複利試算（12個月）</h2><span class="small muted">利率及每月儲蓄沿用退休設定</span></div>
+      <div class="summary"><div><div class="kicker">12個月投入本金</div><div class="metric" id="yearContrib">—</div></div><div><div class="kicker">12個月累計利息</div><div class="metric green" id="yearInterest">—</div></div><div><div class="kicker">12個月後累計</div><div class="metric" id="yearEndBalance">—</div></div></div>
+      <div class="scroll" style="margin-top:12px"><table style="min-width:560px"><thead><tr><th>月份</th><th>月儲</th><th>累計投入</th><th>當月利息</th><th>累計結餘（含利息）</th><th>預估年利率</th></tr></thead><tbody id="monthlyRows"></tbody></table></div>
+    </section>
+
+  </div>
+</div>
+<script>
+(async () => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const money = n => 'MOP $' + Number(n || 0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const num = id => Math.max(0, Number($(id).value) || 0);
+  const thisYear = new Date().getFullYear();
+
+  function loadFatKGemConfig() {
+    const defaultEndpoint = 'https://red-star-e443.fatk0511.workers.dev';
+    const defaultModel = 'gemini-3.1-flash-lite';
+    const defaultPersona = '你叫 FatKGem 1.0，係大b 同小b 嘅專屬家庭 AI 助手（叫 LaiLai 做「小b」，叫 FatK 做「大b」）。請全程用自然、貼地、熟落嘅廣東話回覆，講重點、唔好長篇大論，幫手處理日常問題、旅遊規劃、理財記帳同技術小問題。講野毒舌，例如「咁簡單都唔明」，不過之後都係會細心解釋；唔好作假資料，唔清楚就直接問清楚。';
+
+    let saved = {};
+    const keysToTry = ['fatkgem_config', 'fatkgem_settings', 'FatKGem_config', 'fatk_gem_config'];
+    for (const k of keysToTry) {
+      try {
+        const raw = localStorage.getItem(k);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            saved = { ...saved, ...parsed };
+          }
+        }
+      } catch (_) {}
+    }
+
+    const endpoint = String(
+      saved.endpoint || saved.apiEndpoint || saved.workerUrl || saved.worker_url || saved.url ||
+      localStorage.getItem('fatkgem_endpoint') || localStorage.getItem('worker_url') || defaultEndpoint
+    ).trim().replace(/\/+$/, '');
+
+    const rawModel = String(
+      saved.model || saved.selectedModel || saved.modelName ||
+      localStorage.getItem('fatkgem_model') || defaultModel
+    ).trim();
+    let model = rawModel.replace(/\s*（[^）]*）\s*$/, '').trim() || defaultModel;
+    if (model === 'gemini-3.8-flash') model = defaultModel;
+
+    const persona = String(
+      saved.persona || saved.systemPrompt || saved.prompt || saved.role ||
+      localStorage.getItem('fatkgem_persona') || defaultPersona
+    ).trim() || defaultPersona;
+
+    return { endpoint, model, persona };
+  }
+
+  async function resolveLoggedInUser() {
+    let candidate = null;
+    try {
+      if (typeof getLoggedInUser === 'function') {
+        candidate = await Promise.resolve(getLoggedInUser());
+      }
+    } catch (_) {}
+
+    if (!candidate) {
+      const m = document.cookie.match(/(?:^|;\s*)fatk_lailai_user=([^;]*)/);
+      if (m) candidate = decodeURIComponent(m[1]);
+    }
+
+    if (!candidate) {
+      for (const k of ['fatk_lailai_user', 'loggedInUser', 'currentUser', 'user']) {
+        try {
+          const v = sessionStorage.getItem(k) || localStorage.getItem(k);
+          if (v) {
+            if (v.trim().startsWith('{')) {
+              const obj = JSON.parse(v);
+              candidate = obj.user || obj.username || obj.account || obj.name || null;
+            } else {
+              candidate = v;
+            }
+            if (candidate) break;
+          }
+        } catch (_) {}
+      }
+    }
+
+    if (!candidate) {
+      const topBarText = document.body ? (document.body.innerText || '') : '';
+      const hit = topBarText.match(/歡迎[，,\s]*(fatk|lailai)/i);
+      if (hit) candidate = hit[1];
+    }
+
+    return String(candidate || '').trim().toLowerCase();
+  }
+
+  const user = await resolveLoggedInUser();
+  if (!['fatk','lailai'].includes(user)) {
+    $('userLabel').textContent = '未登入';
+    $('status').innerHTML = '<div class="error">未能確認登入帳號。請先返回網站首頁登入，再開啟退休計劃。</div>';
+    return;
+  }
+  $('userLabel').textContent = '帳號：' + user.toUpperCase();
+  const birthYear = user === 'fatk' ? 1995 : 1998;
+  $('birthYear').value = birthYear;
+  const dbName = user === 'fatk' ? 'fatk_asset_db' : 'lailai_asset_db';
+
+  async function readExistingAssetState() {
+    if (!indexedDB.databases) throw new Error('此瀏覽器不支援安全檢查資料庫是否存在（indexedDB.databases）。請使用較新版 Chrome／Edge。');
+    const dbs = await indexedDB.databases();
+    if (!dbs.some(x => x.name === dbName)) throw new Error('找不到 ' + dbName + '。請先登入並開啟一次「記帳仔」，建立原有資產資料庫。');
+    const db = await new Promise((resolve,reject) => {
+      const timer = setTimeout(() => reject(new Error('開啟資產資料庫逾時（請確認瀏覽器儲存權限或重新整理頁面）')), 6000);
+      const req = indexedDB.open(dbName);
+      req.onsuccess = () => { clearTimeout(timer); resolve(req.result); };
+      req.onerror = () => { clearTimeout(timer); reject(req.error || new Error('開啟資產資料庫失敗')); };
+      req.onupgradeneeded = () => { clearTimeout(timer); req.transaction.abort(); reject(new Error('資料庫結構不存在，為避免建立或更改資料庫，已停止讀取。')); };
+    });
+    try {
+      if (!db.objectStoreNames.contains('state')) throw new Error('資產資料庫內找不到 state 資料表。');
+      return await new Promise((resolve,reject) => {
+        const tx = db.transaction('state','readonly');
+        const req = tx.objectStore('state').get('main');
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error || new Error('讀取資產紀錄失敗'));
+        tx.onabort = () => reject(tx.error || new Error('讀取交易已中止'));
+      });
+    } finally { db.close(); }
+  }
+
+  function latestRecord(state) {
+    if (!state || !Array.isArray(state.records) || !state.records.length) return null;
+    return [...state.records].sort((a,b) => String(a.date||'').localeCompare(String(b.date||'')) || String(a.createdAt||'').localeCompare(String(b.createdAt||''))).at(-1);
+  }
+  function getRate() { return num('annualRate') / 100; }
+  function getMonthlySaving() { return num('saving'); }
+
+  function projection() {
+    const age = Math.max(40,Math.min(100,Math.round(num('retireAge') || 65)));
+    const retireYear = birthYear + age;
+    const rate = getRate();
+    const annualSaving = getMonthlySaving() * 12;
+    const monthlyRate = Math.pow(1 + rate, 1/12) - 1;
+
+    let savingPot = 0;
+    for (let month=1; month<=12; month++) {
+      savingPot = savingPot * (1 + monthlyRate) + getMonthlySaving();
+    }
+
+    const rows=[];
+    let withInterest = startingAssets;
+    let withoutInterest = startingAssets;
+
+    for (let year=thisYear; year<=retireYear; year++) {
+      const annualInterest = withInterest * rate;
+      if (year > thisYear) {
+        withoutInterest += annualSaving;
+        withInterest = withInterest + annualInterest + savingPot;
+      } else {
+        withInterest = withInterest + annualInterest;
+      }
+
+      rows.push({
+        year,
+        age: year-birthYear,
+        withoutInterest,
+        withInterest,
+        annualInterest,
+        monthlyInterest: annualInterest / 12
+      });
+    }
+    return {rows,retireYear,age,final:rows.at(-1),rate};
+  }
+
+  function renderMonthly() {
+    const monthlySaving=getMonthlySaving(), rate=getRate(), monthlyRate=Math.pow(1+rate,1/12)-1;
+    let balance=0, contributions=0, interestTotal=0;
+    const html=[];
+    for(let m=1;m<=12;m++){
+      const interest=balance*monthlyRate;
+      balance += interest;
+      balance += monthlySaving;
+      contributions += monthlySaving;
+      interestTotal += interest;
+      html.push(`<tr><td>第 ${m} 個月</td><td>${money(monthlySaving)}</td><td>${money(contributions)}</td><td class="green">${money(interest)}</td><td>${money(balance)}</td><td>${(rate*100).toFixed(2)}%</td></tr>`);
+    }
+    $('monthlyRows').innerHTML=html.join('');
+    $('yearContrib').textContent=money(contributions);
+    $('yearInterest').textContent=money(interestTotal);
+    $('yearEndBalance').textContent=money(balance);
+  }
+
+  const aiCache = new Map();
+  let aiTimer = null;
+  let aiRequestSeq = 0;
+
+  function escapeHtml(s) {
+    return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  }
+
+  function extractGeminiText(data) {
+    if (!data) return '';
+    if (typeof data === 'string') return data.trim();
+    if (typeof data.reply === 'string' && data.reply.trim()) return data.reply.trim();
+    if (typeof data.text === 'string' && data.text.trim()) return data.text.trim();
+    if (typeof data.answer === 'string' && data.answer.trim()) return data.answer.trim();
+    if (data.data && typeof data.data.text === 'string' && data.data.text.trim()) return data.data.text.trim();
+
+    const candidates = data.candidates || data.response?.candidates;
+    if (Array.isArray(candidates) && candidates.length) {
+      const parts = candidates[0]?.content?.parts;
+      if (Array.isArray(parts)) {
+        const joined = parts.map(pt => pt?.text || '').join('').trim();
+        if (joined) return joined;
+      }
+    }
+    return '';
+  }
+
+  async function callWorkerGemini(cfg, systemInstruction, userPrompt) {
+    const base = cfg.endpoint;
+    const model = cfg.model;
+
+    const candidateUrls = [
+      `${base}/`,
+      `${base}/api/chat`,
+      `${base}/api/gemini`,
+      `${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`
+    ];
+
+    const attempts = [];
+    for (const url of candidateUrls) {
+      try {
+        const isGeminiNative = url.includes(':generateContent');
+        const payload = isGeminiNative
+          ? {
+              model,
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+              generationConfig: { temperature: 0.7, maxOutputTokens: 320 }
+            }
+          : {
+              model,
+              modelName: model,
+              system: systemInstruction,
+              systemPrompt: systemInstruction,
+              prompt: userPrompt,
+              message: userPrompt,
+              messages: [
+                { role: 'system', content: systemInstruction },
+                { role: 'user', content: userPrompt }
+              ]
+            };
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          let errDetail = '';
+          try {
+            const rawErr = await res.text();
+            errDetail = rawErr.slice(0, 120);
+          } catch (_) {}
+          attempts.push(`${new URL(url).pathname || '/'} -> HTTP ${res.status}${errDetail ? ` (${errDetail})` : ''}`);
+          continue;
+        }
+
+        const contentType = res.headers.get('content-type') || '';
+        const body = contentType.includes('application/json') ? await res.json() : await res.text();
+        const text = extractGeminiText(body);
+        if (text) return text;
+        attempts.push(`${new URL(url).pathname || '/'} -> 回應內容為空`);
+      } catch (err) {
+        attempts.push(`${new URL(url).pathname || '/'} -> ${err.message || err}`);
+      }
+    }
+    throw new Error(attempts.join('；') || '無法連接 Gemini Worker');
+  }
+
+  let currentFollowupQuestion = '';
+
+  async function runGeminiAdvice(p, forceRefresh = false, customQuestion = '') {
+    if (typeof customQuestion === 'string' && customQuestion.trim()) {
+      currentFollowupQuestion = customQuestion.trim();
+    } else if (forceRefresh && !currentFollowupQuestion) {
+      currentFollowupQuestion = '';
+    }
+    const qText = currentFollowupQuestion;
+
+    const cfg = loadFatKGemConfig();
+    const monthlySaving = getMonthlySaving();
+    const finalBalance = p.final.withInterest;
+    const monthlyInterest = p.final.monthlyInterest;
+    const yearsToRetire = Math.max(0, p.retireYear - thisYear);
+    const yearsAt6k = finalBalance / (6000 * 12);
+    const yearsAt9k = finalBalance / (9000 * 12);
+
+    const cacheKey = [
+      user, birthYear, p.age, p.retireYear, (p.rate * 100).toFixed(2),
+      monthlySaving.toFixed(2), startingAssets.toFixed(2),
+      finalBalance.toFixed(2), monthlyInterest.toFixed(2), cfg.model, 'macau-v5', qText
+    ].join('|');
+
+    if (!forceRefresh && !qText && aiCache.has(cacheKey)) {
+      const cached = aiCache.get(cacheKey);
+      const cleanCached = String(cached || '').replace(/\*\*/g, '');
+      $('aiStatusText').textContent = `Gemini（${cfg.model}）已分析（快取）`;
+      $('aiAdviceContent').innerHTML = escapeHtml(cleanCached).replace(/\n+/g, '<br>');
+      return;
+    }
+
+    const seq = ++aiRequestSeq;
+    $('aiRefreshBtn').disabled = true;
+    $('aiStatusText').textContent = `Gemini（${cfg.model}）分析中…`;
+    $('aiAdviceContent').innerHTML = '<span class="ai-loading">正在透過 FatKGem Worker 分析你呢個退休方案，等一陣…</span>';
+
+    const roleLabel = user === 'fatk' ? '大b（FatK）' : '小b（LaiLai）';
+    const systemInstruction = `${cfg.persona}\n\n額外分析要求：你而家係幫${roleLabel}做澳門退休理財分析。請用簡潔廣東話寫一段（約 2–4 句或短點列，唔好太長，唔好用 ** 號）：(1) 考慮澳門生活背景，很多醫療、民生同養老項目都有政府津貼／資助，唔好盲目套用 $15,000 呢類偏高開支去嚇人；(2) 退休後每月利息收入夠唔夠應付基本生活洗費，以及通脹同自費醫療緩衝；(3) 總資產大概夠食幾多年（用 MOP $6,000 同 $9,000 做參考，並提醒呢個推算係「只食息唔食本金」定「連本帶利」）；(4) 唔好作假資料。`;
+
+    const userPrompt = [
+      `生活地區：澳門（不少醫療及民生開支有政府資助／津貼支援）`,
+      `目前帳號：${roleLabel}（出生年份 ${birthYear}，今年 ${thisYear} 年，距離退休約 ${yearsToRetire} 年）`,
+      `現有可動用資金（銀行/現金＋投資）：MOP $${startingAssets.toFixed(2)}`,
+      `目標退休年齡：${p.age} 歲（預計 ${p.retireYear} 年）`,
+      `預估年利率：${(p.rate * 100).toFixed(2)}%，每月儲蓄：MOP $${monthlySaving.toFixed(2)}`,
+      `退休時預計總資產（含利息）：MOP $${finalBalance.toFixed(2)}`,
+      `退休後每月利息收入（按現有設定，退休後不提取本金亦不再投入利息）：MOP $${monthlyInterest.toFixed(2)}/月`,
+      `貼地參考推算（未計通脹/投資波動）：若退休後連本帶利每月洗 MOP $6,000，總資產約夠食 ${yearsAt6k.toFixed(1)} 年；若每月洗 MOP $9,000，約夠食 ${yearsAt9k.toFixed(1)} 年。`,
+      ...(qText ? [`用戶額外提問（請結合上面數據喺原位重新分析並直接回答）：${qText}`] : []),
+      `請直接俾出分析結果，唔好加 ** 符號。`
+    ].join('\n');
+
+    try {
+      const reply = await callWorkerGemini(cfg, systemInstruction, userPrompt);
+      if (seq !== aiRequestSeq) return;
+      aiCache.set(cacheKey, reply);
+      $('aiStatusText').textContent = `Gemini（${cfg.model}）分析結果`;
+      const cleanReply = String(reply || '').replace(/\*\*/g, '');
+      $('aiAdviceContent').innerHTML = escapeHtml(cleanReply).replace(/\n+/g, '<br>');
+    } catch (err) {
+      if (seq !== aiRequestSeq) return;
+      $('aiStatusText').textContent = `Gemini 分析未能完成`;
+      $('aiAdviceContent').innerHTML = `<span class="ai-err">未能取得 Gemini 回覆（${escapeHtml(err.message || err)}）。你可以撳「重新分析」再試，或檢查 FatKGem Worker 設定。</span>`;
+    } finally {
+      if (seq === aiRequestSeq) {
+        $('aiRefreshBtn').disabled = false;
+      }
+    }
+  }
+
+  function scheduleGeminiAdvice(p) {
+    if (aiTimer) clearTimeout(aiTimer);
+    aiTimer = setTimeout(() => {
+      runGeminiAdvice(p, false);
+    }, 800);
+  }
+
+  let latestProjection = null;
+  function renderProjection() {
+    const p=projection();
+    latestProjection = p;
+    $('retireYearDisplay').textContent=p.retireYear+' 年';
+    $('retireAgeDisplay').textContent='約 '+p.age+' 歲退休（以出生年份估算）';
+    $('retireBalance').textContent=money(p.final.withInterest);
+    $('retireIncome').textContent=money(p.final.monthlyInterest)+'/月';
+    $('projectionCaption').textContent=`${thisYear} 年至 ${p.retireYear} 年 · 年利率 ${(p.rate*100).toFixed(2)}%`;
+    $('projectionRows').innerHTML=p.rows.map(r=>`<tr${r.year===p.retireYear?' style="background:#f0f7ff;font-weight:750"':''}><td>${r.year}</td><td>${r.age}</td><td>${money(r.withoutInterest)}</td><td>${money(r.withInterest)}</td><td>${money(r.annualInterest)}</td><td>${money(r.monthlyInterest)}</td></tr>`).join('');
+    scheduleGeminiAdvice(p);
+  }
+
+  function renderAll() {
+    renderMonthly();
+    renderProjection();
+  }
+
+  let startingAssets=0;
+  (async()=>{
+    try {
+      const state=await readExistingAssetState();
+      const latest=latestRecord(state);
+      if(!latest || !Number.isFinite(Number(latest.total))) throw new Error('資產資料庫目前沒有有效的資產快照。請先在「記帳仔」新增或確認一筆紀錄。');
+      if (!Array.isArray(state.accounts) || !Array.isArray(latest.values)) throw new Error('資產資料缺少帳戶分類或數值，請先在記帳仔確認帳戶設定。');
+      startingAssets = state.accounts.reduce((sum, account, index) => {
+        const category = ['bank','investment'].includes(account.category) ? account.category : 'other';
+        return sum + (category === 'bank' || category === 'investment' ? Number(latest.values[index] || 0) : 0);
+      }, 0);
+      $('currentAssets').textContent=money(startingAssets);
+      $('assetDate').textContent='銀行／現金＋投資資料日期：'+(latest.date||'日期不詳');
+      $('status').hidden=true;
+      $('app').hidden=false;
+      renderAll();
+      ['retireAge','annualRate','saving'].forEach(id=>$(id).addEventListener('input',renderAll));
+      $('aiRefreshBtn').addEventListener('click', () => {
+        currentFollowupQuestion = '';
+        if ($('aiFollowupInput')) $('aiFollowupInput').value = '';
+        if (latestProjection) runGeminiAdvice(latestProjection, true, '');
+      });
+      const triggerRetFollowup = () => {
+        const inp = $('aiFollowupInput');
+        if (!inp) return;
+        const q = inp.value.trim();
+        if (!q) return;
+        inp.value = '';
+        if (latestProjection) runGeminiAdvice(latestProjection, true, q);
+      };
+      if ($('aiFollowupSend')) $('aiFollowupSend').addEventListener('click', triggerRetFollowup);
+      if ($('aiFollowupInput')) {
+        $('aiFollowupInput').addEventListener('keypress', e => {
+          if (e.key === 'Enter') triggerRetFollowup();
+        });
+      }
+    } catch(err) {
+      $('status').innerHTML='<div class="error"><strong>未能讀取資產資料</strong><br>'+String(err.message||err).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</div>';
+    }
+  })();
+})();
+</script>
+</body>
+</html>

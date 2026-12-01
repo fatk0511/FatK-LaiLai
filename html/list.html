@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Page</title>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+            background-color: #d6e3f3;
+            background-image: url('../images/background.jpg');
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        .content {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            overflow: auto;
+        }
+        /* 載入 PDF 或其他 iframe 時，取消內距並填滿整個可用區域 */
+        .content.pdf-view {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        .content iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            resize: none;
+        }
+        h1 {
+            text-align: center;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            position: relative;
+            padding: 34px 0;
+            width: 100%;
+            margin: 0;
+            cursor: pointer;
+            border-bottom: 1px solid #ccc;
+        }
+        li a {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            position: absolute;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding-left: 40px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+        }
+        li::before {
+            content: "";
+            background-image: url('../images/list_img/folder.png');
+            background-size: 44px;
+            background-repeat: no-repeat;
+            background-position: 0 50%;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #333;
+            color: #fff;
+            padding: 10px 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="content" id="content">
+       <ul>
+<!-- 2021-2024：保持原来的playAnimation -->
+<li onclick="playAnimation('2021.html')">
+    <a href="#">2021</a>
+</li>
+<li onclick="playAnimation('2022.html')">
+    <a href="#">2022</a>
+</li>
+<li onclick="playAnimation('2023.html')">
+    <a href="#">2023</a>
+</li>
+<li onclick="playAnimation('2024.html')">
+    <a href="#">2024</a>
+</li>
+
+<li onclick="playAnimation('2025.html')">
+    <a href="#">2025</a>
+</li>
+
+<li onclick="playAnimation('https://drive.google.com/file/d/15f7v7OcubnH0WXO4tcLVpWm2OSJ3h6Jr/preview')">
+    <a href="#">2026</a>
+</li>
+
+</ul>
+    </div>
+    <script src="../js/list_scripts.js"></script>
+	
+</body>
+</html>

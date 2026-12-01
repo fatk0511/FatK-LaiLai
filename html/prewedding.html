@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>記帳網頁</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .bar-chart {
+            display: flex;
+            width: 100%;
+            height: 50px;
+            border: 1px solid #000;
+            position: relative;
+        }
+
+        .bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            overflow: hidden; 
+        }
+
+        .apple {
+            background-color: #4CAF50;
+            height: 100%;
+        }
+
+        .pear {
+            background-color: red;
+            height: 100%;
+        }
+
+    </style>
+</head>
+<body>
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-analytics.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+      
+        // Your web app's Firebase configuration
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+          apiKey: "AIzaSyDhjqsFWt7iKxnHlghBWQ9iXJxDTJ7aCkM",
+          authDomain: "fir-2022-32ba3.firebaseapp.com",
+          projectId: "fir-2022-32ba3",
+          storageBucket: "fir-2022-32ba3.appspot.com",
+          messagingSenderId: "836534365410",
+          appId: "1:836534365410:web:2db014936bfdb699e542bb",
+          measurementId: "G-J4GER0PP4M"
+        };
+      
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        //以下測試---------------------------------------------------------
+          import {getDatabase, ref, set, child, get, update, push, onChildAdded, onChildChanged, onChildRemoved, onValue} from "https://www.gstatic.com/firebasejs/9.8.1/firebase-database.js";
+          const db = getDatabase();
+          const dbref = ref(db);
+          var test = document.getElementById("test");
+          var filterButton = document.getElementById("filter-button");
+          test.addEventListener('click', submitFunction);
+          filterButton.addEventListener('click', filterRecords);
+          //記帳按鈕
+            function submitFunction(){
+                const category = categoryInput.value;
+                const amount = parseFloat(amountInput.value); // 轉換為浮點數
+                const note = noteInput.value;
+                if (confirm("確認輸入嗎?\n"+ category+ ": " + amount + "\n" + "備註: " + note) == true) {
+                    updateTotalAmount();
+                    updateRecord();
+                    filterRecords()
+                } else {
+                    alert("取消成功.");
+                }
+            }
+            //月結單查詢
+            function filterRecords(){
+                const selectYear = document.getElementById("select-year");
+                const selectMonth = document.getElementById("select-month");
+                const recordDisplay = document.getElementById("record-display");
+                
+                const recordTitle = document.getElementById("record-title");
+                const expenseTable = document.getElementById("expense-table").getElementsByTagName('tbody')[0];
+                var tempYear = selectYear.value;
+                var tempMonth = selectMonth.value;
+                var totalExpense = 0;
+                var totalIncome = 0;
+                recordDisplay.style.display = "block";
+                
+                recordTitle.textContent = `${selectYear.value}年${selectMonth.value}月記帳記錄`;
+                // 清空表格
+                expenseTable.innerHTML = "";              
+                get(child(dbref, "User/weddingBank/"+ tempYear +"/" + tempMonth + "/")).then((snapshot)=>{
+                    //alert(snapshot.val().total);
+                    snapshot.forEach((childSnapshot) => {
+                        const childKey = childSnapshot.key;
+                        const childData = childSnapshot.val();
+                        const row = expenseTable.insertRow();
+                        row.insertCell(0).textContent = childData.操作;
+                        row.insertCell(1).textContent = childData.類型.toString().substring(0, 2);
+                        if(childData.類型=="入金"){
+                            row.insertCell(2).textContent = childData.金額.toString().substring(0, 5);
+                            totalIncome = totalIncome + childData.金額;
+                        }else{
+                            row.insertCell(2).textContent = "-" + childData.金額;
+                            totalExpense = totalExpense + childData.金額;
+                        }
+                        row.insertCell(3).textContent = childData.備註;
+                        row.insertCell(4).textContent = " " + tempYear + "年 " + tempMonth +"月.";
+                        
+                    });
+                    let appleCount = totalIncome;
+                    let pearCount = totalExpense;
+                    let totalCount = appleCount + pearCount;
+    
+                    let appleWidthPercent = (appleCount / totalCount) * 100;
+                    let pearWidthPercent = (pearCount / totalCount) * 100;
+    
+                    // 設置蘋果和梨的寬度
+                    document.getElementById('apple-bar2').style.width = appleWidthPercent + '%';
+                    document.getElementById('pear-bar2').style.width = pearWidthPercent + '%';
+    
+                    // 顯示數據在每個柱狀條上
+                    document.getElementById('apple-bar2').innerText = tempMonth + `月收入: ${appleCount.toFixed(2)}`;
+                    document.getElementById('pear-bar2').innerText = tempMonth + `月支出: ${pearCount.toFixed(2)}`;
+                });
+            }
+            //記帳操作記錄
+            function updateRecord(){
+                const category = categoryInput.value;
+                const amount = parseFloat(amountInput.value); // 轉換為浮點數
+                const note = noteInput.value;
+                const output = document.getElementById("output");
+                get(child(dbref, "User/")).then((snapshot)=>{
+                    var tempYear = snapshot.val().weddingBank.year;
+                    var tempMonth = snapshot.val().weddingBank.month;
+                    var tempDay = snapshot.val().weddingBank.day;
+                    const newKey = push(child(ref(db), "User/weddingBank/"+ tempYear + "/" + tempMonth + "/")).key;
+                    update(ref(db, "User/weddingBank/"+ tempYear + "/" + tempMonth + "/" + newKey),{
+						類型: category,
+                        金額: amount,
+                        備註: note,
+                        操作: output.textContent,
+					});
+                });
+            }
+            //記帳金額計算
+            function updateTotalAmount(){
+                const category = categoryInput.value;
+                alert("Updated.");
+                get(child(dbref, "User/")).then((snapshot)=>{
+                    var temp = snapshot.val().weddingBank.total;
+                    var tempincome = snapshot.val().weddingBank.totalIncome;
+                    var tempexpense = snapshot.val().weddingBank.totalExpense;
+                    if(category=="入金"){
+                        const amountElement = document.getElementById("amount");
+                        var tempTotal = parseFloat(temp)  + parseFloat(amountElement.value);
+                        var tempTotalIncome = parseFloat(tempincome)  + parseFloat(amountElement.value);
+                        var tempTotalExpense = tempexpense;
+                    }else{
+                        const amountElement = document.getElementById("amount");
+                        var tempTotal = parseFloat(temp)  - parseFloat(amountElement.value);
+                        var tempTotalExpense = parseFloat(tempexpense)  + parseFloat(amountElement.value);
+                        var tempTotalIncome = tempincome;
+                    }
+                    update(ref(db, "User/"+ "weddingBank"),{
+						total: tempTotal,
+                        totalIncome: tempTotalIncome,
+                        totalExpense: tempTotalExpense,
+					});
+                });
+            }
+            
+        //<!--Startup FUN--------------------------------------------------------------------------------------------------------------------------------------------------------------------->
+            function startupload(){
+                var d = new Date();
+                get(child(dbref, "User/")).then((snapshot)=>{
+                    document.getElementById("total-amount").innerHTML = snapshot.val().weddingBank.total;
+                    let appleCount = snapshot.val().weddingBank.totalIncome;
+                    let pearCount = snapshot.val().weddingBank.totalExpense;
+                    let totalCount = appleCount + pearCount;
+    
+                    let appleWidthPercent = (appleCount / totalCount) * 100;
+                    let pearWidthPercent = (pearCount / totalCount) * 100;
+    
+                    // 設置蘋果和梨的寬度
+                    document.getElementById('apple-bar').style.width = appleWidthPercent + '%';
+                    document.getElementById('pear-bar').style.width = pearWidthPercent + '%';
+    
+                    // 顯示數據在每個柱狀條上
+                    document.getElementById('apple-bar').innerText = `總收入: ${appleCount}`;
+                    document.getElementById('pear-bar').innerText = `總支出: ${pearCount}`;
+                        if(snapshot.val().weddingBank.day!=d.getDate()){
+                        //更新利息
+                        /*get(child(dbref, "User/")).then((snapshot)=>{
+                            var tempYear = snapshot.val().weddingBank.year;
+                            var tempMonth = snapshot.val().weddingBank.month;
+                            var tempDay = snapshot.val().weddingBank.day;
+                            var tempString = tempYear + ":" + tempMonth + ":" + tempDay ;
+                            var tempTotal = snapshot.val().weddingBank.total;
+                            //alert(tempTotal);
+                            var temp = (tempTotal*0.01/365);
+                            //alert(temp);
+                            const newKey = push(child(ref(db), "User/weddingBank/"+ tempYear + "/" + tempMonth + "/")).key;
+                            update(ref(db, "User/weddingBank/"+ tempYear + "/" + tempMonth + "/" + newKey),{
+						        類型: "利息日結",
+                                金額: temp,
+                                備註: tempString,
+                                操作: "系統",
+					        });
+                            var tempInterest = snapshot.val().weddingBank.利息;
+                            tempInterest = tempInterest + temp;
+                            tempTotal = tempTotal + temp;
+                            update(ref(db, "User/"+ "weddingBank"),{
+                                利息: tempInterest,
+                                total: tempTotal,
+                            });
+                        });*/
+                        //更新日期
+                        update(ref(db, "User/"+ "weddingBank"),{
+					        year: d.getFullYear(),
+                            month: d.getMonth()+1,
+                            day: d.getDate(),
+				        });
+                    }
+                });
+            }window.onload = function() {setInterval(startupload, 3000);}
+    </script><center>
+    <br>
+    <h1>💍結婚基金💰</h1>
+    
+    <!-- 密碼輸入表單 -->
+    <form id="password-form">
+        <label for="password">請輸入密碼:</label>
+        <input type="password" id="password" required autocomplete="current-password">
+        <button type="submit">確認</button>
+    </form>
+    
+    <!-- 顯示結果區域 -->
+    <div id="result" style="display: none;">
+        <p id="output"></p>
+    </div>
+
+    <!-- 記帳系統 -->
+    <div id="expense-system" style="display: none;">
+        <h2 id="user-greeting"></h2> <!-- 使用者名稱的顯示 -->
+        <!-- 記帳輸入表單 -->
+        <form id="expense-form">
+            <label for="category">類別:</label>
+            <select id="category" required>
+                <option value="入金">入金</option>
+                <option value="食物">食物</option>
+                <option value="玩具">玩具</option>
+                <option value="用品">用品</option>
+                <option value="醫療">醫療</option>
+            </select><br><br>
+
+            <label for="amount">金額:</label>
+            <input type="number" id="amount" required><br><br>
+
+            <label for="note">備註:</label>
+            <textarea id="note"></textarea><br><br>
+
+            <button type="submit" id="test">記帳</button>
+        </form>
+        <br>
+        <div class="bar-chart">
+            <div class="bar apple" id="apple-bar">總收入: Loading...</div>
+            <div class="bar pear" id="pear-bar">總支出: Loading...</div>
+        </div>
+        <br>
+<hr>
+        <!-- 下拉列表选择年份和月份 -->
+        <br>
+        <label for="select-year">選擇年份:</label>
+        <select id="select-year">
+            <!--<option value="2023">2023</option>-->
+            <!--<option value="2024">2024</option>-->
+            <option value="2025">2025</option>
+            <!-- 在此添加更多年份选项 -->
+        </select>
+        <label for="select-month">選擇月份:</label>
+        <select id="select-month">
+            <option value="1">1月</option>
+            <option value="2">2月</option>
+            <option value="3">3月</option>
+            <option value="4">4月</option>
+            <option value="5">5月</option>
+            <option value="6">6月</option>
+            <option value="7">7月</option>
+            <option value="8">8月</option>
+            <option value="9">9月</option>
+            <option value="10">10月</option>
+            <option value="11">11月</option>
+            <option value="12">12月</option>
+            <!-- 在此添加更多月份选项 -->
+        </select>
+        <button id="filter-button" onclick="filterRecords()">月結單查詢</button>
+
+        <!-- 顯示記帳記錄 -->
+        <div id="record-display" style="display: none;">
+            <h3 id="record-title"></h3>
+            <table id="expense-table">
+                <thead>
+                    <tr>
+                        <th>操作</th>
+                        <th>類別</th>
+                        <th>金額</th>
+                        <th>備註</th>
+                        <th>日期</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 這裡將使用JavaScript來動態添加記帳記錄 -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 顯示總額 -->
+        <div id="total-div">
+            <p><strong>總額:</strong> <span id="total-amount">Loading...</span></p>
+        </div>
+        <div class="bar-chart" id="record-bar">
+            <div class="bar apple" id="apple-bar2">請選擇</div>
+            <div class="bar pear" id="pear-bar2">月份</div>
+        </div>
+    </div>
+    <br><br>
+
+
+    <script>
+
+    </script>
+
+    <script>
+        // 獲取表單元素和結果區域
+        const passwordForm = document.getElementById("password-form");
+        const passwordInput = document.getElementById("password");
+        const resultDiv = document.getElementById("result");
+        const output = document.getElementById("output");
+
+        // 獲取記帳系統元素
+        const expenseSystem = document.getElementById("expense-system");
+        const userGreeting = document.getElementById("user-greeting");
+
+        // 獲取表單元素和表格元素
+        const expenseForm = document.getElementById("expense-form");
+        const categoryInput = document.getElementById("category");
+        const amountInput = document.getElementById("amount");
+        const noteInput = document.getElementById("note");
+        const expenseTable = document.getElementById("expense-table").getElementsByTagName('tbody')[0];
+
+        // 獲取下拉列表和過濾按鈕
+        const selectYear = document.getElementById("select-year");
+        const selectMonth = document.getElementById("select-month");
+        const filterButton = document.getElementById("filter-button");
+
+        // 獲取記錄顯示區域
+        const recordDisplay = document.getElementById("record-display");
+        const recordTitle = document.getElementById("record-title");
+
+        // 獲取總額元素
+        const totalAmountElement = document.getElementById("total-amount");
+
+        // 記帳記錄數據
+        const expenses = [];
+        let totalAmount = 0;
+
+        // 監聽表單提交事件
+        passwordForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            // 獲取用戶輸入的密碼
+            const password = passwordInput.value;
+
+            // 檢查密碼並顯示結果
+            if (password === "") {
+                output.textContent = "fatk";
+                userGreeting.textContent = "fatk";
+
+                // 清空密碼欄位
+                passwordInput.value = "";
+
+                // 隱藏確認按鈕和結果區域
+                passwordForm.style.display = "none";
+                resultDiv.style.display = "none";
+
+                // 顯示記帳系統
+                expenseSystem.style.display = "block";
+            } else if (password === "") {
+                output.textContent = "lailai";
+                userGreeting.textContent = "lailai";
+
+                // 清空密碼欄位
+                passwordInput.value = "";
+
+                // 隱藏確認按鈕和結果區域
+                passwordForm.style.display = "none";
+                resultDiv.style.display = "none";
+
+                // 顯示記帳系統
+                expenseSystem.style.display = "block";
+            } else {
+                passwordInput.value = "";
+                alert("密碼錯誤");
+            }
+        });
+
+        // 監聽記帳表單提交事件
+        expenseForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            // 獲取用戶輸入的值
+            const date = new Date().toLocaleDateString(); // 使用當天日期
+            const category = categoryInput.value;
+            const amount = parseFloat(amountInput.value); // 轉換為浮點數
+            const note = noteInput.value;
+
+            /* 更新總額
+            if (category === "入金") {
+                totalAmount += amount;
+            } else {
+                totalAmount -= amount
+            }
+            */
+
+
+            // 將記錄添加到數據
+            expenses.push({ date, category, amount, note });
+
+            // 清空輸入欄位
+            categoryInput.value = "";
+            //amountInput.value = "";
+            noteInput.value = "";
+
+            // 重新渲染記帳記錄和總額
+            renderExpenses();
+        });
+
+        // 渲染記帳記錄
+        function renderExpenses() {
+            // 清空表格
+            expenseTable.innerHTML = "";
+
+            // 遍歷記帳記錄並添加到表格
+            expenses.forEach(expense => {
+                const row = expenseTable.insertRow();
+                row.insertCell(0).textContent = expense.date;
+                row.insertCell(1).textContent = expense.category;
+                row.insertCell(2).textContent = expense.amount;
+                row.insertCell(3).textContent = expense.note;
+                row.insertCell(4).textContent = output.textContent; // 根據使用者名稱顯示操作
+            });
+
+            // 更新總額
+            totalAmountElement.textContent = totalAmount;
+        }
+
+        // 過濾記帳記錄
+
+    </script>
+    </center>
+</body>
+</html>

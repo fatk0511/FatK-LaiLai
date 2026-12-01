@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大海按鈕網站</title>
+    <style>
+        html, body {
+            margin: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+        }
+
+        .full-screen-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+            background-size: cover;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .full-screen-button:hover {
+            opacity: 0.8;
+        }
+
+        #coin {
+            position: absolute;
+            width: 60px; /* 金幣的初始大小 */
+            height: 60px;
+            background-color: gold; /* 金幣顏色 */
+            border: 3px solid #d4af37; /* 金邊 */
+            border-radius: 50%; /* 圓形 */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* 添加陰影 */
+            opacity: 1;
+            transition: transform 1s ease, opacity 1s ease; /* 動畫效果 */
+        }
+        
+        .fade-in {
+            transform: scale(1.5); /* 開始時為 1.5 倍 */
+            opacity: 1; /* 漸變為完全不透明 */
+        }
+
+        .fade-out {
+            transform: scale(0); /* 漸漸縮小 */
+            opacity: 0; /* 漸變為透明 */
+        }
+    </style>
+</head>
+<body>
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-analytics.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+      
+        // Your web app's Firebase configuration
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+          apiKey: "AIzaSyDhjqsFWt7iKxnHlghBWQ9iXJxDTJ7aCkM",
+          authDomain: "fir-2022-32ba3.firebaseapp.com",
+          projectId: "fir-2022-32ba3",
+          storageBucket: "fir-2022-32ba3.appspot.com",
+          messagingSenderId: "836534365410",
+          appId: "1:836534365410:web:2db014936bfdb699e542bb",
+          measurementId: "G-J4GER0PP4M"
+        };
+      
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        //以下測試---------------------------------------------------------
+          import {getDatabase, ref, set, child, get, update, push, onChildAdded, onChildChanged, onChildRemoved, onValue} from "https://www.gstatic.com/firebasejs/9.8.1/firebase-database.js";
+          const db = getDatabase();
+          const dbref = ref(db);
+          var button = document.getElementById("generateCoinButton");
+          button.addEventListener('click', submitFunction);
+          var x = 0;
+        //記帳按鈕
+        function submitFunction(){
+            const coin = document.createElement("div");
+            coin.id = "coin";
+            document.body.appendChild(coin);
+
+        // 計算金幣的位置
+            const offsetX = (Math.random() * 40) - 20; // 隨機偏移量
+            const offsetY = (Math.random() * 40) - 20; // 隨機偏移量
+        
+        // 使用點擊的鼠標位置設置金幣的位置
+            coin.style.left = `${event.clientX - 30 + offsetX}px`; // 水平位置
+            coin.style.top = `${event.clientY - 30 + offsetY}px`; // 垂直位置
+
+        // 初始設置金幣大小為 1.5，然後啟動動畫
+            coin.classList.add("fade-in");
+            setTimeout(() => {
+                coin.classList.remove("fade-in");
+                coin.classList.add("fade-out");
+            }, 50);
+
+        // 動畫結束後刪除金幣
+            setTimeout(() => {
+                coin.remove();
+            }, 1050);
+
+            x = x + 1;
+            get(child(dbref, "User/")).then((snapshot)=>{   
+                var y = snapshot.val().LAILAI.car - x;
+                document.getElementById('generateCoinButton').innerText = "LaiLai供養KK特別基金(2024年10月起）: " +y;
+            });
+        } 
+    </script>
+    <button id="generateCoinButton" class="full-screen-button" style="background: url('/images/sea_img/sea.gif') no-repeat center center; background-size: cover; width: 100vw; height: 100vh; border: none; padding: 0; margin: 0;"></button>
+    <audio id="coinSound" src="/sound/sea_sound/water.wav" preload="auto"></audio> 
+</body>
+<script>
+    const button = document.getElementById("generateCoinButton");
+    const sound = document.getElementById("coinSound");
+
+    button.addEventListener("click", (event) => {
+        // 播放音效
+        sound.currentTime = 0;
+        sound.play();
+    });
+</script>
+</html>

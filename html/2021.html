@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<title>FatK&LAILAI_LevelUP</title>
+<link rel="icon" href=ico.png>
+<link rel="stylesheet" href="topbar.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+* {
+  box-sizing: border-box;
+}
+#content-title2{
+                position:relative;
+                top: 10px;
+                justify-content: center;
+                align-items: center;
+}
+#topbar {position: fixed;z-index: 200;top: 0px;}
+body {
+  background-color:#d6e3f3; 
+  background-image: url('../images/background.jpg');
+  font-family: Helvetica, sans-serif;
+  padding: 0;
+  margin: 0;
+}
+html{
+	padding: 0;
+	margin: 0;
+}
+
+.Fixed{
+            position: fixed;
+            top: 0px;
+			width: 300%;
+            z-index: 200;
+}
+div{font-size: 88%;}
+
+        a{text-decoration:none;}
+
+        .dir{
+            background-color: white;
+            width: 60%;
+            height: 280px;
+            border-style: solid;
+            border-color: #c5dbff;
+            border-radius: 38px;
+            opacity: 0.9;
+        }
+
+        #topbar a{color: #F0F0F0;}
+        #topbar a:hover{background-color: black;}
+/* The actual timeline (the vertical ruler) */
+.timeline {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align : center;
+  top: 10px;
+}
+
+/* The actual timeline (the vertical ruler) */
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  background-color: white;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -3px;
+}
+
+/* Container around content */
+.container {
+  padding: 10px 40px;
+  position: relative;
+  background-color: inherit;
+  width: 50%;
+}
+
+/* The circles on the timeline */
+.container::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  right: -17px;
+  background-color: white;
+  border: 4px solid #FF9F55;
+  top: 15px;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Place the container to the left */
+.left {
+  left: 0;
+}
+
+/* Place the container to the right */
+.right {
+  left: 50%;
+}
+
+/* Add arrows to the left container (pointing right) */
+.left::before {
+  content: " ";
+  height: 0;
+  position: absolute;
+  top: 22px;
+  width: 0;
+  z-index: 1;
+  right: 30px;
+  border: medium solid white;
+  border-width: 10px 0 10px 10px;
+  border-color: transparent transparent transparent white;
+}
+
+/* Add arrows to the right container (pointing left) */
+.right::before {
+  content: " ";
+  height: 0;
+  position: absolute;
+  top: 22px;
+  width: 0;
+  z-index: 1;
+  left: 30px;
+  border: medium solid white;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent white transparent transparent;
+}
+
+/* Fix the circle for containers on the right side */
+.right::after {
+  left: -16px;
+}
+
+/* The actual content */
+.content {
+  padding: 10px 0px;
+  background-color: white;
+  position: relative;
+  border-radius: 6px;
+}
+
+/* Media queries - Responsive timeline on screens less than 600px wide */
+@media screen and (max-width: 600px) {
+  /* Place the timelime to the left */
+  .timeline::after {
+  left: 31px;
+  }
+  
+  /* Full-width containers */
+  .container {
+  width: 100%;
+  padding-left: 70px;
+  padding-right: 25px;
+  }
+  
+  /* Make sure that all arrows are pointing leftwards */
+  .container::before {
+  left: 60px;
+  border: medium solid white;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent white transparent transparent;
+  }
+
+  /* Make sure all circles are at the same spot */
+  .left::after, .right::after {
+  left: 15px;
+  }
+  
+  /* Make all right containers behave like the left ones */
+  .right {
+  left: 0%;
+  }
+}
+</style>
+
+<style type="text/css">
+	.img1{
+		border-radius:6px;
+		height: 298px;
+		width:200px;
+		vertical-align : middle;
+	}
+	
+	.img2{
+		width: 100%;
+		height: 100%;
+		max-height: 188px;
+		max-width: 280px;
+		object-fit: contain;
+		border-radius:6px;
+	}
+	
+	.img3{
+		width: 90%;
+		height: 90%;
+		max-width: 280px;
+	}
+	
+	
+</style>
+
+ <script type="text/javascript">
+ function popDiv(){
+  // 獲取div元素
+  var popBox = document.getElementById("popDiv");
+  var popLayer = document.getElementById("popLayer");
+
+  // 控制兩個div的顯示與隱藏
+  popBox.style.display = "block";
+  popLayer.style.display = "block";
+ }
+ function changeTime(){
+	//var gettime = document.getElementById("time");
+	//gettime.src="time.GIF";
+	var getdream = document.getElementById("dreamimg");
+	getdream.src="time.GIF";
+	popDream();
+ }
+ function popDiv2(){
+  // 獲取div元素
+  var popBox = document.getElementById("popDiv2");
+  var popLayer = document.getElementById("popLayer2");
+
+  // 控制兩個div的顯示與隱藏
+  popBox.style.display = "block";
+  popLayer.style.display = "block";
+ }
+ function popDream(){
+  // 獲取div元素
+   
+  var popBox = document.getElementById("popDream");
+  var popLayer = document.getElementById("popLayer3");
+
+  // 控制兩個div的顯示與隱藏
+  popBox.style.display = "block";
+  popLayer.style.display = "block";
+ 	 
+ }
+function popblack(){
+  // 獲取div元素
+  var popBox = document.getElementById("popblack");
+  var popLayer = document.getElementById("popLayer3");
+  // 控制兩個div的顯示與隱藏
+  popBox.style.display = "block";
+  popLayer.style.display = "block";
+ }
+ function closePop(){
+  // 獲取彈出視窗元素
+  let popDiv = document.getElementById("popDiv");
+  let popDiv2 = document.getElementById("popDiv2");
+  let popDream = document.getElementById("popDream");
+  let popblack = document.getElementById("popblack");
+	document.getElementById("dreamtext").innerHTML = "穿梭中..."
+
+  popDiv.style.display = "none";
+  popDiv2.style.display = "none";
+  popDream.style.display = "none";
+  popblack.style.display  = "none";
+ }
+ </script>
+ <style type="text/css">
+ #popDream{
+border-radius: 10px 10px 10px 10px;
+  display: none;
+  background-color: WHITE ;
+  z-index: 101;
+  width: 80%;
+  height: 80%;
+  position:fixed;
+  top:0;
+  right:0;
+  left:0;
+  bottom:0;
+  margin:auto;
+  white-space: nowrap;
+overflow:auto;
+text-overflow:ellipsis;
+}
+ #popblack{
+  display: none;
+  background-color: black;
+  opacity: 0.85;
+  z-index: 99;
+  width: 100%;
+  height: 100%;
+  position:fixed;
+  top:0;
+  right:0;
+  left:0;
+  bottom:0;
+  margin:auto;
+  white-space: nowrap;
+overflow:auto;
+text-overflow:ellipsis;
+}
+ #popDiv{
+border-radius: 10px 10px 10px 10px;
+  display: none;
+  background-color: WHITE ;
+  z-index: 201;
+  width: 80%;
+  height: 100%;
+  position:fixed;
+  top:0;
+  right:0;
+  left:0;
+  bottom:0;
+  margin:auto;
+  white-space: nowrap;
+overflow:auto;
+text-overflow:ellipsis;
+}
+  #popDiv2{
+border-radius: 10px 10px 10px 10px;
+  display: none;
+  background-color: WHITE ;
+ 
+z-index:101;
+position:fixed;
+  width: 100%;
+  height: 60%;
+ 
+  top:0;
+  right:0;
+  left:0;
+  bottom:0;
+  margin:auto;
+  white-space: nowrap;
+overflow:auto;
+text-overflow:ellipsis;
+
+ }
+ /* 關閉按鈕樣式 */
+ #popDream .close a {
+  text-decoration: none;
+  color: #f8f8f8;
+ }
+ /* 彈出介面的關閉按鈕 */
+ #popDream .close{
+  text-align: right;
+  margin-right: 15px;
+  background-color: #97DAFF;
+ }
+ #popDiv .close a {
+  text-decoration: none;
+  color: #f8f8f8;
+ }
+ /* 彈出介面的關閉按鈕 */
+ #popDiv .close{
+  text-align: right;
+  margin-right: 15px;
+  background-color: #97DAFF;
+ }
+ #popDiv2 .close a {
+  text-decoration: none;
+  color: #f8f8f8;
+ }
+ /* 彈出介面的關閉按鈕 */
+ #popDiv2 .close{
+  text-align: right;
+  margin-right: 15px;
+  background-color: #97DAFF;
+ }
+ #popDiv p{
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+ }
+#popDiv2 p{
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+ }
+#popDream p{
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+ }
+ #poploadingDiv{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background-color: WHITE ;
+            z-index: 101;
+            height: 100%;
+            position:fixed;
+            top:0;
+            right:0;
+            left:0;
+            bottom:0;
+            margin:auto;
+            white-space: nowrap;
+            overflow:auto;
+            text-overflow:ellipsis;
+        }
+        #poploadingDiv img{
+            width: 100%;
+            max-height: 100%;
+            max-width: 100%;
+        }
+ </style>
+ <script>
+var switchon=1;
+function preload() {
+            for(var i=1;i<2;i++){
+                var img=[];
+                img[i]=new Image();//建立一個img物件
+                img[i].src="Loading.gif"
+            }
+        }
+        function addLoadEvent(fun) {
+            var oldonload = window.onload;
+            if (typeof window.onload != 'function'){
+                window.onload = fun;
+            }else{
+                window.onload = function(){
+                    oldonload();
+                    fun();
+                }
+            }
+        }
+        addLoadEvent(preload());
+function july(){
+	let text;
+	let person = prompt("此月份傳出的可怕叫聲", "");
+	if (person != "二姑") {
+		alert("提示:日文,親戚.");
+	} else {
+		document.getElementById("july").style.display = "block";
+	}
+}
+function popspell() {
+  let text;
+  let person = prompt("Try enter your spell:", "");
+  if (person != "番9點6點35分都5訓") {
+    alert("SPELL:番9點6點35分都5訓");
+  } else {
+    alert("When(愛!=0)\n{\n   Switch(Love)\n  {\n    case KK LOVE LAILAI:\n                              NOT ENOUGH;\n    case LAILAI LOVE KK:\n                              NOT ENOUGH;\n    case LAILAI LOVE KK && KK LOVE LAILAI\n                              LOVE FOREVER;\n  }\n}");
+  }
+}
+function popspell2() {
+  let text;
+  let person = prompt("你中2邊個日出多D?", "A or B");
+  if (person == "A") {
+	alert('希望你2個都中2.XD')
+	window.location.href='2022-02-244.jpg';
+  } else if(person =="B") {
+	alert('希望你2個都中2.XD')
+	window.location.href='2022-02-24.png';
+  }
+  else{
+	  alert('我係彩蛋~~景然比你搵到我:)')
+	  window.location.href='2022-02-241.jpg';
+  }
+}
+function may(){
+	window.location.href='2022-05-DLC.jpg';
+}
+</script>
+</head>
+<body>
+	<img src="Loading.gif" style="display: none"/>
+	<img src="LV6.gif" style="display: none"/>
+	<img src="LV3_3.png" style="display: none"/>
+    <img src="LV3_4.png" style="display: none"/>
+    <img src="LV3_5.png" style="display: none"/>
+    <img src="LV3_6.png" style="display: none"/>
+    <img src="LV3_7.png" style="display: none"/>
+    <img src="LV3_8.png" style="display: none"/>
+    <img src="LV3_9.png" style="display: none"/>
+    <img src="LV3_10.png" style="display: none"/>
+    <img src="LV3_11.png" style="display: none"/>
+	<!--<div id="poploadingDiv"><img src="Loading.gif" width="100%" style="width: 100%;max-height: 100vh;max-width: 100%;"></div>-->
+	<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.8.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDhjqsFWt7iKxnHlghBWQ9iXJxDTJ7aCkM",
+    authDomain: "fir-2022-32ba3.firebaseapp.com",
+    projectId: "fir-2022-32ba3",
+    storageBucket: "fir-2022-32ba3.appspot.com",
+    messagingSenderId: "836534365410",
+    appId: "1:836534365410:web:2db014936bfdb699e542bb",
+    measurementId: "G-J4GER0PP4M"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+	
+	//以下測試---------------------------------------------------------
+	import {getDatabase, ref, set, child, get, update, push, onChildAdded, onChildChanged, onChildRemoved} from "https://www.gstatic.com/firebasejs/9.8.1/firebase-database.js";
+	const db = getDatabase();
+	const dbref = ref(db);
+	var pointx = 2;
+	var codex = 1;
+	var dreamSL = 1;
+
+	function testbtn(){
+		alert("未到開獎日期.");
+	}
+	
+	//以下dreamPoolCheck測試---------------------------------------------------------
+	function dreamPoolcheck2(t,s){
+		//alert(t);
+		if(s==1){
+			get(child(dbref, "User/LAILAI/dreampool/"+ t)).then((snapshot)=>{
+				if(snapshot.val()){
+					dreamUpdate(t);
+				}else{
+					dreamPoolnext();
+				}
+			});
+		}else{
+			get(child(dbref, "User/LAILAI/dreampool/"+ t)).then((snapshot)=>{
+				if(snapshot.val()){
+					dreamUpdate(t);
+				}else{
+					dreamPoolprev();
+				}
+			});
+		}
+	}
+	function dreamPoolprev(){
+		if(dreamSL==1){
+			alert("無啦，最底啦！")
+		}else{
+			dreamSL= dreamSL -1;
+			//alert("prev"+dreamSL);
+			dreamPoolcheck2("dream"+dreamSL,0);
+		}
+	}
+	function dreamPoolnext(){
+		if(dreamSL>=9){
+			alert("無啦，最盡啦！")
+		}else{
+			dreamSL = dreamSL +1;
+			//alert("next"+dreamSL);
+			dreamPoolcheck2("dream"+dreamSL,1);
+		}
+	}
+	function dreamPoolcheck(){
+		dreamSL =1;
+		get(child(dbref, "User/LAILAI/dreampool/"+"dream1")).then((snapshot)=>{
+			if(snapshot.val()){
+				dreamUpdate("dream1");
+			}else{
+				dreamPoolnext();
+			}
+		});
+		popDream();
+	}
+	//以下showBlack測試---------------------------------------------------------
+	function showBlack(){
+		popblack();
+	}
+	//以下Dream測試---------------------------------------------------------
+	function showTime(){
+		var yesno = confirm('確定使用積分嗎？');
+		if(yesno){
+			get(child(dbref, "User/")).then((snapshot)=>{
+					if(snapshot.exists()){
+						if(snapshot.val().LAILAI.point<1){
+							alert("沒有足夠的積分.");
+							closePop();
+						}else{
+							get(child(dbref, "User/")).then((snapshot)=>{
+								var count=snapshot.val().LAILAI.dream.count;
+								alert("不建議短時間內重複抽奬\n ***能往返的時空共 "+count+"個！***");
+								var r = Math.floor(Math.random()*count+1);
+								var temp="dream"+r;
+								dreamSL=r;
+								setTimeout(dreamUpdate, 1300, temp);
+								dreamPool(temp);
+								
+								var tempPoint = snapshot.val().LAILAI.point;
+								tempPoint = tempPoint - 1;
+								update(ref(db, "User/"+ "LAILAI"),{
+									point: tempPoint,
+								});
+							});
+						}
+					}
+			});
+		}else{
+			alert("取消成功.");
+			closePop();
+		}
+	}
+	function dreamUpdate(t){
+   	get(child(dbref, "User/LAILAI/dream/" + t)).then((snapshot)=>{
+			//alert(snapshot.val().value);
+			document.getElementById("dreamtext").innerHTML = snapshot.val().value;
+			var getdream = document.getElementById("dreamimg");
+			getdream.src=t+".jpg";
+		});
+
+		popblack();
+	}
+	function dreamPool(t){
+		get(child(dbref, "User/LAILAI/dream/"+t)).then((snapshot)=>{
+			const updates = {};
+			updates["User/"+ "LAILAI/dreampool/"+t] = t;
+			update(ref(db), updates);
+		});
+	}
+	//以下check測試---------------------------------------------------------
+	function check(){
+		get(child(dbref, "User/")).then((snapshot)=>{
+			if(snapshot.exists()){
+				if(snapshot.val().LAILAI.pool.count==0){
+					alert("奬池空空如也.");
+				}else if(snapshot.val().LAILAI.pool.count==1){
+					alert(snapshot.val().LAILAI.pool.name1);
+				}else if(snapshot.val().LAILAI.pool.count==2){
+					alert(snapshot.val().LAILAI.pool.name1+"\n"+
+					snapshot.val().LAILAI.pool.name2);
+				}else if(snapshot.val().LAILAI.pool.count==3){
+					alert(snapshot.val().LAILAI.pool.name1+"\n"+
+					snapshot.val().LAILAI.pool.name2+"\n"+
+					snapshot.val().LAILAI.pool.name3);
+				}
+				else{
+					alert(snapshot.val().LAILAI.pool.name1+"\n"+
+					snapshot.val().LAILAI.pool.name2+"\n"+
+					snapshot.val().LAILAI.pool.name3+"\n"+
+					snapshot.val().LAILAI.pool.name4);
+				}
+			}
+		});	
+	}
+	//以下updateCode優惠卷測試---------------------------------------------------------
+	function updateCode(){
+		get(child(dbref, "User/")).then((snapshot)=>{
+			if(snapshot.exists()){
+				if(codex==1){
+					var tempCode = snapshot.val().LAILAI.code;
+					tempCode = tempCode + 1;
+					update(ref(db, "User/"+ "LAILAI"),{
+						code: tempCode,
+					});
+					alert("公氣獲得優惠卷+1.");
+				}else{
+					codex=codex-1;
+					var yesno = confirm('確定使用嗎？');
+					if(yesno){
+						get(child(dbref, "User/")).then((snapshot)=>{
+							if(snapshot.exists()){
+								if(snapshot.val().LAILAI.code<=0){
+									alert("沒有足夠的優惠卷.");
+								}else{
+									alert("購買成功.");
+									var tempCode = snapshot.val().LAILAI.code;
+									tempCode = tempCode - 1;
+									update(ref(db, "User/"+ "LAILAI"),{
+										code: tempCode,
+									});
+								}
+							}
+						});
+					}else{
+						alert("取消成功.");
+					}
+				}
+				
+			}
+		});
+	}
+	//以下updatePoint測試---------------------------------------------------------
+	function updatePoint(){
+		get(child(dbref, "User/")).then((snapshot)=>{
+			if(snapshot.exists()){
+				var tempPoint = snapshot.val().LAILAI.point;
+				if(pointx==2){
+					tempPoint = tempPoint + 10;
+					alert("成功+10 point.");
+				}else{
+					tempPoint = tempPoint + 15;
+					alert("成功+15 point.(待審核)");
+					pointx=2;
+				}
+				update(ref(db, "User/"+ "LAILAI"),{
+						point: tempPoint,
+					});
+			}
+		});
+	}
+	//以下addpool測試---------------------------------------------------------
+	function addPool(){
+		var yesno = confirm('確定使用積分嗎？');
+		if(yesno){
+			let temp = prompt("輸入想要的禮物:");
+			if(temp==null){
+				alert("取消成功.");
+			}else{
+				get(child(dbref, "User/")).then((snapshot)=>{
+					if(snapshot.exists()){
+						if(snapshot.val().LAILAI.point<50){
+							alert("沒有足夠的積分.");
+						}else{
+							alert("加入成功.");
+							var count = snapshot.val().LAILAI.pool.count;
+							count = count +1;
+							var tempName = "name" + count;
+							update(ref(db, "User/"+ "LAILAI/pool"),{
+								count: count
+							});
+							const updates = {};
+							updates["User/"+ "LAILAI/pool/"+tempName] = temp;
+							update(ref(db), updates);
+						
+							var tempPoint = snapshot.val().LAILAI.point;
+							tempPoint = tempPoint - 50;
+							update(ref(db, "User/"+ "LAILAI"),{
+								point: tempPoint,
+							});
+						}
+					}
+				});
+			}
+		}else{
+			alert("取消成功.");
+		}
+	}
+	//以下btnAction2測試---------------------------------------------------------
+	function btnaction2(){
+		var getID = event.target.id;
+		get(child(dbref, "User/" + getID)).then((snapshot)=>{
+			if(snapshot.exists()){
+				if(snapshot.val().value==99){
+					let temp = prompt("直接購買(1)或用優惠卷(2)解鎖:", "1 or 2");
+					if(temp==1){
+						alert("暫不支持現金購買.")
+					}else if(temp==2){
+						codex=codex+1;
+						updateCode();
+						update(ref(db, "User/"+ getID),{
+						name: "打開",
+						value: 0
+					});
+					}else{
+						alert("出現錯誤或取消.")
+					}
+				}else{
+					document.getElementById("dlc1").style.display = "block";
+				}
+			}
+		});
+	}
+	//以下btnAction測試---------------------------------------------------------
+	function btnaction(){
+		var getID = event.target.id;
+		//alert(getID);
+		get(child(dbref, "User/" + getID)).then((snapshot)=>{
+			if(snapshot.exists()){
+				if(snapshot.val().value==1){
+					updateCode();
+					update(ref(db, "User/"+ getID),{
+						value: 0
+					});
+				}else if(snapshot.val().value==2){
+					updatePoint();
+					update(ref(db, "User/"+ getID),{
+						value: 0
+					});
+				}else if(snapshot.val().value==3){
+					let comm = prompt("回覆:", "回覆將會被審核");
+					if(comm==null){
+						alert("取消成功.");
+					}else{
+						alert("回覆已送出.")
+						update(ref(db, "User/"+ getID),{
+							pm: comm 
+						});
+						pointx=pointx+1;
+						updatePoint();
+						update(ref(db, "User/"+ getID),{
+						value: 0
+						});
+					}
+				}else if(snapshot.val().value==4){
+					alert("解鎖年尾抽奬活動(11月24開奬)");
+					updatePoint();
+					update(ref(db, "User/"+ getID),{
+					value: 0
+					});
+				}else{
+					alert("優惠卷已領/已簽到/已留言.");
+				}
+			}
+		});
+	}
+	//以下autoupdate背景測試---------------------------------------------------------
+//<!--Startup FUN--------------------------------------------------------------------------------------------------------------------------------------------------------------------->
+function startupload(){
+            get(child(dbref, "User/")).then((snapshot)=>{
+                document.getElementById("topbarpoint").innerHTML = snapshot.val().LAILAI.point;
+                document.getElementById("topbarpoint2").innerHTML = snapshot.val().LAILAI.point;
+                document.getElementById("bottomdate").innerHTML = snapshot.val().LAILAI.bottom;
+            });
+        }
+	    window.onload = function() {setInterval(startupload, 1000);}
+//#region 每日簽到 FUN -->
+var DailyCheck = document.getElementById("DailyCheck");
+  var DailyCheck2 = document.getElementById("DailyCheck2");
+  DailyCheck.addEventListener('click', DailyCheckAction);
+  DailyCheck2.addEventListener('click', DailyCheckAction);
+	var Today=new Date();
+	//alert(Today.getDate());
+	function DailyCheckAction(){
+		const temp = confirm("每日簽到?");
+		if(temp){
+			get(child(dbref, "User/")).then((snapshot)=>{
+				if(snapshot.val().LAILAI.today!=Today.getDate()){
+					var tempPoint = snapshot.val().LAILAI.point;
+					tempPoint = tempPoint + 1;
+					update(ref(db, "User/"+ "LAILAI"),{
+						point: tempPoint,
+						today: Today.getDate()
+					});
+					alert("簽到成功.");
+				}else{
+					alert("已經簽到.");
+				}
+            });
+		}else{
+			alert("Cancelled.")
+		}
+	}
+//#endregion 每日簽到 FUN END-->
+</script>
+<a id="top"></a>
+<!-- CONTENT TITLE -->
+<div id="content-title2">
+	<center>
+		<a id="top" href="#bottom">&#128640;(我係一架好神奇GE火箭)</a>
+	</center>
+</div>
+<!-- CONTENT TITLE END -->
+<br>
+<div class="timeline">
+  <div class="container left">
+    <div class="content">
+      <h2>2021-11-25 [LV.0]</h2
+      <p>
+		第一日係Omi認識 :) 就加左我WECHAT<br>
+		&#129322;你好,LAILAI<br>
+		&#128587;Halo,其其
+	  </p>
+	 <div id="popblack">
+	 </div>
+	 <div id="popDream">
+		<div class="close">
+			<a href="javascript:void(0)" onclick="closePop()"> .我係一個叉[X].</a>
+		</div><br>
+		
+		<font id="dreamtext" size="4">穿梭中...</font><br><br>
+		<button id="btn15" type="button">prev</button>&nbsp;&nbsp;
+		<button id="btn14" type="button">next</button>&nbsp;<br><br>
+		<img id="dreamimg" src="" class="img2"></img>
+		
+	 </div>
+    <div id="popDiv2">
+				<div class="close">
+					<a href="javascript:void(0)" onclick="closePop()"> .我係一個叉[X].</a>
+				</div>
+				<h1>❓❓❓年尾終極大抽奬❓❓❓</h1>
+				<h2>🧧使用方式：</h2>
+				<h3>🕹每使用50積分就可加入禮物到抽奬池✈️<br>(年尾11月開奬)🚗</h3>
+				<font size="2">奬池說明：預設 1 個「空」禮物 </font><br>
+				<font size="1">(賺草積分提高抽中機率)</font><br>
+				🤩🤩🤩🤩🤩🤩🤩🤩🤩🤩🤩🤩🤩🤩<br>
+				<button id="btn6" type="button" >查看</button>
+				<button id="btn9" type="button" >加入</button>
+				<button id="btn10" type="button" onClick="this.disabled=true">抽奬</button><br><br>
+				<img style="border-radius:6px;" src="banner2.jpg" width=65%><br><br><br>
+   </div>
+    </div>
+  </div>
+  <div class="container right">
+    <div class="content">
+      <h2>2021-11-26 [LV.1]</h2>
+	  <p>
+		&#128170;第一次打機玩~王者榮耀~.<br>
+		(LAILAI好carry 233333333)
+	  </p>
+    </div>
+  </div>
+  <div class="container left">
+    <div class="content" >
+      <h2>2021-11-27 [LV.2]</h2>
+      <p>
+		&#129309;交換左IG,FB見到LAILAI D 相就沉左船.<br>
+		ლ(*꒪ヮ꒪*)ლ<br>
+		<a href="https://www.instagram.com/p/B60UMyUhiQ6/?utm_medium=copy_link">
+		<img class="img3" src="../images/2021_img/2021-11-27.png"></a><br>
+		~~~&#128147;&#128147;&#128147;&#128147;&#128147;~~~
+	  </p>
+    </div>
+  </div>
+  <div class="container right">
+    <div class="content">
+      <h2>2021-12-08 [LV.3]</h2>
+      <p>
+		<h3>初見</h3>
+		&#127910;第一次見面就約睇戲^^<br>
+		(希望你中2BOB仔搵左好耐)<br>
+		<a href="https://www.youtube.com/watch?v=c4J2suR3tZc">
+		<img class="img1" src="../images/2021_img/2021-12-08_1.jpg"></a><br>	
+		<h4>&#129424;食飯飯LU~~</h4>
+		1個字[尷&#128374;尬]<br>
+		<a href="https://www.facebook.com/%E4%B8%89%E8%91%89-105139087981461">
+		<img class="img2" src="../images/2021_img/2021-12-08_2.jpg"></a><br>	
+		(最後仲要比我知朋朋係隔離枱,,,<br>
+		&#128553;到底有幾多隻眼望住我出醜~~~)<br>
+		&#128064;&#128064;&#128064;&#128064;&#128064;&#128064;
+	  </p>
+    </div>
+  </div>
+  <div class="container left">
+    <div class="content">
+      <h2>2021-12-19 [LV.4]</h2>
+      <p>
+		&#128532;充滿遺憾GE一日.<br>
+		「ごめんなさい」<br>
+		<a href="https://www.youtube.com/watch?v=C4E6BRS8Ouo&list=PLgSiweohrEpTX9FEl6mKj2j_9V0502dYP">
+		<img class="img3" src="../images/2021_img/2021-12-19.jpg"></a><br>
+		 &#128584;海斗+露亞?(PS有D差)<br>
+		
+		
+	  </p>
+    </div>
+  </div>
+  <div class="container right">
+    <div class="content">
+      <h2>2021-12-22 [LV.5]</h2>
+      <p>
+		&#128524;小約會_開心<br>
+		陪我食我中2食GE野^^<br>
+		仲陪我打機(*ﾟーﾟ)<br>
+		<img class="img3" src="../images/2021_img/2021-12-22.jpg"><br>
+		&#127918;&#127846;&#127867;
+	  </p>
+    </div>
+  </div>
+   <div class="container left">
+    <div class="content">
+      <h2>2021-12-24 [LV.6]</h2>
+      <p>
+		&#127877;又到聖誕&#127876;又到聖誕&#127870;<br>
+		&#128518;平安夜~~景然比你安全渡過&#128527;.<br>
+		<img class="img1" src="../images/2021_img/2021-12-24_1.jpg"><br><br>
+		&#127874;&#127874;&#127874;多謝LAILAI~B GE禮物&#127873;&#127873;&#127873;<br>
+		(個袋好PINKPINK)<br>
+		<img class="img2"src="../images/2021_img/2021-12-24_3.jpg"></a><br><br>
+		&#127879;估5到甘好彩比我地撞到無人機表演&#128747;&#128748;<br>
+		(個晚全部野都好靚~但我眼內...)&#128563;<br><font size=1 color=white>只有你</font>(Ctrl+A)<br>
+		<img class="img2"src="../images/2021_img/2021-12-24_2.jpg"></a><br>
+		&#129334;&#127877;
+	  </p>
+    </div>
+  </div>
+  <div class="container right">
+    <div class="content">
+      <h2>2021-12-27 [LV.7]</h2>
+      <p>
+		&#128378;勇敢GE一日&#128107;<br><br>
+		<a href="https://www.youtube.com/watch?v=8MG--WuNW1Y">
+		<img class="img1" src="../images/2021_img/2021-12-27.jpg"></a><br>
+		我都5知邊度黎ge勇氣拖起你隻手...ε٩(๑> ₃ <)۶з<br>
+		&#128147;「當愛情來到,什麼也擋不住.」&#128147;<br>
+		<font size=1 color=white>如果可以...我希望我地會一生一世相愛.</font><br>
+		<font size=1 color=white>因為..妳是我賭上世界的決定</font>(Ctrl+A)<br>
+		<iframe class=img3 width="560" height="315" src="https://www.youtube-nocookie.com/embed/8MG--WuNW1Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+		&#127904;係呢~個日會5會太刺激.&#127906;<br>
+		又撞到朋朋又撞到你媽媽.&#128111;<br>
+		分分鐘就係個日撞埋你3E媽.&#128111;<br>
+		&#128064;&#128064;&#128064;
+	  </p>
+    </div>
+  </div>
+</div>
+<br>
+<!-- CONTENT BOTTOM -->
+<center>
+    <div id="content-botton">
+        <a id="bottom" href="#top">&#128640;3 ! 2! 1! 飛回最頂</a><br><br><br>
+    </div>
+</center>
+<!-- CONTENT BOTTOM END-->
+
+
+</body>
+</html>

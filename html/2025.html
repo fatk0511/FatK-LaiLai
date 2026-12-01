@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>2025年度總回顧</title>
+    <!-- 使用Swiper庫實現全屏滑動 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <!-- 樣式文件 -->
+    <link rel="stylesheet" href="../css/2025.css">
+    <!-- 引入圖表庫 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- 隱藏預加載圖片（延遲載入避免阻塞首屏） -->
+    <div style="display: none;" aria-hidden="true">
+        <img src="../images/2025_img/20250817.jpg" alt="" loading="lazy">
+        <img src="../images/2025_img/20250502.jpg" alt="" loading="lazy">
+        <img src="../images/2025_img/20250405.jpg" alt="" loading="lazy">
+        <img src="../images/2025_img/20250807.jpg" alt="" loading="lazy">
+        <img src="../images/2025_img/20251207.jpg" alt="" loading="lazy">
+        <img src="../images/2025_img/20250201.jpg" alt="" loading="lazy">
+    </div>
+
+    <!-- 全屏滑動容器 -->
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            <!-- 第1屏：封面 -->
+            <section class="swiper-slide page-cover">
+                <div class="content">
+                    <h1 class="title">!!!2025_LevelUp!!!</h1>
+                    <p class="subtitle">⬆️⬆️⬆️全年總回顧⬆️⬆️⬆️</p>
+                    <div class="stats-preview">
+                        <div class="stat">
+                            <span class="number">$ 58,281.40</span>
+                            <span class="label">全年旅行總消費</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">11個</span>
+                            <span class="label">全年總旅行地點</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">970張</span>
+                            <span class="label">全年總照片</span>
+                        </div>
+                    </div>
+                    <div class="hint">👆 向上滑動查看詳情</div>
+                </div>
+            </section>
+
+            <!-- 第2屏：月度消費趨勢 -->
+            <section class="swiper-slide page-chart">
+                <div class="content">
+                    <h2>💰 每月消費趨勢</h2>
+                    <p class="description">看看哪個月你吃得最豪邁</p>
+                    <div class="chart-container">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                    <div class="highlight-text">
+                        <p>消費峰值：<strong>8月 ($12,331)</strong> · 看來是放完暑假要好好犒勞自己</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 第3屏：常去地方排行榜 -->
+            <section class="swiper-slide page-ranking">
+                <div class="content">
+                    <h2>🏆 常去地方排行榜</h2>
+                    <p class="description">這些地方一定是你2025的最愛</p>
+                    <div class="ranking-list">
+                        <div class="shop-item top-1">
+                            <div class="rank">🥇</div>
+                            <div class="shop-info">
+                                <h3>澳門</h3>
+                                <p>逗留時間 <strong>>183日</strong> · 共很多次</p>
+                            </div>
+                            <div class="tag">澳門達人</div>
+                        </div>
+                        <div class="shop-item top-2">
+                            <div class="rank">🥈</div>
+                            <div class="shop-info">
+                                <h3>珠海市</h3>
+                                <p>逗留時間 <strong>>32日</strong> · 共32次</p>
+                            </div>
+                            <div class="tag">內地消費成癮</div>
+                        </div>
+                        <div class="shop-item top-3">
+                            <div class="rank">🥉</div>
+                            <div class="shop-info">
+                                <h3>香港</h3>
+                                <p>逗留時間 <strong>2日</strong> · 共2次</p>
+                            </div>
+                            <div class="tag">快閃常客</div>
+                        </div>
+                        <div class="shop-item">
+                            <div class="rank">4</div>
+                            <div class="shop-info">
+                                <h3>上海</h3>
+                                <p>逗留時間 <strong>4日</strong> · 共1次</p>
+                            </div>
+                        </div>
+                        <div class="shop-item">
+                            <div class="rank">5</div>
+                            <div class="shop-info">
+                                <h3>泰國</h3>
+                                <p>逗留時間 <strong>7日</strong> · 共1次</p>
+                            </div>
+                        </div>
+                        <div class="shop-item">
+                            <div class="rank">5</div>
+                            <div class="shop-info">
+                                <h3>台灣</h3>
+                                <p>逗留時間 <strong>5日</strong> · 共1次</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 第4屏：時間軸 -->
+            <section class="swiper-slide page-timeline">
+                <div class="content">
+                    <h2>⏰ 年度時光機</h2>
+                    <p class="description">點擊文字回顧那些值得紀念的日子</p>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time">2025.02.01</div>
+                            <div class="event" onclick="showPhoto('../images/2025_img/20250201.jpg', '新年第一賭：成功在美高梅中大獎518.8$')">
+                                新年第一賭：成功在美高梅中大獎518.8$
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">2025.04.05</div>
+                            <div class="event" onclick="showPhoto('../images/2025_img/20250405.jpg', '上海：最難搵民宿和最多中國人迪士尼')">
+                                上海：最難搵民宿和最多中國人迪士尼
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">2025.05.02</div>
+                            <div class="event" onclick="showPhoto('../images/2025_img/20250502.jpg', '台灣：人生最貴婚紗相')">
+                                台灣：人生最貴婚紗相
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">2025.08.07</div>
+                            <div class="event" onclick="showPhoto('../images/2025_img/20250807.jpg', '泰國：首次吸毒')">
+                                泰國：首次吸毒
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">2025.08.17</div>
+                            <div class="event" onclick="showPhoto('../images/2025_img/20250817.jpg', '登登登登：第一次結婚(應該無第二次)')">
+                                登登登登：第一次結婚(應該無第二次)
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">2025.12.07</div>
+                            <div class="event" onclick="showPhoto('../images/2025_img/20251207.jpg', '洗車：小B人生第一架車')">
+                                洗車：小B人生第一架車
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 第5屏：消費標籤/總結 -->
+            <section class="swiper-slide page-summary">
+                <div class="content">
+                    <h2>🏷️ 我們的年度標籤</h2>
+                    <p class="description">大數據為我們定義的2025年</p>
+                    <div class="tags-container">
+                        <span class="tag-big">✈️ 中國旅人</span>
+                        <span class="tag-big">🎰 澳門賭神</span>
+                        <span class="tag-big">💍 新婚夫婦</span>
+                        <span class="tag-big">🚗 新手司機</span>
+                        <span class="tag-big">🎉 澳門旅遊達人</span>
+                        <span class="tag-big">🎪 迪士尼勇者</span>
+                    </div>
+                    <div class="final-stats">
+                        <p>2025年，你在 <strong>11個</strong> 不同地方留下足跡：<br>澳門、香港、台灣、泰國、上海、珠海、中山、佛山、順德、廣州、深圳</p>
+                        <p>最長逗留：<strong>澳門 >183天</strong> · 最短快閃：<strong>香港 2天</strong></p>
+                        <p>年度最豪消費：<strong>$20,000 UP</strong> · 拍了人生最貴婚紗照</p>
+                    </div>
+                    <button type="button" class="share-btn" onclick="openYouTubeVideo()">觀看我們的年度影片</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- 分頁指示器 -->
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <!-- 引入JS庫 -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="../js/2025.js"></script>
+</body>
+</html>

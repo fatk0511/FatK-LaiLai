@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<title>FatK&LAILAI_LevelUP</title>
+<link rel="icon" href=ico.png>
+<link rel="stylesheet" href="topbar.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+* {
+  box-sizing: border-box;
+}
+div{font-size: 88%;}
+#content-title2{
+                position:relative;
+                top: 10px;
+                justify-content: center;
+                align-items: center;
+}
+/* The actual timeline (the vertical ruler) */
+.timeline {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align : center;
+  top: 10px;
+}
+/* The actual timeline (the vertical ruler) */
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  background-color: white;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -3px;
+}
+/* Container around content */
+.container {
+  padding: 10px 40px;
+  position: relative;
+  background-color: inherit;
+  width: 50%;
+}
+/* The circles on the timeline */
+.container::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  right: -17px;
+  background-color: white;
+  border: 4px solid #FF9F55;
+  top: 15px;
+  border-radius: 50%;
+  z-index: 1;
+}
+/* Place the container to the left */
+.left {
+  left: 0;
+}
+/* Place the container to the right */
+.right {
+  left: 50%;
+}
+/* Add arrows to the left container (pointing right) */
+.left::before {
+  content: " ";
+  height: 0;
+  position: absolute;
+  top: 22px;
+  width: 0;
+  z-index: 1;
+  right: 30px;
+  border: medium solid white;
+  border-width: 10px 0 10px 10px;
+  border-color: transparent transparent transparent white;
+}
+/* Add arrows to the right container (pointing left) */
+.right::before {
+  content: " ";
+  height: 0;
+  position: absolute;
+  top: 22px;
+  width: 0;
+  z-index: 1;
+  left: 30px;
+  border: medium solid white;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent white transparent transparent;
+}
+/* Fix the circle for containers on the right side */
+.right::after {
+  left: -16px;
+}
+/* The actual content */
+.content {
+  padding: 10px 0px;
+  background-color: white;
+  position: relative;
+  border-radius: 6px;
+}
+/* Media queries - Responsive timeline on screens less than 600px wide */
+@media screen and (max-width: 600px) {
+  /* Place the timelime to the left */
+  .timeline::after {
+  left: 31px;
+  }
+  /* Full-width containers */
+  .container {
+  width: 100%;
+  padding-left: 70px;
+  padding-right: 25px;
+  }
+  /* Make sure that all arrows are pointing leftwards */
+  .container::before {
+  left: 60px;
+  border: medium solid white;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent white transparent transparent;
+  }
+  /* Make sure all circles are at the same spot */
+  .left::after, .right::after {
+  left: 15px;
+  }
+  /* Make all right containers behave like the left ones */
+  .right {
+  left: 0%;
+  }
+
+}
+</style>
+<style type="text/css">
+	.img1{
+		border-radius:6px;
+		height: 298px;
+		width:200px;
+		vertical-align : middle;
+	}
+	
+	.img2{
+		width: 100%;
+		height: 100%;
+		max-height: 188px;
+		max-width: 280px;
+		object-fit: contain;
+		border-radius:6px;
+	}
+	
+	.img3{
+		width: 90%;
+		height: 90%;
+		max-width: 280px;
+	}
+	body{
+    background-image: url('../images/background.jpg');
+  }
+	
+</style>
+<script>
+//#region 一月份 FUN -->
+  function Jan(){
+    document.getElementById("JanDiv1").style.display = "block";
+		document.getElementById("JanDiv2").style.display = "block";
+	}
+  function Mar(){
+    document.getElementById("Mar").style.display = "inline-block";
+  }
+//#endregion 一月份 FUN End -->
+</script>
+</head>
+<body>
+<!-- #region CONTENT TITLE -->
+<div id="content-title2">
+  <center>
+      <a id="top" href="#bottom">&#128640;(我係一架好神奇GE火箭)</a>
+  </center>
+</div>
+<!-- #endregion CONTENT TITLE END -->
+
+<!-- #region CONTENT -->
+<div class="timeline">
+	<div class="container left">
+		<div class="content">
+			<h2>2024-01 [LV.53]</h2>
+			<p>
+				<div id="JanDiv1">
+					<h3>🧨又到左新GE一年🧧</h3>
+					<img class="img3" src="../images/2024_img/0101.jpg"></a><br><br>
+          <button type="button" onclick='Jan()' >👉︎大力按我👈︎</button><br><br>
+          <div id="JanDiv2" style="display: none;">
+            <img class="img3" src="../images/2024_img/0102.jpg"></a><br>
+            <font size=1>😽新一年送上可愛小粒💖</font>
+          </div>
+          <br><br>
+				</div>
+		  </p>
+		</div>
+	</div>
+
+	<div class="container right">
+		<div class="content">
+			<h2>2024-02 [LV.54]</h2>
+			<p>
+				<div id="JanDiv1">
+					<h2>✈️Welcom to 馬來西亞🛴</h2>
+          <img class="img3" src="../images/2024_img/0201.jpg"></a><br>
+          <font size=1>✈️起飛啦✈️</font><br><br>
+          <img class="img3" src="../images/2024_img/0202.jpg"></a><br>
+          <font size=1>(示意圖)<br>🤮有人一到步坐車想嘔嚇死我😰</font><br><br>
+          <img class="img3" src="../images/2024_img/0203.jpg"></a><br>
+          <font size=1>🤣弟弟旺沙😂</font><br><br>
+          <img class="img3" src="../images/2024_img/0204.jpg"></a><br>
+          <font size=1>‍☠️頭痛🏴‍☠️</font><br><br>
+          Step 1: 揀魚🐠<br>
+          <img class="img3" src="../images/2024_img/0205.jpg"></a><br>
+          <font size=1>今晚食呢條🐡</font><br><br>
+          Step 2: 揀龜🐢<br>
+          <img class="img3" src="../images/2024_img/0206.jpg"></a><br>
+          <font size=1>設計對白 BB:不如食海龜?🐢</font><br><br>
+          Step 3: 揀煮法🧑‍🍳<br>
+          <img class="img3" src="../images/2024_img/0207.jpg"></a><br>
+          <font size=1>一條蒸,一條炸🔥</font><br><br>
+          <img class="img3" src="../images/2024_img/0208.jpg"></a><br>
+          <font size=1>好啦入去食飯啦🏨</font><br><br>
+          <img class="img3" src="../images/2024_img/0209.jpg"></a><br>
+          <font size=1>點餐中📋....</font><br><br>
+          <img class="img3" src="../images/2024_img/02088.jpg"></a><br>
+          <font size=1>🐡🪸唔知水族館D魚咩味呢🦈</font><br><br>
+          <img class="img3" src="../images/2024_img/0210.jpg"></a><br>
+          <font size=1>雙子塔🗼🗼</font><br><br>
+          <img class="img3" src="../images/2024_img/0213.jpg"></a><br>
+          <font size=1>🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒<br>
+            🍌好多馬騮呀🍌(黑風洞)</font><br>
+            🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒🐒
+            <br>
+          <img class="img3" src="../images/2024_img/0211.jpg"></a><br>
+          <font size=1>哇小心🙈,佢地真係好嬲🐒😡😠</font><br><br>
+          <img class="img3" src="../images/2024_img/0212.jpg"></a><br>
+          <font size=1>🪜樓梯上面仲係樓梯🪜</font><br><br>
+          <img class="img3" src="../images/2024_img/0214.jpg"></a><br>
+          <font size=1>🚧又練副業🚧</font><br><br>
+          <img class="img3" src="../images/2024_img/0215.jpg"></a><br>
+          <font size=1>設計對白 B:🚕快D上車!出發!🚕</font><br><br>
+          <img class="img3" src="../images/2024_img/0216.jpg"></a><br>
+          <font size=1>🎢點解唔玩過山車玩呢個🚕🚕🚕</font><br><br>
+          <img class="img3" src="../images/2024_img/0217.jpg"></a><br>
+          <font size=1>大家認住呢個樣係B喼屎💩 💩 💩 +柯左7日個樣</font><br>
+          💀💀💀
+          <br>
+          <h2>最後當然有我地GE肥妹仔收尾</h2>
+          <img class="img3" src="../images/2024_img/0218.gif"></a><br>
+				</div>
+		  </p>
+		</div>
+	</div>
+
+	<div class="container left">
+		<div class="content">
+			<h2>2024-03 [LV.55]</h2>
+			<p>
+          <h2>香港GOGOGO(已經唔記得做乜去)</h2>
+					<img class="img3" src="../images/2024_img/0301.jpg"></a><br>
+          哇係靚靚LAILAI呀<br><br>
+          <button type="button" onclick='Mar()' >露出你本來GE面目啦!!!肥妹仔</button><br><br>
+          <img id="Mar" class="img3" src="../images/2024_img/0302.jpg" style="display: none;"></a><br>
+          <h2>橫琴GOGOGO</h2>
+					<img class="img3" src="../images/2024_img/0303.png"></a><br>
+          岩岩搵相先發現同樣係3月份<br><br>
+          <h2>廣州GOGOGO</h2>
+					<img class="img3" src="../images/2024_img/0304.jpg"></a><br>
+          幾時先上到廣州塔?<br>
+          (PS:本月份第二個靚靚LAILAI)<br><br>
+          <img class="img3" src="../images/2024_img/0305.jpg"></a><br>
+          有個肥妹話要食<br><br>
+          <img class="img3" src="../images/2024_img/0306.jpg"></a><br>
+          其其: 有個肥妹又話要食!<br><br>
+          <img class="img3" src="../images/2024_img/0307.jpg"></a><br>
+          哇,係廣州多啦<br><br>
+          <img class="img3" src="../images/2024_img/0308.jpg"></a><br>
+          M..POST士 100分<br><br>
+          <img class="img3" src="../images/2024_img/0309.jpg"></a><br>
+          LAILAI 為蝦蝦祈禱中...<br><br>
+          <img class="img3" src="../images/2024_img/0310.jpg"></a><br>
+          終於有機會比我合成呢張相<br><br>
+          <h2>最後當然都係用肥妹仔做收尾</h2>
+          <img class="img3" src="../images/2024_img/0311.gif"></a><br>
+          睇到呢度GE你, 我相信你都已經知<br>
+          點解我地草唔到錢<br>
+          但同你GE回憶係用錢都買唔到GE<br>
+          SO KEEP GOING!<br><br>
+		  </p>
+		</div>
+	</div>
+
+  <div class="container right">
+		<div class="content">
+			<h2>2024-04 [LV.56]</h2>
+			<p>
+          <h2>今個月終於休息下, 無去玩</h2>
+					<img class="img3" src="../images/2024_img/0401.gif"></a><br>
+          Lucky Dog~搵日再叫<br><br>
+          <img class="img3" src="../images/2024_img/0402.gif"></a><br>
+          D芥辣邊度辣呀?<br><br>
+          <img class="img3" src="../images/2024_img/0403.jpg"></a><br>
+          唔知影緊乜<br><br>
+		  </p>
+		</div>
+	</div>
+
+	<div class="container left">
+		<div class="content">
+			<h2>2024-05 [LV.57]</h2>
+			<p>
+				<div id="JanDiv1">
+					<h2>香港 - 海洋公園GOGOGO</h2>
+					<img class="img3" src="../images/2024_img/0501.jpg"></a><br>
+          生日免費 爽<br><br>
+          <h3>偷蛋賊!!!</h3>
+					<img class="img3" src="../images/2024_img/0502.jpg"></a><br><br>
+          <h3>點解唔坐海洋列車?</h3>
+					<img class="img3" src="../images/2024_img/0503.jpg"></a><br>
+          我一D都唔驚<br><br>
+          <h3>水水賴</h3>
+					<img class="img3" src="../images/2024_img/0504.jpg"></a><br><br>
+          <h3>一定又林緊今晚又食咩剌身魚</h3>
+					<img class="img3" src="../images/2024_img/0505.jpg"></a><br><br>
+          <h3>LAI:好想食蟹</h3>
+					<img class="img3" src="../images/2024_img/0506.jpg"></a><br><br>
+          <h3>無錢, 望左當食左</h3>
+					<img class="img3" src="../images/2024_img/0507.jpg"></a><br><br>
+          <h3>玩命女車手黎啦!</h3>
+					<img class="img3" src="../images/2024_img/0508.jpg"></a><br><br>
+          <iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/l363Y2PZNLM?si=9bVmnxLrqO6GHytC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+				</div>
+		  </p>
+		</div>
+	</div>
+
+  <div class="container right">
+		<div class="content">
+			<h2>2024-06 [LV.58]</h2>
+			<p>
+				<div id="JanDiv1">
+					<h2>六月全家福</h2>
+					<img class="img3" src="../images/2024_img/0601.jpg"></a><br>
+          粒粒出晒爪<br><br>
+          <h3>又去中山啦!!!!</h3>
+					<img class="img3" src="../images/2024_img/0602.jpg"></a><br>
+          唔好再問點解無錢呀!!!!!<br>
+          <h3>利和廣場</h3>
+					<img class="img3" src="../images/2024_img/0603.jpg"></a><br>
+          點解好似好攰甘個樣<br><br>
+          <h3>送你一片瑰玖花</h3>
+					<img class="img3" src="../images/2024_img/0604.jpg"></a><br>
+          同D花一齊影LAILAI好似成熟左又老左甘<br>
+          <h3>M....我都係收番</h3>
+					<img class="img3" src="../images/2024_img/0605.jpg"></a><br>
+          今晚就.... :)<br><br>
+          <h3>我要中大獎!!!</h3>
+					<img class="img3" src="../images/2024_img/0606.jpg"></a><br><br>
+          <h3>其其秘製雪糕朱古力多士+煉奶</h3>
+					<img class="img3" src="../images/2024_img/0607.jpg"></a><br>
+          秘訣係將好食同好食GE野溝埋 就一定好食<br>
+				</div>
+		  </p>
+		</div>
+	</div>
+
+  <div class="container left">
+		<div class="content">
+			<h2>2024-07 [LV.59]</h2>
+			<p>
+				<div id="JanDiv1">
+					<h2>肥粒一隻</h2>
+					<img class="img3" src="../images/2024_img/0701.jpg"></a><br><br>
+          <h3>LAILAI將來大慨就係甘.?</h3>
+					<img class="img3" src="../images/2024_img/0702.jpg"></a><br>
+          好有愛個畫面<br>
+          <h3>小丑雙瘋</h3>
+					<img class="img3" src="../images/2024_img/0703.jpg"></a><br><br>
+          <hr>
+          今個月動漫節 <br>可能你已經唔記得左<br>係香港連續兩次都撞到LAILAI<br>兩次都係我轉一轉就見到你<br>我覺得好神奇<br>可能係愛呀哈利<br>(又可能係你大份我離遠已經見到你)
+				</div>
+		  </p>
+		</div>
+	</div>
+
+  <div class="container right">
+		<div class="content">
+			<h2>2024-08 [LV.60]</h2>
+			<p>
+				<div id="JanDiv1">
+					<h2>日本東京GOGOGO</h2>
+					<img class="img3" src="../images/2024_img/0801.jpg"></a><br><br>
+          <h3>嘆番杯奶油啤先</h3>
+					<img class="img3" src="../images/2024_img/0802.jpg"></a><br><br>
+          <h3>買買買!抽抽抽!</h3>
+					<img class="img3" src="../images/2024_img/0803.jpg"></a><br><br>
+          <h3>我景然都有買野!</h3>
+					<img class="img3" src="../images/2024_img/08033.jpg"></a><br>
+          最後賣番仲賺左50?$<br>
+          <h3>好想買SO化</h3>
+					<img class="img3" src="../images/2024_img/0804.jpg"></a><br><br>
+          <h3>大大大大大大大大凶</h3>
+					<img class="img3" src="../images/2024_img/0805.jpg"></a><br><br>
+          <h3>真的很開心</h3>
+					<img class="img3" src="../images/2024_img/0806.jpg"></a><br>
+          仲未打破到旅行唔鬧交GE魔法<br>
+          <h3>十萬!</h3>
+					<img class="img3" src="../images/2024_img/0807.jpg"></a><br><br>
+          <h3>番到澳門仲想再飲!</h3>
+          <iframe class=img3 width="560" height="315" src="https://www.youtube.com/embed/mMbrfo78Y7s?si=NSCblfTyHinUZEbs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+          好難飲呀!!!!!!!!!!<br><br><br><br><br>
+          <h3>認住呢個女人</h3>
+					<img class="img3" src="../images/2024_img/0808.jpg"></a><br><br>
+          <h3>吸毒初期: 想試下玩</h3>
+					<img class="img3" src="../images/2024_img/0809.jpg"></a><br>
+          支付寶支出:400元<br>
+          <h3>吸毒中期: d硬幣跌落去ge聲真好聽</h3>
+					<img class="img3" src="../images/2024_img/0810.jpg"></a><br>
+          支付寶支出:1000元<br>
+          <h3>吸毒後期: 好想玩幾時再出大陸</h3>
+					<img class="img3" src="../images/2024_img/0811.jpg"></a><br>
+          支付寶支出:2000元<br>
+        </div>
+		  </p>
+		</div>
+	</div>
+
+  <div class="container left">
+		<div class="content">
+			<h2>2024-09 [LV.61]</h2>
+			<p>
+				<div id="JanDiv1">
+          <h2>廣州GOGOGO</h2>
+					<img class="img3" src="../images/2024_img/0901.jpg"></a><br><br>
+          <h2>中毒末期: 去所有地方都搵下有冇機PO先</h2>
+					<img class="img3" src="../images/2024_img/0902.jpg"></a><br><br>
+          <h2>好似好勁</h2>
+					<img class="img3" src="../images/2024_img/0903.jpg"></a><br><br>
+          數下飛先<br>
+          <iframe class=img3 width="560" height="315" src="  https://www.youtube.com/embed/Hpx0kPaukLc?si=3ZtnAz5PRsjfNlwF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+         
+          <h2>終於叫有D收獲</h2>
+					<img class="img3" src="../images/2024_img/0904.jpg"></a><br><br>
+          <h2>戒毒好難,哭哭</h2>
+					<img class="img3" src="../images/2024_img/0905.jpg"></a><br>
+          雖然洗左好多錢~但同BB探索左好多唔同GE機鋪<br>創造左好多開心GE回憶<br>應該係值得GE<br><br>
+          <h2>我是愛國小粉紅</h2>
+					<img class="img3" src="../images/2024_img/0906.jpg"></a><br><br>
+        </div>
+		  </p>
+		</div>
+	</div>
+
+  <div class="container right">
+		<div class="content">
+			<h2>2024-10 [LV.62]</h2>
+			<p>
+				<div id="JanDiv1">
+          <h2>喜提新電話</h2>
+					<img class="img3" src="../images/2024_img/1001.jpg"></a><br>
+          HELLO<br><br>
+          <h2>化個靚妝</h2>
+					<img class="img3" src="../images/2024_img/1002.jpg"></a><br><br>
+          <h2>坐個船仔</h2>
+					<img class="img3" src="../images/2024_img/1003.jpg"></a><br><br>
+          <h2>去華發商都</h2>
+					<img class="img3" src="../images/2024_img/1004.jpg"></a><br>
+          係貓貓:)<br>
+          <h2>LAI: 你地無估錯我又黎打機啦</h2>
+					<img class="img3" src="../images/2024_img/1005.jpg"></a><br><br>
+          <h2>粒粒表示無眼睇</h2>
+					<img class="img3" src="../images/2024_img/1006.jpg"></a><br><br>
+          <h2>其其表示無眼睇</h2>
+					<img class="img3" src="../images/2024_img/10066.jpg"></a><br><br>
+          <h2>LAILAI自己都表示無眼睇</h2>
+					<img class="img3" src="../images/2024_img/1007.jpg"></a><br><br>
+          <h1>唉</h1>
+					<img class="img3" src="../images/2024_img/100666.png"></a><br><br>
+          <h2>唯有用轉GAME療法</h2>
+					<img class="img3" src="../images/2024_img/1008.jpg"></a><br><br>
+          <h2>第一次同BB行完3萬步</h2>
+					<img class="img3" src="../images/2024_img/1009.jpg"></a><br>
+          好似有D成效<br>
+
+        </div>
+		  </p>
+		</div>
+	</div>
+  <div class="container left">
+		<div class="content">
+			<h2>2024-11 [LV.63]</h2>
+			<p>
+				<div id="JanDiv1">
+          <h1>生日快樂!</h1>
+					終於真真正正黎到第三年GE網站更新<br>足足63個POST,呢個網站出左好多功能<br>都CUT左好多功能<br>唯獨升級呢個我唔想刪除<br>因為每升一級都代表我地更進一步<br>了解對方創造回憶<br>我相信我地可以繼續升級<br>繼續一齊面對所有挑戰<br>如果你有細心睇應該都會睇得出<br>今一年3月開始就無晒EMOJI<br>我係11月22號一野打左9個POST<br>終算壓線完成<br>希望你中2呢份禮物<br>愛你~<br>
+          <img class="img3" src="../images/2024_img/1101.jpg"></a><br>
+        </div>
+		  </p>
+		</div>
+	</div>
+  <div class="container right">
+		<div class="content">
+			<h2>2024-12 [LV.64]</h2>
+			<p>
+				<div id="JanDiv1">
+          <h1>休息</h1>
+        </div>
+		  </p>
+		</div>
+	</div>
+</div><br>
+<!-- #endregion CONTENT END -->
+
+<!-- #region CONTENT BOTTOM -->
+<center>
+  <div id="content-botton">
+      <a id="bottom" href="#top">&#128640;3 ! 2! 1! 飛回最頂</a><br><br><br>
+  </div>
+</center>
+<!-- #endregion CONTENT BOTTOM END-->
+
+</body>
+</html>

@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FatK × LaiLai 資產管理</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#758096;--line:#e6eaf1;--blue:#356ae6;--green:#15966b;--red:#d44b55;--shadow:0 8px 28px #1c2a4410}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI","Microsoft JhengHei",sans-serif}
+header{background:#111b31;color:white;padding:18px max(18px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ai-card{background:#fffdf7;border:1px solid #f0dfb4;border-radius:14px;padding:14px 16px;margin-top:14px;color:#4a3710}
+.ai-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ai-title{font-size:13px;font-weight:750;color:#7a5814}
+.ai-sub{font-size:12px;color:#8c6a24}
+
+.ai-ask-row{display:flex;gap:8px;margin-top:12px;align-items:center}
+.ai-ask-row input{flex:1;padding:7px 10px;font-size:13px;border-radius:8px;border:1px solid #d9dfeb;background:#fff;color:#172033}
+.ai-ask-note{font-size:11px;color:#8c6a24;margin-top:4px}
+.ai-body{font-size:14px;line-height:1.65;color:#2b210b;white-space:normal}
+.ai-loading{color:#7c601c;font-style:italic}
+.ai-err{color:#b63d48}
+button.ai-btn{background:#356ae6;color:#fff;padding:6px 12px;font-size:12px;border-radius:8px}
+button.ai-btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* 隱藏頁面頂部品牌／登入 Header */
+body > header{display:none!important}
+.brand{font-size:20px;font-weight:750}.sub{font-size:12px;color:#b8c4d9}.wrap{max-width:1200px;margin:24px auto;padding:0 18px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab,button{border:0;border-radius:10px;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}
+.tab{background:#e8edf6;color:#526079}.tab.active{background:var(--blue);color:#fff}
+button.primary{background:var(--blue);color:white}button.secondary{background:#edf1f7;color:#33415a}button.danger{background:#fff0f0;color:#b63d48}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.kicker{font-size:12px;color:var(--muted);font-weight:650}.big{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.5px;margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}
+.section{margin-top:18px}.section h2{font-size:17px;margin:0 0 12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:650;background:#fafbfe}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:12px}input,select{font:inherit;border:1px solid #d9dfeb;border-radius:9px;padding:9px 10px;background:white;color:var(--ink);width:100%}
+label{font-size:12px;color:var(--muted);font-weight:650;display:block;margin-bottom:5px}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field{min-width:0}.field small{color:var(--muted)}
+.accountgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hidden{display:none!important}.pill{font-size:11px;background:#edf7f2;color:#16835e;padding:4px 8px;border-radius:20px}
+canvas{width:100%;height:250px;display:block}.muted{color:var(--muted)}.notice{background:#fff8e8;border:1px solid #f2dfae;border-radius:12px;padding:12px 14px;font-size:13px;color:#755a1d}
+.small{font-size:12px}.right{text-align:right}.empty{text-align:center;padding:30px;color:var(--muted)}
+tr[data-detail]{cursor:pointer}tr[data-detail]:hover{background:#f7f9fd}
+.modalback{position:fixed;inset:0;background:#10182788;display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal{background:white;border-radius:18px;max-width:850px;width:100%;max-height:85vh;overflow:auto;padding:22px;box-shadow:0 20px 70px #0003}
+.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.switchline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border:1px solid var(--line);border-radius:10px}
+.switchline input{width:auto}
+.user-badge{background:#1f2e4d;color:#e6eefc;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:650}
+
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid,.accountgrid{grid-template-columns:repeat(2,1fr)}header{padding:18px}.big{font-size:23px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:8px}.card{padding:13px}.formgrid,.accountgrid{grid-template-columns:1fr 1fr}.wrap{padding:0 10px}.tab{padding:9px 11px}}
+</style>
+<script src="../js/auth.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand" id="brandTitle">FatK × LaiLai 資產管理</div>
+    <div class="sub">GitHub 雲端備份＋本機 IndexedDB 快取</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <span class="user-badge" id="loginUserLabel">—</span>
+    <button class="secondary" id="logoutButton" style="padding:8px 13px;font-size:13px">登出</button>
+  </div>
+</header>
+
+<div class="wrap" id="mainApp">
+<nav>
+<button class="tab active" data-tab="dashboard">總覽</button>
+<button class="tab" data-tab="entry">新增紀錄</button>
+<button class="tab" data-tab="history">歷史紀錄</button>
+<button class="tab" data-tab="backup">備份／設定</button>
+</nav>
+<section id="dashboard">
+<div class="grid">
+<div class="card"><div class="kicker">最新總資產 · MOP</div><div class="big" id="total">—</div><div class="small muted" id="latestDate">尚未有紀錄</div></div>
+<div class="card"><div class="kicker">投資配置建議</div><div class="big" id="investmentAdvice" style="font-size:clamp(19px,2.2vw,27px)">—</div><div class="small muted" id="investmentRatio">請先設定帳戶類別</div></div>
+<div class="card"><div class="kicker">本月變化</div><div class="big" id="monthChange">—</div><div class="small muted">與上月最後一筆紀錄比較</div></div>
+<div class="card"><div class="kicker">紀錄筆數</div><div class="big" id="recordCount">0</div><div class="small muted">每次儲存均保留快照</div></div>
+</div>
+<div class="card section"><div class="row"><h2>資產走勢</h2><span class="small muted">以每次紀錄的總資產計算</span></div><canvas id="trend" width="1100" height="260"></canvas></div>
+<div class="card section" id="aiAnalysisCard">
+  <div class="ai-head">
+    <div>
+      <h2 style="margin:0">Gemini 資產分析</h2>
+      <div class="ai-sub" id="aiAssetStatus">自動分析上月與今月變化、未來行動、投資配置及由開始至今走勢</div>
+    </div>
+    <button type="button" class="ai-btn" id="aiAssetRefresh">重新分析</button>
+  </div>
+  <div class="ai-body" id="aiAssetContent">正在準備分析資產數據…</div>
+  <div class="ai-ask-row">
+    <input id="aiAssetFollowupInput" type="text" placeholder="向 AI 追問資產狀況（例如：下個月點分配儲蓄？），送出後會喺原位重新分析，唔留底…" autocomplete="off">
+    <button type="button" class="ai-btn" id="aiAssetFollowupSend">問 AI</button>
+  </div>
+  <div class="ai-ask-note">一次性追問：送出後會喺上面同一個位置更新分析，唔會保留對話紀錄。</div>
+</div>
+<div class="card section"><h2>最新帳戶分布</h2><div class="scroll"><table><thead><tr><th>帳戶</th><th>金額（MOP計入值）</th><th>佔總資產</th></tr></thead><tbody id="distribution"></tbody></table></div></div>
+</section>
+<section id="entry" class="hidden">
+<div class="card">
+<div class="row"><h2>新增資產快照</h2><span class="pill">只填有變動的帳戶</span></div>
+<div class="formgrid" style="margin:12px 0 18px">
+<div class="field"><label>紀錄日期</label><input id="entryDate" type="date"></div>
+<div class="field"><label>備註（選填）</label><input id="entryNote" placeholder="例如：月尾盤點／轉帳後"></div>
+<div class="field"><label>上次快照</label><input id="previousInfo" disabled value="沒有舊紀錄"></div>
+</div>
+<div class="notice" style="margin-bottom:14px">留空代表沿用上一筆金額。ON9 保險請輸入原始 MOP 金額，系統會自動 ×8 後計入總資產。其他帳戶沿用原表的加總方式。</div>
+<div class="accountgrid" id="accountInputs"></div>
+<div class="row" style="margin-top:18px"><div><div class="kicker">預計新總資產（MOP）</div><div class="big" id="previewTotal">—</div><div class="small muted" id="previewDiff"></div></div><div class="actions"><button class="secondary" id="clearInputs">清空輸入</button><button class="primary" id="saveRecord">儲存新紀錄</button></div></div>
+</div>
+</section>
+<section id="history" class="hidden">
+<div class="card"><div class="row"><h2>歷史紀錄</h2><span class="small muted">點擊日期或金額查看詳細帳戶資料</span></div><div class="scroll"><table><thead><tr><th>日期</th><th>總資產（MOP）</th><th>較上次</th><th>備註</th><th>操作</th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
+</section>
+<section id="backup" class="hidden">
+<div class="card"><h2>資料備份與設定</h2><p class="muted small">資料儲存在目前瀏覽器的本機 IndexedDB。請定期匯出 JSON 備份，避免清除瀏覽器資料時遺失。</p>
+<div class="actions"><button class="primary" id="exportJson">匯出完整備份 JSON</button><button class="secondary" id="exportCsv">匯出歷史 CSV</button><label class="secondary" style="display:inline-flex;align-items:center;cursor:pointer;padding:10px 15px;border-radius:10px"><input id="importJson" type="file" accept=".json,application/json" style="display:none">匯入 JSON 備份</label></div>
+<div class="section" style="border:1px solid var(--line);border-radius:14px;padding:16px">
+  <div class="row"><h2 style="margin:0">GitHub 自動備份／跨裝置同步</h2><span class="pill" id="githubStatus">尚未設定</span></div>
+  <p class="small muted">Repository：fatk0511 / FatK-LaiLai · db_backup · branch：main。每次儲存新紀錄後自動上傳；每次開啟此頁面時自動下載 GitHub 最新資料。</p>
+  <div class="field"><label for="githubToken">GitHub Fine-grained Personal Access Token</label><input id="githubToken" type="password" autocomplete="off" placeholder="貼上 GitHub Token（只儲存在這部裝置的瀏覽器）"></div>
+  <div class="actions">
+    <button class="secondary" id="saveGithubToken">儲存 Token</button>
+    <button class="primary" id="githubUploadNow">上傳目前裝置資料</button>
+    <button class="secondary" id="githubDownloadNow">從 GitHub 下載最新資料</button>
+  </div>
+  <div class="small muted" id="githubMessage" style="margin-top:10px">首次使用：請先在原本有最新資料的裝置設定 Token，按「上傳目前裝置資料」；其他裝置設定同一 Token 後，按一次「下載」，以後會自動同步。</div>
+  <div class="notice" style="margin-top:12px">權限只需授予 FatK-LaiLai 這個 Repository 的 Contents：Read and write。Token 會保存在每部裝置自己的瀏覽器，不會寫入 JSON 或上傳到 GitHub。不要在公用電腦使用；如懷疑外洩，請到 GitHub 撤銷 Token。</div>
+</div>
+<div class="notice" style="margin-top:16px">本機仍會保留 IndexedDB 快取；GitHub 是跨裝置同步來源。建議仍保留定期 JSON 離線備份。</div>
+<div class="section"><h2>帳戶管理</h2><p class="small muted">可修改名稱、設定資產類別、隱藏不常用帳戶，或新增帳戶。隱藏帳戶仍會保留歷史金額並計入總資產。投資建議只比較「銀行／現金」與「投資」，其他資產不參與比較。</p><div id="accountNames" class="accountgrid"></div><div class="actions"><button class="primary" id="saveNames">儲存設定</button></div>
+<div class="section"><h2>新增帳戶</h2><div class="formgrid"><div class="field"><label>帳戶名稱</label><input id="newAccountName" placeholder="例如：現金"></div><div class="field"><label>計算倍率</label><select id="newAccountMultiplier"><option value="1">×1（一般帳戶）</option><option value="8">×8（如 ON9 保險）</option></select></div><div class="field" style="display:flex;align-items:end"><button class="primary" id="addAccount" style="width:100%">新增帳戶</button></div></div></div></div>
+</div>
+</section>
+</div>
+<div id="detailModal" class="modalback hidden"><div class="modal"><div class="modalhead"><div><h2 id="detailTitle" style="margin:0">資產紀錄詳情</h2><div id="detailSubtitle" class="small muted"></div></div><button class="secondary" id="closeDetail">關閉</button></div><div class="scroll"><table><thead><tr><th>帳戶</th><th>本次金額（MOP計入值）</th><th>較上次變化</th></tr></thead><tbody id="detailRows"></tbody></table></div><div class="right" style="margin-top:14px;font-weight:750" id="detailTotal"></div></div></div>
+<script>
+const SEED_FATK = {"accounts":[{"id":"Q","name":"生仔"},{"id":"R","name":"ICBC"},{"id":"S","name":"ANT"},{"id":"T","name":"BOC+大豐"},{"id":"U","name":"BOCHK+ANTHK"},{"id":"V","name":"LUSO"},{"id":"W","name":"立橋"},{"id":"X","name":"支付寶rmb"},{"id":"Y","name":"Mpay"},{"id":"Z","name":"Binance"},{"id":"AA","name":"OKX"},{"id":"AB","name":"牛牛(HKD)"},{"id":"AC","name":"ON9保 (MOP*8)"},{"id":"AD","name":"退休基金 (HKD)"},{"id":"AE","name":"央積金"}],"records":[{"date":"2024-05-27","values":[0.0,373592.47,239861.61,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"total":613454.08,"note":"由 Excel 匯入"},{"date":"2024-06-27","values":[0.0,373097.93,200639.94,10500.0,11846.03,30000.0,0.0,207.47,3000.41,8050.000000000001,8050.000000000001,0.0,0.0,0.0,0.0],"total":645391.78,"note":"由 Excel 匯入"},{"date":"2024-07-27","values":[0.0,330408.43,291898.93,0.0,11846.03,31725.0,0.0,15.9,298.84,8337.9485,8158.675000000001,0.0,20534.0,20259.3,32952.33],"total":756435.38,"note":"由 Excel 匯入"},{"date":"2024-08-27","values":[0.0,330296.34,200008.22,0.0,16687.03,74375.0,60600.0,573.62,0.46,7779.359,8115.366000000001,0.0,20596.56,22238.19,33550.32],"total":774820.47,"note":"由 Excel 匯入"},{"date":"2024-09-27","values":[0.0,309629.0,275703.4,0.0,0.0,76670.0,108265.33,0.0,0.93,0.0,0.0,0.0,20670.88,27038.79,34086.81],"total":852065.14,"note":"由 Excel 匯入"},{"date":"2024-10-27","values":[0.0,297812.18,285341.47,0.0,0.0,67375.0,118265.33,1296.63,66.93,0.0,0.0,0.0,20745.6,27480.0,34064.91],"total":852448.05,"note":"由 Excel 匯入"},{"date":"2024-11-27","values":[0.0,303426.95,317233.09,0.0,2000.0,33000.0,118265.33,327.99,2123.86,4025.0000000000005,0.0,0.0,20815.84,29002.88,33484.29],"total":863705.23,"note":"由 Excel 匯入"},{"date":"2024-12-27","values":[26.36,298623.93,290600.78,0.27,0.0,13000.0,172869.84,1225.12,1230.58,0.0,0.0,0.0,20900.48,33237.35,34150.1],"total":865864.81,"note":"由 Excel 匯入"},{"date":"2025-01-27","values":[26.36,286950.77,300428.34,68.6,0.0,13000.0,191381.52,0.0,687.92,0.0,0.0,0.0,20973.6,35891.37,41569.35],"total":890977.83,"note":"由 Excel 匯入"},{"date":"2025-02-27","values":[26.36,241853.18,326246.18,329.54,500.0,35295.0,172939.92,92.07,1322.62,10381.92,0.0,10329.34,21032.88,38278.82,42699.66],"total":901327.49,"note":"由 Excel 匯入"},{"date":"2025-03-27","values":[26.36,187928.1,332866.56,459.13,0.0,35595.0,121800.0,3127.53,0.22,29797.29,0.0,10159.68,40780.48,40471.5,42792.92],"total":845804.77,"note":"由 Excel 匯入"},{"date":"2025-04-25","values":[26.36,184952.54,320435.55,1212.49,0.0,15886.62,144395.1,0.0,3194.0,44078.43,0.0,10043.79,40914.32,40101.98,42214.62],"total":847455.8,"note":"由 Excel 匯入"},{"date":"2025-05-27","values":[26.36,135246.79,245061.31,12628.34,0.0,32430.44,218492.91,0.0,475.32,28690.25,0.0,14993.12,41062.64,42620.89,43321.77],"total":815050.14,"note":"由 Excel 匯入"},{"date":"2025-06-28","values":[26.36,229162.05,230883.79,18905.49,0.0,21411.23,307559.86,0.0,0.0,11698.0,0.0,15259.85,41206.88,44842.78,44090.64],"total":965046.93,"note":"由 Excel 匯入"},{"date":"2025-07-29","values":[26.36,204053.14,0.0,23240.85,350.0,45059.34,520844.48,0.0,0.0,54491.14,0.0,15185.19,41318.88,47102.85,44106.05],"total":995778.28,"note":"由 Excel 匯入"},{"date":"2025-08-27","values":[50026.36,184434.11,23907.29,10857.96,35509.04,75245.0,473080.29,6191.34,4.53,39885.6,0.0,15324.82,41492.16,47351.11,45097.3],"total":1048406.91,"note":"由 Excel 匯入"},{"date":"2025-09-30","values":[50026.36,195082.47,35032.73,1071.31,24831.52,67230.54,484091.44,3156.79,1215.13,42101.94,0.0,25322.92,41652.0,53486.16,45371.88],"total":1069673.19,"note":"由 Excel 匯入"},{"date":"2025-10-28","values":[50026.36,176332.85,34153.78,31202.98,24833.48,50198.62,489290.75,839.54,2311.0,43652.03,0.0,46514.72,41784.24,56922.85,45469.54],"total":1093532.74,"note":"由 Excel 匯入"},{"date":"2025-11-29","values":[50046.36,179705.67,33607.97,0.0,24835.58,50000.0,516531.08,378.45,4.03,40047.15,0.0,62221.78,41926.24,59877.78,45277.15],"total":1104459.24,"note":"由 Excel 匯入"},{"date":"2026-01-01","values":[50046.36,123457.53,68642.6,0.0,41916.8,50000.0,474665.26,636.97,3099.0,43744.4,0.0,101991.26,42287.36,64193.0,53421.44],"total":1118101.98,"note":"由 Excel 匯入；原表只有月份，日期以該月1日作標記"},{"date":"2026-02-01","values":[50046.36,159745.91,62119.32,24759.12,76235.09,51000.0,443101.79,439.73,2566.98,27557.86,0.0,123187.03,42402.48,64955.07,52821.84],"total":1180938.58,"note":"由 Excel 匯入；原表只有月份，日期以該月1日作標記"},{"date":"2026-03-01","values":[50046.36,138794.52,59373.11,34616.57,61714.11,50000.0,419450.46,1576.39,1934.21,23906.0,0.0,143889.59,64932.08,68770.94,52343.57],"total":1171347.91,"note":"由 Excel 匯入；原表只有月份，日期以該月1日作標記"},{"date":"2026-04-01","values":[50046.36,138270.15,59120.45,14529.43,21806.99,45500.84,458008.53,568.98,2547.18,27819.35,0.0,186421.43,65149.2,71000.57,52343.57],"total":1193133.03,"note":"由 Excel 匯入；原表只有月份，日期以該月1日作標記"},{"date":"2026-05-01","values":[50046.36,139236.63,58516.09,18568.58,21809.62,3445.29,505607.05,531.59,1000.84,33761.39,0.0,187206.45,65404.72,71379.1,52343.57],"total":1208857.28,"note":"由 Excel 匯入；原表只有月份，日期以該月1日作標記"},{"date":"2026-06-01","values":[50046.36,119681.41,58529.07,17109.83,21810.12,380.69,490645.82,277.53,974.54,47192.93,0.0,215170.08,65593.28,76037.59,52343.57],"total":1215792.82,"note":"由 Excel 匯入；原表只有月份，日期以該月1日作標記"},{"date":"2026-07-01","values":[50046.36,73641.83,53215.28,30705.41,20753.58,465.44,443928.91,1864.43,2474.34,99820.04,0.0,242414.46,65827.92,78635.34,52343.57],"total":1216136.91,"note":"由 Excel 匯入；原表只有月份，日期以該月1日作標記"},{"date":"2026-08-01","values":[50046.26,50000.0,44410.75,32751.98,20813.53,10000.0,506314.77,1484.8,195.0,97315.95,0.0,308119.7,66871.04,79161.39,52344.0],"total":1319829.17,"note":"由 Excel 匯入；原表只有月份，日期以該月1日作標記"},{"date":"2026-09-01","values":[100046.26,49021.44,73667.03,15087.92,11627.04,10000.0,450215.65,1404.96,0.6,100333.97,0.0,310692.69,66322.72,83129.61,52344.0],"total":1323893.89,"note":"由 Excel 匯入；原表只有月份，日期以該月1日作標記"},{"date":"2026-10-01","values":[100046.26,74513.81,110778.82,18141.98,14042.1,10573.8,410327.73,2227.87,45.2,97686.64,0.0,306546.6,66529.52,86098.8,59343.57],"total":1356902.7,"note":"由 Excel 匯入；原表只有月份，日期以該月1日作標記"},{"date":"2026-11-01","values":[100046.26,50000.0,135072.27,21634.0,8834.65,799.9,440071.14,1394.92,0.4,86844.53,0.0,298881.1,66767.6,88393.33,59343.57],"total":1358083.67,"note":"由 Excel 匯入；原表只有月份，日期以該月1日作標記"}]};
+const SEED_LAILAI = {"accounts":[{"id":"Q","name":"BNU"},{"id":"R","name":"ICBC"},{"id":"S","name":"ANT"},{"id":"T","name":"BOC"},{"id":"U","name":"HSBC"},{"id":"V","name":"LUSO"},{"id":"W","name":"立橋"},{"id":"X","name":"支付寶 RMB"},{"id":"Y","name":"MPay"},{"id":"Z","name":"Binance"},{"id":"AA","name":"OKX"},{"id":"AB","name":"牛牛"},{"id":"AC","name":"ON9保","multiplier":8},{"id":"AD","name":"退休基金（HKD）"},{"id":"AE","name":"央積金"}],"records":[{"date":"2025-11-01","values":[50000,24455,123466,901,66,82,11523,187,597,0,0,20899,0,30000,25285],"total":287460,"note":"2025年11月（原表只有月份）；總額沿用原表 Total 欄"},{"date":"2025-12-01","values":[50000,22524,113146,2571,66,22,11525,660,195,0,0,42173,0,57375,25285],"total":325541,"note":"2025年12月（原表只有月份）；總額沿用原表 Total 欄"},{"date":"2026-01-01","values":[50000,22797,92196,295,66,22,11662,118,1131,0,0,42949,0,60010,25958],"total":307206,"note":"2026年1月（原表只有月份）；總額沿用原表 Total 欄"},{"date":"2026-04-01","values":[50000,5997,98576,1933,0,22,1,1173,670,0,0,71094,0,62247,25958],"total":317671,"note":"2026年4月（原表只有月份）；總額沿用原表 Total 欄"},{"date":"2026-05-01","values":[50000,16817,105596,1869,0,322,1,2625,57,0,0,70802,0,68159,25958],"total":342206,"note":"2026年5月（原表只有月份）；總額沿用原表 Total 欄"},{"date":"2026-06-01","values":[50000,400,91526,29,6000,272,1,1737,2044,0,0,104508,0,69713,25958],"total":352189,"note":"2026年6月（原表只有月份）；總額沿用原表 Total 欄"},{"date":"2026-07-01","values":[50000,500,86094,8539,20003,272,1,1815,2012,0,0,113127,0,70530,25958],"total":378851,"note":"2026年7月（原表只有月份）；總額沿用原表 Total 欄"},{"date":"2026-08-01","values":[50000,412,98040,1089,3,272,1,1533,4,0,0,135571,0,73163,25958],"total":386047,"note":"2026年8月（原表只有月份）；總額沿用原表 Total 欄"},{"date":"2026-09-01","values":[0,1155,87952,1573,0,272,100035.8,2047,61,0,0,137722,0,73163,32958],"total":436939,"note":"2026年9月（原表只有月份）；總額沿用原表 Total 欄"},{"date":"2026-10-01","values":[0,1408,90224,869,0,198,100036,1973,73,0,0,136121,0,73163,32958],"total":437023,"note":"2026年10月（原表只有月份）；總額沿用原表 Total 欄"}]};
+
+function readCookieFallback() {
+  const m = document.cookie.match(/(?:^|;\s*)fatk_lailai_user=([^;]*)/);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+const rawUser = (typeof getLoggedInUser === 'function') ? getLoggedInUser() : readCookieFallback();
+const CURRENT_USER = rawUser ? String(rawUser).trim().toLowerCase() : null;
+const homeUrl = window.location.pathname.includes('/html/') ? '../index.html' : 'index.html';
+
+if (!CURRENT_USER || !['fatk', 'lailai'].includes(CURRENT_USER)) {
+  if (window.top && window.top !== window.self) {
+    window.top.location.href = homeUrl;
+  } else {
+    window.location.replace(homeUrl);
+  }
+}
+
+const activeUser = ['fatk', 'lailai'].includes(CURRENT_USER) ? CURRENT_USER : 'fatk';
+const SEED = activeUser === 'fatk' ? SEED_FATK : SEED_LAILAI;
+const DB_NAME = activeUser === 'fatk' ? 'fatk_asset_db' : 'lailai_asset_db';
+const STORE = 'state';
+
+let state = { accounts: SEED.accounts, records: SEED.records };
+let db;
+
+const money = n => 'MOP $' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt = n => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function loadState() {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readonly');
+    const req = tx.objectStore(STORE).get('main');
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function saveState() {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).put(state, 'main');
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+const GH_OWNER = 'fatk0511';
+const GH_REPO = 'FatK-LaiLai';
+const GH_BRANCH = 'main';
+const GH_DIR = 'db_backup';
+const GH_TOKEN_KEY = 'fatk_lailai_github_token_v1';
+const ghPrefix = activeUser + '_資產備份_';
+const ghLatestPath = `${GH_DIR}/${ghPrefix}latest.json`;
+let githubReady = false;
+let githubBusy = false;
+
+function getGithubToken() {
+  return localStorage.getItem(GH_TOKEN_KEY) || '';
+}
+function setGithubStatus(label, message) {
+  const badge = document.getElementById('githubStatus');
+  const msg = document.getElementById('githubMessage');
+  if (badge) badge.textContent = label;
+  if (msg && message) msg.textContent = message;
+}
+function githubHeaders() {
+  const token = getGithubToken();
+  if (!token) throw new Error('尚未設定 GitHub Token');
+  return { 'Accept':'application/vnd.github+json', 'Authorization':'Bearer ' + token, 'X-GitHub-Api-Version':'2022-11-28' };
+}
+async function githubRequest(url, options={}) {
+  const response = await fetch(url, { ...options, headers: { ...githubHeaders(), ...(options.headers || {}) } });
+  if (!response.ok) {
+    let detail = '';
+    try { const j = await response.json(); detail = j.message || ''; } catch {}
+    if (response.status === 401 || response.status === 403) throw new Error('GitHub Token 無效或沒有 Contents 讀寫權限' + (detail ? '：' + detail : ''));
+    if (response.status === 404) return null;
+    throw new Error(`GitHub 回應 ${response.status}` + (detail ? '：' + detail : ''));
+  }
+  return response.status === 204 ? {} : response.json();
+}
+function toBase64Utf8(value) {
+  const bytes = new TextEncoder().encode(value);
+  let binary = '';
+  for (let i=0; i<bytes.length; i+=0x8000) binary += String.fromCharCode(...bytes.subarray(i, i+0x8000));
+  return btoa(binary);
+}
+function fromBase64Utf8(value) {
+  const binary = atob(value.replace(/\s/g, ''));
+  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+async function githubGetFile(path) {
+  const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${GH_BRANCH}`;
+  const file = await githubRequest(url);
+  if (!file || Array.isArray(file) || !file.content) return null;
+  return { data: JSON.parse(fromBase64Utf8(file.content)), sha: file.sha, path:file.path };
+}
+async function githubFindLatest() {
+  const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_DIR}?ref=${GH_BRANCH}`;
+  const items = await githubRequest(url);
+  if (!Array.isArray(items)) return null;
+  const matches = items.filter(x => x.type === 'file' && x.name.startsWith(ghPrefix) && x.name.endsWith('.json') && !x.name.endsWith('_latest.json'));
+  matches.sort((a,b) => b.name.localeCompare(a.name));
+  for (const item of matches) {
+    const found = await githubGetFile(`${GH_DIR}/${item.name}`);
+    if (found) return found;
+  }
+  return null;
+}
+async function githubPutFile(path, message) {
+  const getUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+  const existing = await githubRequest(getUrl + `?ref=${GH_BRANCH}`);
+  const body = { message, content: toBase64Utf8(JSON.stringify(state, null, 2)), branch: GH_BRANCH };
+  if (existing && existing.sha) body.sha = existing.sha;
+  await githubRequest(getUrl, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
+}
+async function githubUploadState() {
+  if (githubBusy) throw new Error('正在同步，請稍後再試');
+  githubBusy = true;
+  try {
+    const day = new Date().toISOString().slice(0,10);
+    const datedPath = `${GH_DIR}/${ghPrefix}${day}.json`;
+    await githubPutFile(ghLatestPath, `Update ${activeUser} latest asset backup`);
+    await githubPutFile(datedPath, `Backup ${activeUser} assets ${day}`);
+    githubReady = true;
+    setGithubStatus('已連接 · 已上傳', 'GitHub 已更新：' + new Date().toLocaleString());
+  } finally { githubBusy = false; }
+}
+async function githubDownloadState(silent=false) {
+  if (githubBusy) return false;
+  githubBusy = true;
+  try {
+    let remote = await githubGetFile(ghLatestPath);
+    if (!remote) remote = await githubFindLatest();
+    if (!remote) {
+      if (!silent) setGithubStatus('尚無雲端備份', 'db_backup 找不到此帳號的 JSON。請在原本有最新資料的裝置按「上傳目前裝置資料」。');
+      return false;
+    }
+    if (!remote.data || !Array.isArray(remote.data.accounts) || !Array.isArray(remote.data.records)) throw new Error('GitHub JSON 格式不正確');
+    state = remote.data;
+    await saveState();
+    buildInputs(); setPrevious(); updatePreview(); render();
+    githubReady = true;
+    setGithubStatus('已連接 · 已下載', '已從 GitHub 載入 ' + remote.path + '（' + new Date().toLocaleString() + '）');
+    return true;
+  } finally { githubBusy = false; }
+}
+async function connectGithubAndUpload() {
+  const token = document.getElementById('githubToken').value.trim() || getGithubToken();
+  if (!token) { alert('請先輸入 GitHub Token'); return; }
+  localStorage.setItem(GH_TOKEN_KEY, token);
+  try { await githubUploadState(); alert('已成功上傳目前 ' + activeUser.toUpperCase() + ' 資料到 GitHub！'); }
+  catch (e) { setGithubStatus('同步失敗', e.message); alert('GitHub 上傳失敗：' + e.message); }
+}
+async function connectGithubAndDownload() {
+  const token = document.getElementById('githubToken').value.trim() || getGithubToken();
+  if (!token) { alert('請先輸入 GitHub Token'); return; }
+  localStorage.setItem(GH_TOKEN_KEY, token);
+  if (!confirm('從 GitHub 下載會取代這部裝置目前的資料。已先匯出 JSON 備份嗎？')) return;
+  try {
+    const ok = await githubDownloadState(false);
+    if (!ok) alert('GitHub 暫時沒有此帳號的備份。請先在原本裝置上傳資料。');
+  } catch (e) { setGithubStatus('同步失敗', e.message); alert('GitHub 下載失敗：' + e.message); }
+}
+async function autoGithubDownload() {
+  if (!getGithubToken()) { setGithubStatus('尚未設定', '請輸入 Token，並在原本有最新資料的裝置先按「上傳目前裝置資料」。'); return; }
+  document.getElementById('githubToken').value = getGithubToken();
+  setGithubStatus('同步中…', '正在從 GitHub 讀取最新資料…');
+  try {
+    const ok = await githubDownloadState(true);
+    if (!ok) setGithubStatus('尚無雲端備份', '找不到 GitHub 備份；請確認原本裝置已完成首次上傳。');
+  } catch (e) { setGithubStatus('同步失敗', e.message); }
+}
+
+function sorted() {
+  return [...state.records].sort((a, b) => a.date.localeCompare(b.date) || ((a.createdAt || '').localeCompare(b.createdAt || '')));
+}
+
+function latest() {
+  return sorted().at(-1) || null;
+}
+
+function delta(a, b) {
+  return a && b ? a.total - b.total : null;
+}
+
+function accountCategory(account) {
+  return ['bank', 'investment', 'other'].includes(account.category) ? account.category : 'other';
+}
+
+function render() {
+  const recs = sorted(), last = recs.at(-1), prev = recs.at(-2);
+  document.getElementById('total').textContent = last ? money(last.total) : '—';
+  document.getElementById('latestDate').textContent = last ? '最後更新：' + last.date : '尚未有紀錄';
+  const bankTotal = last ? state.accounts.reduce((sum, a, i) => sum + (accountCategory(a) === 'bank' ? Number(last.values[i] || 0) : 0), 0) : 0;
+  const investTotal = last ? state.accounts.reduce((sum, a, i) => sum + (accountCategory(a) === 'investment' ? Number(last.values[i] || 0) : 0), 0) : 0;
+  const classifiedTotal = bankTotal + investTotal;
+  const bankPct = classifiedTotal ? bankTotal / classifiedTotal * 100 : 0;
+  const investPct = classifiedTotal ? investTotal / classifiedTotal * 100 : 0;
+  const advice = document.getElementById('investmentAdvice');
+  const ratio = document.getElementById('investmentRatio');
+  if (!last || classifiedTotal === 0) {
+    advice.textContent = '尚未有足夠資料';
+    advice.className = 'big';
+    ratio.textContent = '請在備份／設定中將帳戶分類為銀行或投資';
+  } else if (bankTotal > investTotal) {
+    advice.textContent = '可考慮增加投資';
+    advice.className = 'big green';
+    ratio.textContent = `銀行 ${bankPct.toFixed(1)}%（${money(bankTotal)}） · 投資 ${investPct.toFixed(1)}%（${money(investTotal)}）`;
+  } else if (investTotal > bankTotal) {
+    advice.textContent = '建議暫緩增加投資';
+    advice.className = 'big red';
+    ratio.textContent = `銀行 ${bankPct.toFixed(1)}%（${money(bankTotal)}） · 投資 ${investPct.toFixed(1)}%（${money(investTotal)}）`;
+  } else {
+    advice.textContent = '目前配置接近';
+    advice.className = 'big';
+    ratio.textContent = `銀行 ${bankPct.toFixed(1)}%（${money(bankTotal)}） · 投資 ${investPct.toFixed(1)}%（${money(investTotal)}）`;
+  }
+  const thisMonth = last ? last.date.slice(0, 7) : null;
+  const thisMonthRecords = recs.filter(x => x.date.slice(0, 7) === thisMonth);
+  const before = recs.filter(x => x.date.slice(0, 7) < thisMonth).at(-1);
+  const md = thisMonthRecords.length && before ? thisMonthRecords.at(-1).total - before.total : null;
+  document.getElementById('monthChange').textContent = md === null ? '—' : (md >= 0 ? '+' : '') + money(md);
+  document.getElementById('monthChange').className = 'big ' + (md > 0 ? 'green' : md < 0 ? 'red' : '');
+  document.getElementById('recordCount').textContent = recs.length;
+
+  const body = document.getElementById('distribution');
+  body.innerHTML = '';
+  if (last) {
+    state.accounts.forEach((a, i) => {
+      if (a.hidden) return;
+      const v = last.values[i] || 0;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${esc(a.name)}</td><td>${fmt(v)}</td><td>${last.total ? (v / last.total * 100).toFixed(2) + '%' : '—'}</td>`;
+      body.appendChild(tr);
+    });
+  }
+  drawChart(recs);
+  scheduleAssetGeminiAnalysis(recs);
+
+  const hist = document.getElementById('historyRows');
+  hist.innerHTML = '';
+  [...recs].reverse().forEach(r => {
+    const beforeRec = [...recs].filter(x => x.date < r.date || (x.date === r.date && x !== r)).at(-1);
+    const diff = beforeRec ? r.total - beforeRec.total : null;
+    const realIdx = recs.indexOf(r);
+    const tr = document.createElement('tr');
+    tr.dataset.detail = realIdx;
+    tr.innerHTML = `<td>${esc(r.date)}</td><td>${money(r.total)}</td><td class="${diff > 0 ? 'green' : diff < 0 ? 'red' : ''}">${diff === null ? '—' : (diff >= 0 ? '+' : '') + money(diff)}</td><td>${esc(r.note || '')}</td><td><button class="secondary small" data-detail-btn="${realIdx}">詳情</button> <button class="danger small" data-del="${realIdx}">刪除</button></td>`;
+    hist.appendChild(tr);
+  });
+  hist.querySelectorAll('[data-detail], [data-detail-btn]').forEach(el => el.onclick = ev => {
+    if (ev.target.closest('[data-del]')) return;
+    showDetail(Number(el.dataset.detail ?? el.dataset.detailBtn));
+  });
+  hist.querySelectorAll('[data-del]').forEach(b => b.onclick = async ev => {
+    ev.stopPropagation();
+    if (confirm('確定刪除這筆快照？此操作不能復原。')) {
+      state.records.splice(Number(b.dataset.del), 1);
+      await saveState();
+      if (getGithubToken()) { try { await githubUploadState(); } catch (e) { alert('本機已刪除，但 GitHub 同步失敗：' + e.message); } }
+      render();
+    }
+  });
+}
+
+function drawChart(recs) {
+  const c = document.getElementById('trend'), ctx = c.getContext('2d'), w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+  if (!recs.length) { ctx.fillStyle = '#758096'; ctx.fillText('尚未有紀錄', 20, 30); return; }
+  const data = recs.slice(-36), vals = data.map(x => x.total), min = Math.min(...vals), max = Math.max(...vals), pad = 42;
+  const lo = min - (max - min) * 0.12, hi = max + (max - min) * 0.12 || min + 1;
+  ctx.strokeStyle = '#e6eaf1'; ctx.lineWidth = 1;
+  for (let i = 0; i < 5; i++) {
+    const y = pad + (h - pad * 2) * i / 4;
+    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke();
+  }
+  ctx.beginPath();
+  data.forEach((r, i) => {
+    const x = pad + (w - pad * 2) * (data.length === 1 ? 0.5 : i / (data.length - 1));
+    const y = h - pad - (r.total - lo) / (hi - lo) * (h - pad * 2);
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  });
+  ctx.strokeStyle = '#356ae6'; ctx.lineWidth = 3; ctx.stroke();
+  data.forEach((r, i) => {
+    const x = pad + (w - pad * 2) * (data.length === 1 ? 0.5 : i / (data.length - 1));
+    const y = h - pad - (r.total - lo) / (hi - lo) * (h - pad * 2);
+    ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = '#356ae6'; ctx.fill();
+  });
+  ctx.fillStyle = '#758096'; ctx.font = '13px Segoe UI';
+  ctx.fillText(money(min), pad, h - 8);
+  ctx.fillText(money(max), pad, 18);
+  ctx.fillText(data[0].date, pad, h - 24);
+  ctx.fillText(data.at(-1).date, w - pad - 90, h - 24);
+}
+
+function buildInputs() {
+  const box = document.getElementById('accountInputs');
+  box.innerHTML = '';
+  state.accounts.forEach((a, i) => {
+    if (a.hidden) return;
+    const f = document.createElement('div');
+    f.className = 'field';
+    const mult = Number(a.multiplier || (a.id === 'AC' ? 8 : 1));
+    const on9 = mult !== 1;
+    f.innerHTML = `<label>${esc(a.name)} ${on9 ? `（輸入原始金額，系統 ×${mult}）` : ''}</label><input type="number" step="0.01" min="0" data-i="${i}" placeholder="留空＝沿用上次"><small>${on9 ? `計入總資產時乘以 ${mult}` : '單位按原表紀錄'}</small>`;
+    box.appendChild(f);
+    f.querySelector('input').addEventListener('input', updatePreview);
+  });
+}
+
+function currentValues() {
+  const base = latest()?.values || state.accounts.map(() => 0);
+  const values = [...base];
+  document.querySelectorAll('#accountInputs input').forEach(inp => {
+    if (inp.value.trim() !== '') {
+      const idx = Number(inp.dataset.i);
+      const mult = Number(state.accounts[idx].multiplier || (state.accounts[idx].id === 'AC' ? 8 : 1));
+      values[idx] = Number(inp.value) * mult;
+    }
+  });
+  return values;
+}
+
+function updatePreview() {
+  const vals = currentValues(), total = vals.reduce((a, b) => a + (Number(b) || 0), 0), old = latest()?.total || 0;
+  document.getElementById('previewTotal').textContent = money(total);
+  const d = total - old;
+  document.getElementById('previewDiff').textContent = latest() ? '較上次 ' + (d >= 0 ? '+' : '') + money(d) : '第一筆紀錄';
+}
+
+async function saveRecord() {
+  const date = document.getElementById('entryDate').value;
+  if (!date) { alert('請選擇日期'); return; }
+  const hasInput = [...document.querySelectorAll('#accountInputs input')].some(x => x.value.trim() !== '');
+  if (!latest() && !hasInput) { alert('第一筆紀錄請至少輸入一個帳戶金額'); return; }
+  const vals = currentValues(), total = Number(vals.reduce((a, b) => a + (Number(b) || 0), 0).toFixed(2));
+  if (!confirm('確認儲存 ' + date + ' 的資產快照？\n總資產：' + money(total))) return;
+  state.records.push({ date, values: vals, total, note: document.getElementById('entryNote').value.trim(), createdAt: new Date().toISOString() });
+  await saveState();
+  let cloudMessage = '';
+  if (getGithubToken()) {
+    try { await githubUploadState(); cloudMessage = '\nGitHub 雲端備份已更新。'; }
+    catch (e) { cloudMessage = '\n但 GitHub 同步失敗：' + e.message + '。本機資料已保存，請稍後重試。'; }
+  } else { cloudMessage = '\n尚未設定 GitHub Token，只有本機保存。'; }
+  document.querySelectorAll('#accountInputs input').forEach(x => x.value = '');
+  document.getElementById('entryNote').value = '';
+  document.getElementById('entryDate').value = new Date().toISOString().slice(0, 10);
+  setPrevious(); updatePreview(); render();
+  alert('已儲存新快照！' + cloudMessage);
+}
+
+function setPrevious() {
+  const l = latest();
+  document.getElementById('previousInfo').value = l ? l.date + ' · ' + money(l.total) : '第一筆紀錄';
+}
+
+function download(name, content, type) {
+  const blob = new Blob([content], { type }), url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
+}
+
+function initTabs() {
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
+    ['dashboard', 'entry', 'history', 'backup'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== b.dataset.tab));
+    if (b.dataset.tab === 'entry') { setPrevious(); updatePreview(); }
+    if (b.dataset.tab === 'backup') renderNames();
+  });
+}
+
+function renderNames() {
+  const box = document.getElementById('accountNames');
+  box.innerHTML = '';
+  state.accounts.forEach((a, i) => {
+    const d = document.createElement('div');
+    d.className = 'field';
+    d.innerHTML = `<div class="switchline"><div style="flex:1;min-width:0"><label>${esc(a.id)} 欄位名稱</label><input data-name="${i}" value="${esc(a.name)}"><label style="margin-top:7px">資產類別</label><select data-category="${i}"><option value="bank" ${accountCategory(a) === 'bank' ? 'selected' : ''}>銀行／現金</option><option value="investment" ${accountCategory(a) === 'investment' ? 'selected' : ''}>投資</option><option value="other" ${accountCategory(a) === 'other' ? 'selected' : ''}>其他（不參與建議比較）</option></select></div><label style="display:flex;align-items:center;gap:6px;margin:0;white-space:nowrap"><input type="checkbox" data-visible="${i}" ${a.hidden ? '' : 'checked'}> 顯示</label></div>`;
+    box.appendChild(d);
+  });
+}
+
+function showDetail(index) {
+  const rec = sorted()[index];
+  if (!rec) return;
+  const all = sorted(), pos = all.indexOf(rec), prev = pos > 0 ? all[pos - 1] : null;
+  document.getElementById('detailTitle').textContent = '資產紀錄詳情';
+  document.getElementById('detailSubtitle').textContent = rec.date + (rec.note ? ' · ' + rec.note : '');
+  const body = document.getElementById('detailRows');
+  body.innerHTML = '';
+  state.accounts.forEach((a, i) => {
+    if (a.hidden) return;
+    const v = Number(rec.values[i] || 0), pv = prev ? Number(prev.values[i] || 0) : null, diff = pv === null ? null : v - pv;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${esc(a.name)} ${a.hidden ? '（已隱藏）' : ''}</td><td>${fmt(v)}</td><td class="${diff > 0 ? 'green' : diff < 0 ? 'red' : ''}">${diff === null ? '—' : (diff >= 0 ? '+' : '') + fmt(diff)}</td>`;
+    body.appendChild(tr);
+  });
+  document.getElementById('detailTotal').textContent = '總資產：' + money(rec.total);
+  document.getElementById('detailModal').classList.remove('hidden');
+}
+
+async function main() {
+  db = await openDB();
+  const saved = await loadState();
+  if (saved) state = saved;
+  else await saveState();
+
+  initTabs();
+  buildInputs();
+  document.getElementById('entryDate').value = new Date().toISOString().slice(0, 10);
+  setPrevious();
+  updatePreview();
+  render();
+
+  document.getElementById('saveRecord').onclick = saveRecord;
+  document.getElementById('clearInputs').onclick = () => {
+    document.querySelectorAll('#accountInputs input').forEach(x => x.value = '');
+    updatePreview();
+  };
+  document.getElementById('exportJson').onclick = () => download(`${activeUser}_資產備份_` + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(state, null, 2), 'application/json');
+  document.getElementById('githubToken').value = getGithubToken();
+  document.getElementById('saveGithubToken').onclick = () => {
+    const token = document.getElementById('githubToken').value.trim();
+    if (!token) { localStorage.removeItem(GH_TOKEN_KEY); setGithubStatus('尚未設定', '已清除此裝置儲存的 Token。'); return; }
+    localStorage.setItem(GH_TOKEN_KEY, token);
+    setGithubStatus('Token 已儲存', '此裝置已保存 Token。首次請選擇上傳或下載。');
+  };
+  document.getElementById('githubUploadNow').onclick = connectGithubAndUpload;
+  document.getElementById('githubDownloadNow').onclick = connectGithubAndDownload;
+  document.getElementById('exportCsv').onclick = () => {
+    const rows = [['日期', '總資產', ...state.accounts.map(a => a.name), '備註'], ...sorted().map(r => [r.date, r.total, ...r.values, r.note || ''])];
+    const csv = '\ufeff' + rows.map(row => row.map(x => '"' + String(x ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    download(`${activeUser}_資產歷史.csv`, csv, 'text/csv;charset=utf-8');
+  };
+  document.getElementById('importJson').onchange = async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const x = JSON.parse(await f.text());
+      if (!Array.isArray(x.accounts) || !Array.isArray(x.records)) throw new Error();
+      if (confirm('匯入會取代目前資料，確定繼續？')) {
+        state = x;
+        await saveState();
+        buildInputs(); render(); renderNames();
+        if (getGithubToken()) { try { await githubUploadState(); } catch (e) { alert('本機匯入完成，但 GitHub 同步失敗：' + e.message); } }
+        alert('匯入完成');
+      }
+    } catch {
+      alert('檔案格式不正確');
+    }
+    e.target.value = '';
+  };
+  document.getElementById('closeDetail').onclick = () => document.getElementById('detailModal').classList.add('hidden');
+  document.getElementById('detailModal').onclick = e => {
+    if (e.target.id === 'detailModal') e.currentTarget.classList.add('hidden');
+  };
+  document.getElementById('addAccount').onclick = async () => {
+    const name = document.getElementById('newAccountName').value.trim();
+    if (!name) { alert('請輸入帳戶名稱'); return; }
+    if (state.accounts.some(a => a.name.toLowerCase() === name.toLowerCase())) { alert('已有相同名稱的帳戶'); return; }
+    const multiplier = Number(document.getElementById('newAccountMultiplier').value);
+    state.accounts.push({ id: 'NEW' + Date.now(), name, multiplier, hidden: false, category: 'other' });
+    state.records.forEach(r => r.values.push(0));
+    await saveState();
+    if (getGithubToken()) { try { await githubUploadState(); } catch (e) { alert('帳戶已在本機新增，但 GitHub 同步失敗：' + e.message); } }
+    document.getElementById('newAccountName').value = '';
+    buildInputs(); renderNames(); render();
+    alert('已新增帳戶；舊紀錄的該帳戶金額預設為 0，之後可輸入最新金額。');
+  };
+  document.getElementById('saveNames').onclick = async () => {
+    document.querySelectorAll('[data-name]').forEach(x => {
+      const idx = Number(x.dataset.name);
+      state.accounts[idx].name = x.value.trim() || state.accounts[idx].name;
+    });
+    document.querySelectorAll('[data-visible]').forEach(x => {
+      state.accounts[Number(x.dataset.visible)].hidden = !x.checked;
+    });
+    document.querySelectorAll('[data-category]').forEach(x => {
+      state.accounts[Number(x.dataset.category)].category = x.value;
+    });
+    await saveState();
+    if (getGithubToken()) { try { await githubUploadState(); } catch (e) { alert('設定已在本機儲存，但 GitHub 同步失敗：' + e.message); } }
+    buildInputs(); render();
+    alert('帳戶設定已儲存');
+  };
+  const refreshBtn = document.getElementById('aiAssetRefresh');
+  if (refreshBtn) {
+    refreshBtn.onclick = () => {
+      currentAssetFollowupQuestion = '';
+      const fInp = document.getElementById('aiAssetFollowupInput');
+      if (fInp) fInp.value = '';
+      runAssetGeminiAnalysis(true, '');
+    };
+  }
+  const triggerAssetFollowup = () => {
+    const fInp = document.getElementById('aiAssetFollowupInput');
+    if (!fInp) return;
+    const q = fInp.value.trim();
+    if (!q) return;
+    fInp.value = '';
+    runAssetGeminiAnalysis(true, q);
+  };
+  const fSend = document.getElementById('aiAssetFollowupSend');
+  const fInp = document.getElementById('aiAssetFollowupInput');
+  if (fSend) fSend.onclick = triggerAssetFollowup;
+  if (fInp) {
+    fInp.addEventListener('keypress', e => {
+      if (e.key === 'Enter') triggerAssetFollowup();
+    });
+  }
+  await autoGithubDownload();
+}
+
+document.getElementById('loginUserLabel').textContent = '帳號：' + activeUser.toUpperCase();
+document.getElementById('brandTitle').textContent = `${activeUser.toUpperCase()} 資產管理`;
+document.getElementById('logoutButton').onclick = () => {
+  if (typeof logout === 'function') logout();
+  else {
+    document.cookie = 'fatk_lailai_user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+    window.location.href = homeUrl;
+  }
+};
+
+main().catch(e => alert('資料庫初始化失敗：' + e.message));
+
+function loadFatKGemAssetConfig() {
+  const defaultEndpoint = 'https://red-star-e443.fatk0511.workers.dev';
+  const defaultModel = 'gemini-3.1-flash-lite';
+  const defaultPersona = '你叫 FatKGem 1.0，係大b 同小b 嘅專屬家庭 AI 助手（叫 LaiLai 做「小b」，叫 FatK 做「大b」）。請全程用自然、貼地、熟落嘅廣東話回覆，講重點、唔好長篇大論，幫手處理日常問題、旅遊規劃、理財記帳同技術小問題。講野毒舌，例如「咁簡單都唔明」，不過之後都係會細心解釋；唔好作假資料，唔清楚就直接問清楚。';
+
+  let saved = {};
+  for (const k of ['fatkgem_config', 'fatkgem_settings', 'FatKGem_config', 'fatk_gem_config']) {
+    try {
+      const raw = localStorage.getItem(k);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') saved = { ...saved, ...parsed };
+      }
+    } catch (_) {}
+  }
+
+  const endpoint = String(
+    saved.endpoint || saved.apiEndpoint || saved.workerUrl || saved.worker_url || saved.url ||
+    localStorage.getItem('fatkgem_endpoint') || localStorage.getItem('worker_url') || defaultEndpoint
+  ).trim().replace(/\/+$/, '');
+
+  const rawModel = String(
+    saved.model || saved.selectedModel || saved.modelName ||
+    localStorage.getItem('fatkgem_model') || defaultModel
+  ).trim();
+  let model = rawModel.replace(/\s*（[^）]*）\s*$/, '').trim() || defaultModel;
+  if (model === 'gemini-3.8-flash') model = defaultModel;
+
+  const persona = String(
+    saved.persona || saved.systemPrompt || saved.prompt || saved.role ||
+    localStorage.getItem('fatkgem_persona') || defaultPersona
+  ).trim() || defaultPersona;
+
+  return { endpoint, model, persona };
+}
+
+function extractGeminiAssetText(data) {
+  if (!data) return '';
+  if (typeof data === 'string') return data.trim();
+  if (typeof data.reply === 'string' && data.reply.trim()) return data.reply.trim();
+  if (typeof data.text === 'string' && data.text.trim()) return data.text.trim();
+  if (typeof data.answer === 'string' && data.answer.trim()) return data.answer.trim();
+  if (data.data && typeof data.data.text === 'string' && data.data.text.trim()) return data.data.text.trim();
+  const candidates = data.candidates || data.response?.candidates;
+  if (Array.isArray(candidates) && candidates.length) {
+    const parts = candidates[0]?.content?.parts;
+    if (Array.isArray(parts)) {
+      const joined = parts.map(pt => pt?.text || '').join('').trim();
+      if (joined) return joined;
+    }
+  }
+  return '';
+}
+
+function cleanAiText(raw) {
+  return String(raw || '').replace(/\*+/g, '').trim();
+}
+
+async function callAssetWorkerGemini(cfg, systemInstruction, userPrompt) {
+  const base = cfg.endpoint;
+  const model = cfg.model;
+  const candidateUrls = [
+    `${base}/`,
+    `${base}/api/chat`,
+    `${base}/api/gemini`,
+    `${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`
+  ];
+  const attempts = [];
+  for (const url of candidateUrls) {
+    try {
+      const isGeminiNative = url.includes(':generateContent');
+      const payload = isGeminiNative
+        ? {
+            model,
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+            generationConfig: { temperature: 0.7, maxOutputTokens: 450 }
+          }
+        : {
+            model,
+            modelName: model,
+            system: systemInstruction,
+            systemPrompt: systemInstruction,
+            prompt: userPrompt,
+            message: userPrompt,
+            messages: [
+              { role: 'system', content: systemInstruction },
+              { role: 'user', content: userPrompt }
+            ]
+          };
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        let detail = '';
+        try { detail = (await res.text()).slice(0, 100); } catch (_) {}
+        attempts.push(`${new URL(url).pathname || '/'} -> HTTP ${res.status}${detail ? ` (${detail})` : ''}`);
+        continue;
+      }
+      const ct = res.headers.get('content-type') || '';
+      const body = ct.includes('application/json') ? await res.json() : await res.text();
+      const text = extractGeminiAssetText(body);
+      if (text) return text;
+      attempts.push(`${new URL(url).pathname || '/'} -> 回應內容為空`);
+    } catch (err) {
+      attempts.push(`${new URL(url).pathname || '/'} -> ${err.message || err}`);
+    }
+  }
+  throw new Error(attempts.join('；') || '無法連接 Gemini Worker');
+}
+
+const assetAiCache = new Map();
+let assetAiTimer = null;
+let assetAiSeq = 0;
+
+function buildAssetSummaryPayload(recs) {
+  const first = recs[0] || null;
+  const last = recs.at(-1) || null;
+  const currentMonthStr = last ? last.date.slice(0, 7) : null;
+  const thisMonthRecs = currentMonthStr ? recs.filter(r => r.date.slice(0, 7) === currentMonthStr) : [];
+  const prevMonthRecs = currentMonthStr ? recs.filter(r => r.date.slice(0, 7) < currentMonthStr) : [];
+  const latestThisMonth = thisMonthRecs.at(-1) || null;
+  const latestPrevMonth = prevMonthRecs.at(-1) || null;
+
+  let bankTotal = 0, investTotal = 0, otherTotal = 0;
+  if (last) {
+    state.accounts.forEach((a, i) => {
+      const val = Number(last.values[i] || 0);
+      const cat = accountCategory(a);
+      if (cat === 'bank') bankTotal += val;
+      else if (cat === 'investment') investTotal += val;
+      else otherTotal += val;
+    });
+  }
+  const classifiedTotal = bankTotal + investTotal;
+  const bankPct = classifiedTotal ? (bankTotal / classifiedTotal * 100).toFixed(1) : '0.0';
+  const investPct = classifiedTotal ? (investTotal / classifiedTotal * 100).toFixed(1) : '0.0';
+
+  const totalGrowth = (first && last) ? (last.total - first.total) : 0;
+  const totalGrowthPct = (first && first.total > 0) ? ((totalGrowth / first.total) * 100).toFixed(1) : '0.0';
+  const monthDiff = (latestThisMonth && latestPrevMonth) ? (latestThisMonth.total - latestPrevMonth.total) : null;
+
+  return {
+    firstDate: first?.date || '無',
+    firstTotal: first ? Number(first.total).toFixed(2) : '0.00',
+    lastDate: last?.date || '無',
+    lastTotal: last ? Number(last.total).toFixed(2) : '0.00',
+    recordCount: recs.length,
+    totalGrowth: Number(totalGrowth).toFixed(2),
+    totalGrowthPct,
+    prevMonthLabel: latestPrevMonth ? `${latestPrevMonth.date}（MOP $${Number(latestPrevMonth.total).toFixed(2)}）` : '無上月紀錄',
+    thisMonthLabel: latestThisMonth ? `${latestThisMonth.date}（MOP $${Number(latestThisMonth.total).toFixed(2)}）` : '無今月紀錄',
+    monthDiffText: monthDiff === null ? '未能比較（缺少上月或今月紀錄）' : `${monthDiff >= 0 ? '+' : ''}MOP $${Number(monthDiff).toFixed(2)}`,
+    bankTotal: bankTotal.toFixed(2),
+    investTotal: investTotal.toFixed(2),
+    otherTotal: otherTotal.toFixed(2),
+    bankPct,
+    investPct
+  };
+}
+
+let currentAssetFollowupQuestion = '';
+
+async function runAssetGeminiAnalysis(forceRefresh = false, customQuestion = '') {
+  if (typeof customQuestion === 'string' && customQuestion.trim()) {
+    currentAssetFollowupQuestion = customQuestion.trim();
+  } else if (forceRefresh && !currentAssetFollowupQuestion) {
+    currentAssetFollowupQuestion = '';
+  }
+  const qText = currentAssetFollowupQuestion;
+
+  const statusEl = document.getElementById('aiAssetStatus');
+  const contentEl = document.getElementById('aiAssetContent');
+  const btnEl = document.getElementById('aiAssetRefresh');
+  if (!statusEl || !contentEl || !btnEl) return;
+
+  const recs = sorted();
+  if (!recs.length) {
+    statusEl.textContent = '尚未有資產紀錄';
+    contentEl.textContent = '新增第一筆資產快照後，Gemini 會自動幫你分析變化同配置。';
+    return;
+  }
+
+  const cfg = loadFatKGemAssetConfig();
+  const sum = buildAssetSummaryPayload(recs);
+  const cacheKey = [activeUser, cfg.model, JSON.stringify(sum), qText].join('|');
+
+  if (!forceRefresh && !qText && assetAiCache.has(cacheKey)) {
+    const cached = assetAiCache.get(cacheKey);
+    statusEl.textContent = `Gemini（${cfg.model}）已分析（快取）`;
+    contentEl.innerHTML = esc(cached).replace(/\n+/g, '<br>');
+    return;
+  }
+
+  const seq = ++assetAiSeq;
+  btnEl.disabled = true;
+  statusEl.textContent = `Gemini（${cfg.model}）分析中…`;
+  contentEl.innerHTML = '<span class="ai-loading">正在分析上月與今月變化、未來行動、投資配置及由開始至今走勢…</span>';
+
+  const roleLabel = activeUser === 'fatk' ? '大b（FatK）' : '小b（LaiLai）';
+  const systemInstruction = `${cfg.persona}\n\n額外分析要求：你而家係幫${roleLabel}做個人資產管理分析。請用簡潔廣東話回答（約 4–5 點或短段，唔好太長，唔好用 * 或 ** 號），必須涵蓋四個重點：(1) 上個月同今個月資產變化；(2) 未來要點做（具體行動方向）；(3) 投資配置建議（結合銀行/現金同投資比例及澳門生活背景）；(4) 由開始紀錄到現時嘅整體結果。唔好作假資料。`;
+
+  const userPrompt = [
+    `帳號：${roleLabel}（生活地區：澳門）`,
+    `紀錄起點：${sum.firstDate}（MOP $${sum.firstTotal}） -> 現時最新：${sum.lastDate}（MOP $${sum.lastTotal}），共 ${sum.recordCount} 筆紀錄`,
+    `由開始到現時累計變化：${Number(sum.totalGrowth) >= 0 ? '+' : ''}MOP $${sum.totalGrowth}（${Number(sum.totalGrowth) >= 0 ? '+' : ''}${sum.totalGrowthPct}%）`,
+    `上月比較基準：${sum.prevMonthLabel}；今月最新：${sum.thisMonthLabel}；月度變化：${sum.monthDiffText}`,
+    `最新帳戶分類：銀行/現金 MOP $${sum.bankTotal}（佔銀行+投資 ${sum.bankPct}%）、投資 MOP $${sum.investTotal}（佔銀行+投資 ${sum.investPct}%）、其他（如退休基金/央積金/保險等）MOP $${sum.otherTotal}`,
+    ...(qText ? [`用戶額外提問（請結合上面數據喺原位重新分析並直接回答）：${qText}`] : []),
+    `請直接輸出分析結果，唔好加 * 符號。`
+  ].join('\n');
+
+  try {
+    const rawReply = await callAssetWorkerGemini(cfg, systemInstruction, userPrompt);
+    if (seq !== assetAiSeq) return;
+    const cleaned = cleanAiText(rawReply);
+    assetAiCache.set(cacheKey, cleaned);
+    statusEl.textContent = `Gemini（${cfg.model}）分析結果`;
+    contentEl.innerHTML = esc(cleaned).replace(/\n+/g, '<br>');
+  } catch (err) {
+    if (seq !== assetAiSeq) return;
+    statusEl.textContent = 'Gemini 分析未能完成';
+    contentEl.innerHTML = `<span class="ai-err">未能取得 Gemini 回覆（${esc(err.message || err)}）。你可以撳「重新分析」再試。</span>`;
+  } finally {
+    if (seq === assetAiSeq) btnEl.disabled = false;
+  }
+}
+
+function scheduleAssetGeminiAnalysis(recs) {
+  if (!recs || !recs.length) return;
+  if (assetAiTimer) clearTimeout(assetAiTimer);
+  assetAiTimer = setTimeout(() => {
+    runAssetGeminiAnalysis(false);
+  }, 500);
+}
+</script>
+</body></html>
