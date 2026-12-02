@@ -3,47 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>跳轉中...</title>
+  <meta name="apple-mobile-web-app-title" content="FatKxLaiLai">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>FatKxLaiLai</title>
+  <link id="dynamic-manifest" rel="manifest">
   <link rel="icon" href="images/catBank.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="images/catBank.ico">
+  <script>
+    (function () {
+      const manifestData = {
+        name: "FatKxLaiLai",
+        short_name: "FatKxLaiLai",
+        start_url: "/FatK-LaiLai/jump.html",
+        scope: "/FatK-LaiLai/",
+        background_color: "#ff9cf5",
+        display: "standalone",
+        orientation: "portrait-primary",
+        icons: [
+          {
+            src: "/FatK-LaiLai/images/catBank.ico",
+            sizes: "192x192",
+            type: "image/x-icon"
+          },
+          {
+            src: "/FatK-LaiLai/images/catBank.ico",
+            sizes: "512x512",
+            type: "image/x-icon"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+      document.getElementById("dynamic-manifest").setAttribute("href", URL.createObjectURL(blob));
+    })();
+  </script>
   <style>
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      text-align: center;
+      background-color: #f4f6fb;
+      color: #222;
       padding: 20px;
       box-sizing: border-box;
+    }
+    .card {
+      background: #ffffff;
+      padding: 32px 24px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
     .icon-preview {
       width: 64px;
       height: 64px;
       object-fit: contain;
     }
+    .status-text {
+      margin: 0;
+      font-size: 16px;
+      color: #444;
+    }
     .jump-btn {
       padding: 12px 24px;
       font-size: 16px;
+      font-weight: 600;
       border: none;
       border-radius: 10px;
       background-color: #2563eb;
       color: #ffffff;
       cursor: pointer;
+      width: 100%;
     }
     .jump-btn:active {
       opacity: 0.85;
     }
+    .fallback-link {
+      margin: 0;
+      font-size: 13px;
+      color: #666;
+    }
+    .fallback-link a {
+      color: #2563eb;
+    }
   </style>
 </head>
 <body>
-  <img src="images/catBank.ico" alt="Icon" class="icon-preview">
-  <p id="status-text">將於 <span id="countdown">5</span> 秒後自動跳轉...</p>
-  <button type="button" class="jump-btn" id="jump-now-btn">立即跳轉</button>
-  <p>如果未自動跳轉，可按 <a href="https://fatk0511.github.io/FatK-LaiLai/index.html">FatK-LaiLai 首頁</a></p>
+  <div class="card">
+    <img src="images/catBank.ico" alt="Icon" class="icon-preview">
+    <p class="status-text" id="status-text">將於 <span id="countdown">5</span> 秒後自動跳轉...</p>
+    <button type="button" class="jump-btn" id="jump-now-btn">立即跳轉</button>
+    <p class="fallback-link">如果未自動跳轉，可按 <a href="https://fatk0511.github.io/FatK-LaiLai/index.html">FatK-LaiLai 首頁</a></p>
+  </div>
 
   <script>
     const targetUrl = "https://fatk0511.github.io/FatK-LaiLai/index.html";
