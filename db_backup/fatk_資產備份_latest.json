@@ -2,93 +2,63 @@
   "accounts": [
     {
       "id": "Q",
-      "name": "生仔",
-      "hidden": false,
-      "category": "bank"
+      "name": "生仔"
     },
     {
       "id": "R",
-      "name": "ICBC",
-      "hidden": false,
-      "category": "bank"
+      "name": "ICBC"
     },
     {
       "id": "S",
-      "name": "ANT",
-      "hidden": false,
-      "category": "bank"
+      "name": "ANT"
     },
     {
       "id": "T",
-      "name": "BOC+大豐",
-      "hidden": false,
-      "category": "bank"
+      "name": "BOC+大豐"
     },
     {
       "id": "U",
-      "name": "BOCHK+ANTHK",
-      "hidden": false,
-      "category": "bank"
+      "name": "BOCHK+ANTHK"
     },
     {
       "id": "V",
-      "name": "LUSO",
-      "hidden": false,
-      "category": "bank"
+      "name": "LUSO"
     },
     {
       "id": "W",
-      "name": "立橋",
-      "hidden": false,
-      "category": "bank"
+      "name": "立橋"
     },
     {
       "id": "X",
-      "name": "支付寶rmb",
-      "hidden": false,
-      "category": "bank"
+      "name": "支付寶rmb"
     },
     {
       "id": "Y",
-      "name": "Mpay",
-      "hidden": false,
-      "category": "bank"
+      "name": "Mpay"
     },
     {
       "id": "Z",
-      "name": "Binance",
-      "hidden": false,
-      "category": "investment"
+      "name": "Binance"
     },
     {
       "id": "AA",
-      "name": "OKX",
-      "hidden": true,
-      "category": "other"
+      "name": "OKX"
     },
     {
       "id": "AB",
-      "name": "牛牛(HKD)",
-      "hidden": false,
-      "category": "investment"
+      "name": "牛牛(HKD)"
     },
     {
       "id": "AC",
-      "name": "ON9保 (MOP*8)",
-      "hidden": false,
-      "category": "investment"
+      "name": "ON9保 (MOP*8)"
     },
     {
       "id": "AD",
-      "name": "退休基金 (HKD)",
-      "hidden": false,
-      "category": "other"
+      "name": "退休基金 (HKD)"
     },
     {
       "id": "AE",
-      "name": "央積金",
-      "hidden": false,
-      "category": "other"
+      "name": "央積金"
     }
   ],
   "records": [
